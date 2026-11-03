@@ -22,17 +22,23 @@ Ver `PLAN_RETAIL_INTELLIGENCE.md` para el detalle completo.
 Python, DuckDB/PostgreSQL, Power BI, scikit-learn, SHAP, Streamlit
 
 ## 📈 Resultados clave
-- Revenue total: R$ X
-- % pedidos retrasados: Y%
-- ROC-AUC del modelo de retraso: Z
-- 4 segmentos RFM: Champions (X%), ...
+- Revenue total: R$ 15.843.553,24 (pedidos entregados)
+- Pedidos entregados analizados: 96.478
+- % pedidos retrasados: 8,11%
+- Tiempo medio de entrega: 12,5 dias
+- Estado con mayor % de retraso: AL (23,93%)
+- 4 segmentos RFM (ver notebooks/02_rfm_segmentation.ipynb)
+- Modelo de retraso: ROC-AUC 0.76, Precision 0.65, Recall 0.18, F1 0.28 (notebooks/03_delay_prediction.ipynb)
+- NLP: top terminos de reviews negativas (notebooks/04_sentiment_analysis.ipynb)
 
 ## 🚀 Cómo reproducir
-1. Descargar dataset de Kaggle a `data/raw/`
+1. Configurar credenciales de Kaggle en `.env` (KAGGLE_USERNAME, KAGGLE_KEY)
 2. `pip install -r requirements.txt`
-3. `python src/load_data.py`
-4. Abrir `powerbi/retail_intelligence.pbix`
-5. Ejecutar notebooks en `notebooks/`
+3. `python src/load_data.py` (carga CSVs crudos a DuckDB)
+4. `python src/build_star_model.py` (construye modelo estrella)
+5. `python src/export_powerbi.py` (exporta CSVs para Power BI)
+6. Abrir `powerbi/retail_intelligence.pbix` (o importar CSVs de `data/processed/powerbi/`)
+7. Ejecutar notebooks en `notebooks/`
 
 ## 📄 Licencia del dataset
 CC BY-NC-SA 4.0 (Olist) — https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
