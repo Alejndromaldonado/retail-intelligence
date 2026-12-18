@@ -1,0 +1,25 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "timeout": {
+      "startup": 60000,
+      "catalog": 60000
+    },
+    "servers": {
+      "figma-console": {
+        "type": "local",
+        "command": ["npx", "-y", "figma-console-mcp@latest"],
+        "disabled": false,
+        "environment": {
+          "FIGMA_ACCESS_TOKEN": "{file:~/.secrets/figma-token}",
+          "ENABLE_MCP_APPS": "true"
+        }
+      },
+      "powerbi-modeling-mcp": {
+        "type": "local",
+        "command": ["npx", "-y", "@microsoft/powerbi-modeling-mcp@latest", "--start"],
+        "disabled": false
+      }
+    }
+  }
+}

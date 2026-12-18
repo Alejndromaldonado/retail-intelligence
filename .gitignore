@@ -16,3 +16,7 @@ __pycache__/
 
 # Plan privado (solo local)
 PLAN_RETAIL_INTELLIGENCE.md
+
+# Power BI Desktop local caches
+.pbi/
+*.abf

@@ -1,4 +1,5 @@
 """Exporta las tablas del modelo estrella a CSV para Power BI (Opcion C del plan)."""
+import shutil
 import duckdb
 from pathlib import Path
 
@@ -19,5 +20,11 @@ for t in tables:
     n = con.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0]
     print(f"[OK] {t} -> {out} ({n} filas)")
 con.close()
+
+rfm_src = BASE_DIR / "data" / "processed" / "rfm_segments.csv"
+if rfm_src.exists():
+    rfm_dst = OUT_DIR / "rfm_segments.csv"
+    shutil.copy2(rfm_src, rfm_dst)
+    print(f"[OK] rfm_segments -> {rfm_dst}")
+
 print(f"Exportacion lista en: {OUT_DIR}")
-PY

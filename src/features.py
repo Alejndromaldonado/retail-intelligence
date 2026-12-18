@@ -30,18 +30,30 @@ def build_delay_features(orders_df, items_df, customers_df, sellers_df, products
     return df
 
 
-def build_rfm(orders_df, items_df):
-    """Construye la tabla RFM por cliente."""
+def build_rfm(orders_df, items_df, customers_df=None):
+    """Construye la tabla RFM por cliente único (si se pasa customers_df)."""
     last_date = pd.to_datetime(orders_df["order_purchase_timestamp"]).max()
     merged = orders_df.merge(items_df, on="order_id")
     delivered = merged[merged["order_status"] == "delivered"].copy()
     delivered["order_purchase_timestamp"] = pd.to_datetime(delivered["order_purchase_timestamp"])
+    delivered["total_value"] = delivered["price"] + delivered["freight_value"]
+
+    if customers_df is not None:
+        delivered = delivered.merge(
+            customers_df[["customer_id", "customer_unique_id"]],
+            on="customer_id",
+            how="left",
+        )
+        group_col = "customer_unique_id"
+    else:
+        group_col = "customer_id"
+
     rfm = (
-        delivered.groupby("customer_id")
+        delivered.groupby(group_col)
         .agg(
             recency=("order_purchase_timestamp", lambda x: (last_date - x.max()).days),
             frequency=("order_id", "nunique"),
-            monetary=("price", "sum"),
+            monetary=("total_value", "sum"),
         )
         .reset_index()
     )
