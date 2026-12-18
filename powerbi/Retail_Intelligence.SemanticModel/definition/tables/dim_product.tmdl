@@ -1,0 +1,56 @@
+table dim_product
+	lineageTag: cd4522c9-d38a-4ad5-98f2-7be723042113
+
+	column product_key
+		dataType: string
+		isKey
+		lineageTag: b8c709a3-3d36-44af-a951-22caee0cb929
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column product_category_name
+		dataType: string
+		lineageTag: 7a31bfd3-0acd-425c-913f-ecfaea2044ad
+		summarizeBy: none
+		sourceColumn: product_category_name
+
+	column product_category_name_english
+		dataType: string
+		lineageTag: 3aca70b6-1c81-48d3-adf6-f8260d823220
+		summarizeBy: none
+		sourceColumn: product_category_name_english
+
+	column product_weight_g
+		dataType: int64
+		lineageTag: b1d4a137-c260-4b99-b7b3-4b9048a7ab38
+		summarizeBy: average
+		sourceColumn: product_weight_g
+
+	column product_length_cm
+		dataType: int64
+		lineageTag: 7af9f153-91bd-43cb-8c21-b5e1c0d010dd
+		summarizeBy: none
+		sourceColumn: product_length_cm
+
+	column product_height_cm
+		dataType: int64
+		lineageTag: 00370c9f-8392-4ab0-8911-d1b4c5eed1bd
+		summarizeBy: none
+		sourceColumn: product_height_cm
+
+	column product_width_cm
+		dataType: int64
+		lineageTag: 77ddb99f-f317-45ce-a8c8-66dfa6ef826a
+		summarizeBy: none
+		sourceColumn: product_width_cm
+
+	partition dim_product = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Proyectos\Retail_Intelligence\data\processed\powerbi\dim_product.csv"),[Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted,{{"product_key", type text}, {"product_category_name", type text}, {"product_category_name_english", type text}, {"product_weight_g", Int64.Type}, {"product_length_cm", Int64.Type}, {"product_height_cm", Int64.Type}, {"product_width_cm", Int64.Type}}, "en-US")
+				in
+				    Typed
+

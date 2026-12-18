@@ -1,0 +1,36 @@
+relationship rel_orders_date
+	fromColumn: fact_orders.date_key
+	toColumn: dim_date.date_key
+
+relationship rel_orders_customer
+	fromColumn: fact_orders.customer_key
+	toColumn: dim_customer.customer_key
+
+relationship rel_customer_rfm
+	fromColumn: dim_customer.customer_unique_id
+	toColumn: rfm_segments.customer_unique_id
+
+relationship rel_customer_geo
+	fromColumn: dim_customer.customer_zip_code_prefix
+	toColumn: dim_geography.zip_code_prefix
+
+relationship rel_items_orders
+	fromColumn: fact_order_items.order_id
+	toColumn: fact_orders.order_id
+
+relationship rel_items_product
+	fromColumn: fact_order_items.product_key
+	toColumn: dim_product.product_key
+
+relationship rel_items_seller
+	fromColumn: fact_order_items.seller_key
+	toColumn: dim_seller.seller_key
+
+relationship rel_payments_orders
+	fromColumn: fact_payments.order_id
+	toColumn: fact_orders.order_id
+
+relationship rel_reviews_orders
+	fromColumn: fact_reviews.order_id
+	toColumn: fact_orders.order_id
+

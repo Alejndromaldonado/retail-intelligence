@@ -1,0 +1,32 @@
+table dim_seller
+	lineageTag: 97e5c0cc-e123-4b16-8093-be59e9d70ee6
+
+	column seller_key
+		dataType: string
+		isKey
+		lineageTag: fff2ae3e-5052-451c-8861-a9e63df841ce
+		summarizeBy: none
+		sourceColumn: seller_key
+
+	column seller_city
+		dataType: string
+		lineageTag: 04a3123e-921e-40b7-887b-5edc731e939b
+		summarizeBy: none
+		sourceColumn: seller_city
+
+	column seller_state
+		dataType: string
+		lineageTag: e8d42c32-7166-4c8d-a591-e966823d1b23
+		summarizeBy: none
+		sourceColumn: seller_state
+
+	partition dim_seller = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Proyectos\Retail_Intelligence\data\processed\powerbi\dim_seller.csv"),[Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted,{{"seller_key", type text}, {"seller_city", type text}, {"seller_state", type text}}, "en-US")
+				in
+				    Typed
+

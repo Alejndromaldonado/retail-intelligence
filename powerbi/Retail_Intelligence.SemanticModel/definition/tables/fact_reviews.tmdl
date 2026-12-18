@@ -1,0 +1,57 @@
+table fact_reviews
+	lineageTag: 33843172-f13d-4070-9e80-41d1ab08d45f
+
+	column review_id
+		dataType: string
+		lineageTag: f41bc364-ff68-49ce-b6d4-b0137e181593
+		summarizeBy: none
+		sourceColumn: review_id
+
+	column order_id
+		dataType: string
+		lineageTag: 05d5e36b-610a-4244-b952-987bb7a1a66d
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column review_score
+		dataType: int64
+		lineageTag: 5e790d20-0da4-4e0e-a430-0029f401f527
+		summarizeBy: average
+		sourceColumn: review_score
+
+	column review_comment_title
+		dataType: string
+		lineageTag: 8b399c67-5357-4a3a-926c-a70bad407356
+		summarizeBy: none
+		sourceColumn: review_comment_title
+
+	column review_comment_message
+		dataType: string
+		lineageTag: 5389e295-e952-49bf-8349-c916da6ea46f
+		summarizeBy: none
+		sourceColumn: review_comment_message
+
+	column review_creation_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd HH:mm:ss
+		lineageTag: ed198fa9-036e-4577-84f2-d53c7099ae7a
+		summarizeBy: none
+		sourceColumn: review_creation_date
+
+	column review_answer_timestamp
+		dataType: dateTime
+		formatString: yyyy-MM-dd HH:mm:ss
+		lineageTag: 38281c33-db00-4f81-a3e7-e758e4aa0294
+		summarizeBy: none
+		sourceColumn: review_answer_timestamp
+
+	partition fact_reviews = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Proyectos\Retail_Intelligence\data\processed\powerbi\fact_reviews.csv"),[Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted,{{"review_id", type text}, {"order_id", type text}, {"review_score", Int64.Type}, {"review_comment_title", type text}, {"review_comment_message", type text}, {"review_creation_date", type datetime}, {"review_answer_timestamp", type datetime}}, "en-US")
+				in
+				    Typed
+

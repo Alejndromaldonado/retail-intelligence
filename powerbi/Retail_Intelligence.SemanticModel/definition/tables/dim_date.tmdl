@@ -1,0 +1,66 @@
+table dim_date
+	lineageTag: 48845a8f-b5dd-4f16-9320-aa2a2dca3d45
+	dataCategory: Time
+
+	column date_key
+		dataType: int64
+		isKey
+		lineageTag: a3e9b2eb-2dd4-4074-ae1c-b89d3b5a6c5a
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column full_date
+		dataType: dateTime
+		isUnique
+		formatString: yyyy-MM-dd
+		lineageTag: 92d313db-0d5c-4061-855b-4945ef82f49a
+		summarizeBy: none
+		sourceColumn: full_date
+
+	column year
+		dataType: int64
+		lineageTag: e9a88fe9-b641-435c-b06b-137ddeda5d2a
+		summarizeBy: none
+		sourceColumn: year
+
+	column month
+		dataType: int64
+		lineageTag: 72974c5d-30c8-4c08-96f6-0db9fabf7728
+		summarizeBy: none
+		sourceColumn: month
+
+	column month_name
+		dataType: string
+		lineageTag: 82232063-cdfb-42cd-b5c3-c1a33d6f3132
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month
+
+	column quarter
+		dataType: int64
+		lineageTag: e74094e6-0df3-4eea-9130-a9876b702085
+		summarizeBy: none
+		sourceColumn: quarter
+
+	column day_of_week
+		dataType: int64
+		lineageTag: 3533a50f-b701-40e9-b1ca-e94ce18a9dee
+		summarizeBy: none
+		sourceColumn: day_of_week
+
+	column is_weekend
+		dataType: boolean
+		lineageTag: 4435c731-4083-4930-a841-ae0e18d81470
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Proyectos\Retail_Intelligence\data\processed\powerbi\dim_date.csv"),[Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted,{{"date_key", Int64.Type}, {"full_date", type date}, {"year", Int64.Type}, {"month", Int64.Type}, {"month_name", type text}, {"quarter", Int64.Type}, {"day_of_week", Int64.Type}, {"is_weekend", type logical}}, "en-US")
+				in
+				    Typed
+

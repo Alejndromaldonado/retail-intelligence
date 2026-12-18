@@ -1,0 +1,78 @@
+table fact_orders
+	lineageTag: dd4122e9-64e1-41c9-ae8a-afe5ac3c861c
+
+	column order_id
+		dataType: string
+		isKey
+		lineageTag: 1f88ecd2-8823-449b-8594-25eceb569bbf
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column customer_key
+		dataType: string
+		lineageTag: 83ff4e5b-aa00-4881-b024-de51cf176698
+		summarizeBy: none
+		sourceColumn: customer_key
+
+	column date_key
+		dataType: int64
+		lineageTag: e45c08b6-a039-4356-bb18-f90f72f650e8
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column order_status
+		dataType: string
+		lineageTag: 1c049399-550b-4fd8-b257-73e29a478263
+		summarizeBy: none
+		sourceColumn: order_status
+
+	column order_purchase_timestamp
+		dataType: dateTime
+		formatString: yyyy-MM-dd HH:mm:ss
+		lineageTag: a8744629-f65c-4c34-b93f-9e73f3b87af2
+		summarizeBy: none
+		sourceColumn: order_purchase_timestamp
+
+	column order_approved_at
+		dataType: dateTime
+		formatString: yyyy-MM-dd HH:mm:ss
+		lineageTag: f7698bb5-c8c7-4974-b730-289a882a34a7
+		summarizeBy: none
+		sourceColumn: order_approved_at
+
+	column order_delivered_customer_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd HH:mm:ss
+		lineageTag: 955e9cf2-5b53-4b08-8c03-73c96d45a180
+		summarizeBy: none
+		sourceColumn: order_delivered_customer_date
+
+	column order_estimated_delivery_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd HH:mm:ss
+		lineageTag: 9023a6fa-075d-436b-ae03-c691cdf04a76
+		summarizeBy: none
+		sourceColumn: order_estimated_delivery_date
+
+	column delivery_days
+		dataType: int64
+		lineageTag: 982c612c-dd73-4eac-83a4-fba78bf7429c
+		summarizeBy: average
+		sourceColumn: delivery_days
+
+	column is_late
+		dataType: boolean
+		lineageTag: c6bf45f1-8088-4c75-b72d-e39c1c4aa455
+		summarizeBy: none
+		sourceColumn: is_late
+
+	partition fact_orders = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Proyectos\Retail_Intelligence\data\processed\powerbi\fact_orders.csv"),[Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted,{{"order_id", type text}, {"customer_key", type text}, {"date_key", Int64.Type}, {"order_status", type text}, {"order_purchase_timestamp", type datetime}, {"order_approved_at", type datetime}, {"order_delivered_customer_date", type datetime}, {"order_estimated_delivery_date", type datetime}, {"delivery_days", Int64.Type}, {"is_late", type logical}}, "en-US")
+				in
+				    Typed
+

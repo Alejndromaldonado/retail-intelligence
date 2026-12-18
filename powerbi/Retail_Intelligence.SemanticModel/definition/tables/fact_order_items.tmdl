@@ -1,0 +1,58 @@
+table fact_order_items
+	lineageTag: f8021e92-ca3e-4128-a14c-12eaf45bcd5a
+
+	column order_item_id
+		dataType: int64
+		lineageTag: 368ef932-436e-4d79-acce-7029494d2a28
+		summarizeBy: none
+		sourceColumn: order_item_id
+
+	column order_id
+		dataType: string
+		lineageTag: 49729ca8-c1b9-4a19-b9c1-a074b644ee4b
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column product_key
+		dataType: string
+		lineageTag: 48d1f847-a18a-4048-b592-fd29c818ff95
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column seller_key
+		dataType: string
+		lineageTag: 3e0b290b-b4e0-4cae-8a6b-56f13333532b
+		summarizeBy: none
+		sourceColumn: seller_key
+
+	column price
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b2fcc9b7-8b00-4c7a-a100-305a2e26c221
+		summarizeBy: sum
+		sourceColumn: price
+
+	column freight_value
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 458f60fb-2549-4162-b4b6-9cc0e510d558
+		summarizeBy: sum
+		sourceColumn: freight_value
+
+	column total_value
+		dataType: double
+		formatString: #,0.00
+		lineageTag: de63c4d2-7679-4f43-89c8-f9728376043b
+		summarizeBy: sum
+		sourceColumn: total_value
+
+	partition fact_order_items = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Proyectos\Retail_Intelligence\data\processed\powerbi\fact_order_items.csv"),[Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted,{{"order_item_id", Int64.Type}, {"order_id", type text}, {"product_key", type text}, {"seller_key", type text}, {"price", type number}, {"freight_value", type number}, {"total_value", type number}}, "en-US")
+				in
+				    Typed
+

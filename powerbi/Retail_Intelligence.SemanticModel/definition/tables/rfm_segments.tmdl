@@ -1,0 +1,51 @@
+table rfm_segments
+	lineageTag: 250a535a-91dc-4323-b615-819b1c550cb6
+
+	column customer_unique_id
+		dataType: string
+		isKey
+		lineageTag: 159481b4-cfc9-46b1-a516-c3a4e4556882
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+	column recency
+		dataType: int64
+		lineageTag: 7d6f4da6-8fc1-43c6-b5ab-a51bd5b4df3a
+		summarizeBy: average
+		sourceColumn: recency
+
+	column frequency
+		dataType: int64
+		lineageTag: 581fb18e-1ae5-43aa-a064-57c0f2718e2a
+		summarizeBy: average
+		sourceColumn: frequency
+
+	column monetary
+		dataType: double
+		formatString: #,0.00
+		lineageTag: eca1fa6b-351a-43f0-b714-723fb25a23a4
+		summarizeBy: sum
+		sourceColumn: monetary
+
+	column segment
+		dataType: int64
+		lineageTag: 052f2a8b-d23e-4d6e-96a4-007e02762646
+		summarizeBy: none
+		sourceColumn: segment
+
+	column segment_name
+		dataType: string
+		lineageTag: d2f8e285-a34f-458d-be22-ef0c5589cfd7
+		summarizeBy: none
+		sourceColumn: segment_name
+
+	partition rfm_segments = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Proyectos\Retail_Intelligence\data\processed\powerbi\rfm_segments.csv"),[Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted,{{"customer_unique_id", type text}, {"recency", Int64.Type}, {"frequency", Int64.Type}, {"monetary", type number}, {"segment", Int64.Type}, {"segment_name", type text}}, "en-US")
+				in
+				    Typed
+

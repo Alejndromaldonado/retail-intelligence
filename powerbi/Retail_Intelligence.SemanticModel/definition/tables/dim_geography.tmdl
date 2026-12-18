@@ -1,0 +1,54 @@
+table dim_geography
+	lineageTag: 60b457a8-a7d7-4535-9e70-6ae689f0fa24
+
+	column geo_key
+		dataType: int64
+		lineageTag: 49656455-324f-41b7-bb09-43c059450e9b
+		summarizeBy: none
+		sourceColumn: geo_key
+
+	column zip_code_prefix
+		dataType: int64
+		isKey
+		lineageTag: f7e9fd48-e2b5-4964-9777-1dc896395ca8
+		summarizeBy: none
+		sourceColumn: zip_code_prefix
+
+	column lat
+		dataType: double
+		lineageTag: 62fe8b63-8ef7-4708-a09c-5995190e64c5
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: lat
+
+	column lng
+		dataType: double
+		lineageTag: 2c5341a0-7b90-41ba-97a5-fbcc9fe2778a
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: lng
+
+	column city
+		dataType: string
+		lineageTag: 5f6083e9-fea4-4f26-bf8f-9450950f9977
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: city
+
+	column state
+		dataType: string
+		lineageTag: c377a0c2-b3ca-4ae1-b772-f0dd0e4ebc0e
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: state
+
+	partition dim_geography = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Proyectos\Retail_Intelligence\data\processed\powerbi\dim_geography.csv"),[Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted,{{"geo_key", Int64.Type}, {"zip_code_prefix", Int64.Type}, {"lat", type number}, {"lng", type number}, {"city", type text}, {"state", type text}}, "en-US")
+				in
+				    Typed
+

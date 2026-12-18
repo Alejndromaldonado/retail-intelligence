@@ -1,0 +1,235 @@
+HUD_04_Clientes_RFM =
+VAR _RfmNRaw = COALESCE(CALCULATE(COUNTROWS(rfm_segments), CROSSFILTER(fact_orders[customer_key], dim_customer[customer_key], Both), CROSSFILTER(dim_customer[customer_unique_id], rfm_segments[customer_unique_id], Both)), 0)
+VAR _RfmN = MAX(1, _RfmNRaw)
+VAR _RfmRep = COALESCE(CALCULATE(COUNTROWS(rfm_segments), rfm_segments[frequency] >= 2, CROSSFILTER(fact_orders[customer_key], dim_customer[customer_key], Both), CROSSFILTER(dim_customer[customer_unique_id], rfm_segments[customer_unique_id], Both)), 0)
+VAR _RfmRec = COALESCE(CALCULATE(AVERAGE(rfm_segments[recency]), CROSSFILTER(fact_orders[customer_key], dim_customer[customer_key], Both), CROSSFILTER(dim_customer[customer_unique_id], rfm_segments[customer_unique_id], Both)), 0)
+VAR _RfmRevTot = MAX(1, COALESCE(CALCULATE(SUM(rfm_segments[monetary]), CROSSFILTER(fact_orders[customer_key], dim_customer[customer_key], Both), CROSSFILTER(dim_customer[customer_unique_id], rfm_segments[customer_unique_id], Both)), 0))
+VAR _ChAvg = COALESCE(CALCULATE(AVERAGE(rfm_segments[monetary]), KEEPFILTERS(rfm_segments[segment_name] = "Champions"), CROSSFILTER(fact_orders[customer_key], dim_customer[customer_key], Both), CROSSFILTER(dim_customer[customer_unique_id], rfm_segments[customer_unique_id], Both)), 0)
+
+VAR _PrN = COALESCE(CALCULATE(COUNTROWS(rfm_segments), KEEPFILTERS(rfm_segments[segment_name] = "Promising"), CROSSFILTER(fact_orders[customer_key], dim_customer[customer_key], Both), CROSSFILTER(dim_customer[customer_unique_id], rfm_segments[customer_unique_id], Both)), 0)
+VAR _ArN = COALESCE(CALCULATE(COUNTROWS(rfm_segments), KEEPFILTERS(rfm_segments[segment_name] = "At Risk / Lost"), CROSSFILTER(fact_orders[customer_key], dim_customer[customer_key], Both), CROSSFILTER(dim_customer[customer_unique_id], rfm_segments[customer_unique_id], Both)), 0)
+VAR _ChN = COALESCE(CALCULATE(COUNTROWS(rfm_segments), KEEPFILTERS(rfm_segments[segment_name] = "Champions"), CROSSFILTER(fact_orders[customer_key], dim_customer[customer_key], Both), CROSSFILTER(dim_customer[customer_unique_id], rfm_segments[customer_unique_id], Both)), 0)
+VAR _LoN = COALESCE(CALCULATE(COUNTROWS(rfm_segments), KEEPFILTERS(rfm_segments[segment_name] = "Loyal"), CROSSFILTER(fact_orders[customer_key], dim_customer[customer_key], Both), CROSSFILTER(dim_customer[customer_unique_id], rfm_segments[customer_unique_id], Both)), 0)
+
+VAR _PrR = COALESCE(CALCULATE(SUM(rfm_segments[monetary]), KEEPFILTERS(rfm_segments[segment_name] = "Promising"), CROSSFILTER(fact_orders[customer_key], dim_customer[customer_key], Both), CROSSFILTER(dim_customer[customer_unique_id], rfm_segments[customer_unique_id], Both)), 0)
+VAR _ArR = COALESCE(CALCULATE(SUM(rfm_segments[monetary]), KEEPFILTERS(rfm_segments[segment_name] = "At Risk / Lost"), CROSSFILTER(fact_orders[customer_key], dim_customer[customer_key], Both), CROSSFILTER(dim_customer[customer_unique_id], rfm_segments[customer_unique_id], Both)), 0)
+VAR _ChR = COALESCE(CALCULATE(SUM(rfm_segments[monetary]), KEEPFILTERS(rfm_segments[segment_name] = "Champions"), CROSSFILTER(fact_orders[customer_key], dim_customer[customer_key], Both), CROSSFILTER(dim_customer[customer_unique_id], rfm_segments[customer_unique_id], Both)), 0)
+VAR _LoR = COALESCE(CALCULATE(SUM(rfm_segments[monetary]), KEEPFILTERS(rfm_segments[segment_name] = "Loyal"), CROSSFILTER(fact_orders[customer_key], dim_customer[customer_key], Both), CROSSFILTER(dim_customer[customer_unique_id], rfm_segments[customer_unique_id], Both)), 0)
+
+VAR _PrRec = COALESCE(CALCULATE(AVERAGE(rfm_segments[recency]), KEEPFILTERS(rfm_segments[segment_name] = "Promising"), CROSSFILTER(fact_orders[customer_key], dim_customer[customer_key], Both), CROSSFILTER(dim_customer[customer_unique_id], rfm_segments[customer_unique_id], Both)), 0)
+VAR _ArRec = COALESCE(CALCULATE(AVERAGE(rfm_segments[recency]), KEEPFILTERS(rfm_segments[segment_name] = "At Risk / Lost"), CROSSFILTER(fact_orders[customer_key], dim_customer[customer_key], Both), CROSSFILTER(dim_customer[customer_unique_id], rfm_segments[customer_unique_id], Both)), 0)
+VAR _ChRec = COALESCE(CALCULATE(AVERAGE(rfm_segments[recency]), KEEPFILTERS(rfm_segments[segment_name] = "Champions"), CROSSFILTER(fact_orders[customer_key], dim_customer[customer_key], Both), CROSSFILTER(dim_customer[customer_unique_id], rfm_segments[customer_unique_id], Both)), 0)
+VAR _LoRec = COALESCE(CALCULATE(AVERAGE(rfm_segments[recency]), KEEPFILTERS(rfm_segments[segment_name] = "Loyal"), CROSSFILTER(fact_orders[customer_key], dim_customer[customer_key], Both), CROSSFILTER(dim_customer[customer_unique_id], rfm_segments[customer_unique_id], Both)), 0)
+
+VAR _PrFr = COALESCE(CALCULATE(AVERAGE(rfm_segments[frequency]), KEEPFILTERS(rfm_segments[segment_name] = "Promising"), CROSSFILTER(fact_orders[customer_key], dim_customer[customer_key], Both), CROSSFILTER(dim_customer[customer_unique_id], rfm_segments[customer_unique_id], Both)), 0)
+VAR _ArFr = COALESCE(CALCULATE(AVERAGE(rfm_segments[frequency]), KEEPFILTERS(rfm_segments[segment_name] = "At Risk / Lost"), CROSSFILTER(fact_orders[customer_key], dim_customer[customer_key], Both), CROSSFILTER(dim_customer[customer_unique_id], rfm_segments[customer_unique_id], Both)), 0)
+VAR _ChFr = COALESCE(CALCULATE(AVERAGE(rfm_segments[frequency]), KEEPFILTERS(rfm_segments[segment_name] = "Champions"), CROSSFILTER(fact_orders[customer_key], dim_customer[customer_key], Both), CROSSFILTER(dim_customer[customer_unique_id], rfm_segments[customer_unique_id], Both)), 0)
+VAR _LoFr = COALESCE(CALCULATE(AVERAGE(rfm_segments[frequency]), KEEPFILTERS(rfm_segments[segment_name] = "Loyal"), CROSSFILTER(fact_orders[customer_key], dim_customer[customer_key], Both), CROSSFILTER(dim_customer[customer_unique_id], rfm_segments[customer_unique_id], Both)), 0)
+
+VAR _PrMon = COALESCE(CALCULATE(AVERAGE(rfm_segments[monetary]), KEEPFILTERS(rfm_segments[segment_name] = "Promising"), CROSSFILTER(fact_orders[customer_key], dim_customer[customer_key], Both), CROSSFILTER(dim_customer[customer_unique_id], rfm_segments[customer_unique_id], Both)), 0)
+VAR _ArMon = COALESCE(CALCULATE(AVERAGE(rfm_segments[monetary]), KEEPFILTERS(rfm_segments[segment_name] = "At Risk / Lost"), CROSSFILTER(fact_orders[customer_key], dim_customer[customer_key], Both), CROSSFILTER(dim_customer[customer_unique_id], rfm_segments[customer_unique_id], Both)), 0)
+VAR _LoMon = COALESCE(CALCULATE(AVERAGE(rfm_segments[monetary]), KEEPFILTERS(rfm_segments[segment_name] = "Loyal"), CROSSFILTER(fact_orders[customer_key], dim_customer[customer_key], Both), CROSSFILTER(dim_customer[customer_unique_id], rfm_segments[customer_unique_id], Both)), 0)
+
+VAR _K1D = SUBSTITUTE(FORMAT(MIN(1, MAX(0.02, DIVIDE(_RfmN, 95000, 0))) * 150.80, "0.00"), ",", ".")
+VAR _K2D = SUBSTITUTE(FORMAT(MIN(1, MAX(0.02, DIVIDE(_RfmRep, _RfmN, 0) * 10)) * 150.80, "0.00"), ",", ".")
+VAR _K3D = SUBSTITUTE(FORMAT(MIN(1, MAX(0.02, DIVIDE(_RfmRec, 500, 0))) * 150.80, "0.00"), ",", ".")
+VAR _K4D = SUBSTITUTE(FORMAT(MIN(1, MAX(0.02, DIVIDE(_ChAvg, 1500, 0))) * 150.80, "0.00"), ",", ".")
+
+VAR _PrRP = DIVIDE(_PrR, _RfmRevTot, 0)
+VAR _ArRP = DIVIDE(_ArR, _RfmRevTot, 0)
+VAR _ChRP = DIVIDE(_ChR, _RfmRevTot, 0)
+VAR _LoRP = DIVIDE(_LoR, _RfmRevTot, 0)
+VAR _PrCP = DIVIDE(_PrN, _RfmN, 0)
+VAR _ArCP = DIVIDE(_ArN, _RfmN, 0)
+VAR _ChCP = DIVIDE(_ChN, _RfmN, 0)
+VAR _LoCP = DIVIDE(_LoN, _RfmN, 0)
+
+VAR _CircO = 414.69
+VAR _LOPr = _PrRP * _CircO
+VAR _LOAr = _ArRP * _CircO
+VAR _LOCh = _ChRP * _CircO
+VAR _LOLo = _LoRP * _CircO
+VAR _DOPr = SUBSTITUTE(FORMAT(_LOPr, "0.00"), ",", ".")
+VAR _DOAr = SUBSTITUTE(FORMAT(_LOAr, "0.00"), ",", ".")
+VAR _DOCh = SUBSTITUTE(FORMAT(_LOCh, "0.00"), ",", ".")
+VAR _DOLo = SUBSTITUTE(FORMAT(_LOLo, "0.00"), ",", ".")
+VAR _OOAr = SUBSTITUTE(FORMAT(-_LOPr, "0.00"), ",", ".")
+VAR _OOCh = SUBSTITUTE(FORMAT(-(_LOPr + _LOAr), "0.00"), ",", ".")
+VAR _OOLo = SUBSTITUTE(FORMAT(-(_LOPr + _LOAr + _LOCh), "0.00"), ",", ".")
+
+VAR _CircI = 263.89
+VAR _LIPr = _PrCP * _CircI
+VAR _LIAr = _ArCP * _CircI
+VAR _LICh = _ChCP * _CircI
+VAR _LILo = _LoCP * _CircI
+VAR _DIPr = SUBSTITUTE(FORMAT(_LIPr, "0.00"), ",", ".")
+VAR _DIAr = SUBSTITUTE(FORMAT(_LIAr, "0.00"), ",", ".")
+VAR _DICh = SUBSTITUTE(FORMAT(_LICh, "0.00"), ",", ".")
+VAR _DILo = SUBSTITUTE(FORMAT(_LILo, "0.00"), ",", ".")
+VAR _OIAr = SUBSTITUTE(FORMAT(-_LIPr, "0.00"), ",", ".")
+VAR _OICh = SUBSTITUTE(FORMAT(-(_LIPr + _LIAr), "0.00"), ",", ".")
+VAR _OILo = SUBSTITUTE(FORMAT(-(_LIPr + _LIAr + _LICh), "0.00"), ",", ".")
+
+VAR _YTop = 544
+VAR _YH = 112
+VAR _PcPr1 = SUBSTITUTE(FORMAT(_YTop + MIN(1, MAX(0, _PrRec / 500)) * _YH, "0.0"), ",", ".")
+VAR _PcAr1 = SUBSTITUTE(FORMAT(_YTop + MIN(1, MAX(0, _ArRec / 500)) * _YH, "0.0"), ",", ".")
+VAR _PcCh1 = SUBSTITUTE(FORMAT(_YTop + MIN(1, MAX(0, _ChRec / 500)) * _YH, "0.0"), ",", ".")
+VAR _PcLo1 = SUBSTITUTE(FORMAT(_YTop + MIN(1, MAX(0, _LoRec / 500)) * _YH, "0.0"), ",", ".")
+VAR _PcPr2 = SUBSTITUTE(FORMAT(_YTop + _YH - MIN(1, MAX(0, (_PrFr - 1) / 1.3)) * _YH, "0.0"), ",", ".")
+VAR _PcAr2 = SUBSTITUTE(FORMAT(_YTop + _YH - MIN(1, MAX(0, (_ArFr - 1) / 1.3)) * _YH, "0.0"), ",", ".")
+VAR _PcCh2 = SUBSTITUTE(FORMAT(_YTop + _YH - MIN(1, MAX(0, (_ChFr - 1) / 1.3)) * _YH, "0.0"), ",", ".")
+VAR _PcLo2 = SUBSTITUTE(FORMAT(_YTop + _YH - MIN(1, MAX(0, (_LoFr - 1) / 1.3)) * _YH, "0.0"), ",", ".")
+VAR _PcPr3 = SUBSTITUTE(FORMAT(_YTop + _YH - MIN(1, MAX(0, _PrMon / 1300)) * _YH, "0.0"), ",", ".")
+VAR _PcAr3 = SUBSTITUTE(FORMAT(_YTop + _YH - MIN(1, MAX(0, _ArMon / 1300)) * _YH, "0.0"), ",", ".")
+VAR _PcCh3 = SUBSTITUTE(FORMAT(_YTop + _YH - MIN(1, MAX(0, _ChAvg / 1300)) * _YH, "0.0"), ",", ".")
+VAR _PcLo3 = SUBSTITUTE(FORMAT(_YTop + _YH - MIN(1, MAX(0, _LoMon / 1300)) * _YH, "0.0"), ",", ".")
+VAR _PcPr4 = SUBSTITUTE(FORMAT(_YTop + _YH - MIN(1, MAX(0, _PrRP / 0.50)) * _YH, "0.0"), ",", ".")
+VAR _PcAr4 = SUBSTITUTE(FORMAT(_YTop + _YH - MIN(1, MAX(0, _ArRP / 0.50)) * _YH, "0.0"), ",", ".")
+VAR _PcCh4 = SUBSTITUTE(FORMAT(_YTop + _YH - MIN(1, MAX(0, _ChRP / 0.50)) * _YH, "0.0"), ",", ".")
+VAR _PcLo4 = SUBSTITUTE(FORMAT(_YTop + _YH - MIN(1, MAX(0, _LoRP / 0.50)) * _YH, "0.0"), ",", ".")
+VAR _RibPr = "M 102 " & _PcPr1 & " C 168 " & _PcPr1 & ", 188 " & _PcPr2 & ", 254 " & _PcPr2 & " C 320 " & _PcPr2 & ", 340 " & _PcPr3 & ", 406 " & _PcPr3 & " C 472 " & _PcPr3 & ", 492 " & _PcPr4 & ", 558 " & _PcPr4
+VAR _RibAr = "M 102 " & _PcAr1 & " C 168 " & _PcAr1 & ", 188 " & _PcAr2 & ", 254 " & _PcAr2 & " C 320 " & _PcAr2 & ", 340 " & _PcAr3 & ", 406 " & _PcAr3 & " C 472 " & _PcAr3 & ", 492 " & _PcAr4 & ", 558 " & _PcAr4
+VAR _RibCh = "M 102 " & _PcCh1 & " C 168 " & _PcCh1 & ", 188 " & _PcCh2 & ", 254 " & _PcCh2 & " C 320 " & _PcCh2 & ", 340 " & _PcCh3 & ", 406 " & _PcCh3 & " C 472 " & _PcCh3 & ", 492 " & _PcCh4 & ", 558 " & _PcCh4
+VAR _RibLo = "M 102 " & _PcLo1 & " C 168 " & _PcLo1 & ", 188 " & _PcLo2 & ", 254 " & _PcLo2 & " C 320 " & _PcLo2 & ", 340 " & _PcLo3 & ", 406 " & _PcLo3 & " C 472 " & _PcLo3 & ", 492 " & _PcLo4 & ", 558 " & _PcLo4
+
+VAR _BxPr = SUBSTITUTE(FORMAT(708 + MIN(470, MAX(44, (_PrRec / 500) * 470)), "0.0"), ",", ".")
+VAR _ByPr = SUBSTITUTE(FORMAT(444 - MIN(164, MAX(38, (_PrMon / 1300) * 164)), "0.0"), ",", ".")
+VAR _BxAr = SUBSTITUTE(FORMAT(708 + MIN(456, MAX(44, (_ArRec / 500) * 470)), "0.0"), ",", ".")
+VAR _ByAr = SUBSTITUTE(FORMAT(444 - MIN(164, MAX(34, (_ArMon / 1300) * 164)), "0.0"), ",", ".")
+VAR _BxCh = SUBSTITUTE(FORMAT(708 + MIN(456, MAX(44, (_ChRec / 500) * 470)), "0.0"), ",", ".")
+VAR _ByCh = SUBSTITUTE(FORMAT(444 - MIN(148, MAX(30, (_ChAvg / 1300) * 164)), "0.0"), ",", ".")
+VAR _BxLo = SUBSTITUTE(FORMAT(708 + MIN(456, MAX(44, (_LoRec / 500) * 470)), "0.0"), ",", ".")
+VAR _ByLo = SUBSTITUTE(FORMAT(444 - MIN(164, MAX(56, (_LoMon / 1300) * 164)), "0.0"), ",", ".")
+VAR _HrPr = SUBSTITUTE(FORMAT(IF(_PrN > 0, MAX(14, MIN(38, ROUND(36 * SQRT(_PrRP / 0.45), 1))), 0), "0.0"), ",", ".")
+VAR _HrAr = SUBSTITUTE(FORMAT(IF(_ArN > 0, MAX(14, MIN(38, ROUND(36 * SQRT(_ArRP / 0.45), 1))), 0), "0.0"), ",", ".")
+VAR _HrCh = SUBSTITUTE(FORMAT(IF(_ChN > 0, MAX(14, MIN(38, ROUND(36 * SQRT(_ChRP / 0.45), 1))), 0), "0.0"), ",", ".")
+VAR _HrLo = SUBSTITUTE(FORMAT(IF(_LoN > 0, MAX(13, MIN(38, ROUND(36 * SQRT(_LoRP / 0.45), 1))), 0), "0.0"), ",", ".")
+VAR _CrPr = SUBSTITUTE(FORMAT(IF(_PrN > 0, MAX(6, MIN(24, ROUND(22 * SQRT(_PrCP / 0.55), 1))), 0), "0.0"), ",", ".")
+VAR _CrAr = SUBSTITUTE(FORMAT(IF(_ArN > 0, MAX(6, MIN(24, ROUND(22 * SQRT(_ArCP / 0.55), 1))), 0), "0.0"), ",", ".")
+VAR _CrCh = SUBSTITUTE(FORMAT(IF(_ChN > 0, MAX(5, MIN(24, ROUND(22 * SQRT(_ChCP / 0.55), 1))), 0), "0.0"), ",", ".")
+VAR _CrLo = SUBSTITUTE(FORMAT(IF(_LoN > 0, MAX(5, MIN(24, ROUND(22 * SQRT(_LoCP / 0.55), 1))), 0), "0.0"), ",", ".")
+VAR _Kpis =
+"<rect x='20' y='88' width='301' height='98' rx='12' fill='#1D2035' stroke='url(#cardStroke)'/>" &
+"<rect x='34' y='104' width='3' height='66' rx='1.5' fill='url(#cyanBlueV)'/>" &
+"<text x='46' y='111' fill='#909DBE' font-size='10' font-weight='600' letter-spacing='0.6'>CLIENTES ÚNICOS</text>" &
+"<text x='46' y='145' fill='#F8FAFC' font-size='25' font-weight='700'>" & FORMAT(_RfmNRaw, "#,0") & "</text>" &
+"<text x='46' y='167' fill='#909DBE' font-size='10'>" & "Pedidos entregados (RFM)" & "</text>" &
+"<rect x='172' y='99' width='68' height='18' rx='9' fill='#00E5D1' fill-opacity='0.14' stroke='#00E5D1' stroke-opacity='0.45'/>" &
+"<text x='206' y='111' text-anchor='middle' fill='#14F1D9' font-size='9' font-weight='700'>" & "4 clusters" & "</text>" &
+"<circle cx='277' cy='137' r='24' fill='none' stroke='#2A2F4D' stroke-width='7'/>" &
+"<circle cx='277' cy='137' r='24' fill='none' stroke='url(#cyanBlueH)' stroke-width='7' stroke-linecap='round' stroke-dasharray='" & _K1D & " 150.80' transform='rotate(-90 277 137)'/>" &
+"<text x='277' y='141' text-anchor='middle' fill='#F8FAFC' font-size='11' font-weight='700'>" & "98%" & "</text>" &
+"<rect x='333' y='88' width='301' height='98' rx='12' fill='#1D2035' stroke='url(#cardStroke)'/>" &
+"<rect x='347' y='104' width='3' height='66' rx='1.5' fill='url(#cyanBlueV)'/>" &
+"<text x='359' y='111' fill='#909DBE' font-size='10' font-weight='600' letter-spacing='0.6'>RECURRENTES (F≥2)</text>" &
+"<text x='359' y='145' fill='#F8FAFC' font-size='25' font-weight='700'>" & FORMAT(_RfmRep, "#,0") & "</text>" &
+"<text x='359' y='167' fill='#909DBE' font-size='10'>" & "Clientes con recompra real" & "</text>" &
+"<rect x='485' y='99' width='68' height='18' rx='9' fill='#00E5D1' fill-opacity='0.14' stroke='#00E5D1' stroke-opacity='0.45'/>" &
+"<text x='519' y='111' text-anchor='middle' fill='#14F1D9' font-size='9' font-weight='700'>" & SUBSTITUTE(FORMAT(DIVIDE(_RfmRep, MAX(1, _RfmN), 0) * 100, "0.0"), ",", ".") & "%" & "</text>" &
+"<circle cx='590' cy='137' r='24' fill='none' stroke='#2A2F4D' stroke-width='7'/>" &
+"<circle cx='590' cy='137' r='24' fill='none' stroke='url(#cyanBlueH)' stroke-width='7' stroke-linecap='round' stroke-dasharray='" & _K2D & " 150.80' transform='rotate(-90 590 137)'/>" &
+"<text x='590' y='141' text-anchor='middle' fill='#F8FAFC' font-size='11' font-weight='700'>" & FORMAT(DIVIDE(_RfmRep, MAX(1, _RfmN), 0), "0.0%") & "</text>" &
+"<rect x='646' y='88' width='301' height='98' rx='12' fill='#1D2035' stroke='url(#cardStroke)'/>" &
+"<rect x='660' y='104' width='3' height='66' rx='1.5' fill='url(#purpleGrad)'/>" &
+"<text x='672' y='111' fill='#909DBE' font-size='10' font-weight='600' letter-spacing='0.6'>RECENCY MEDIA</text>" &
+"<text x='672' y='145' fill='#F8FAFC' font-size='25' font-weight='700'>" & SUBSTITUTE(FORMAT(_RfmRec, "0.0"), ",", ".") & " d" & "</text>" &
+"<text x='672' y='167' fill='#909DBE' font-size='10'>" & "Referencia: fecha máx. dataset" & "</text>" &
+"<rect x='798' y='99' width='68' height='18' rx='9' fill='#8B5CF6' fill-opacity='0.14' stroke='#8B5CF6' stroke-opacity='0.45'/>" &
+"<text x='832' y='111' text-anchor='middle' fill='#A78BFA' font-size='9' font-weight='700'>" & "Última compra" & "</text>" &
+"<circle cx='903' cy='137' r='24' fill='none' stroke='#2A2F4D' stroke-width='7'/>" &
+"<circle cx='903' cy='137' r='24' fill='none' stroke='url(#purpleGrad)' stroke-width='7' stroke-linecap='round' stroke-dasharray='" & _K3D & " 150.80' transform='rotate(-90 903 137)'/>" &
+"<text x='903' y='141' text-anchor='middle' fill='#F8FAFC' font-size='11' font-weight='700'>" & FORMAT(MIN(1, _RfmRec / 500), "0%") & "</text>" &
+"<rect x='959' y='88' width='301' height='98' rx='12' fill='#1D2035' stroke='url(#cardStroke)'/>" &
+"<rect x='973' y='104' width='3' height='66' rx='1.5' fill='url(#cyanBlueV)'/>" &
+"<text x='985' y='111' fill='#909DBE' font-size='10' font-weight='600' letter-spacing='0.6'>TICKET CHAMPIONS</text>" &
+"<text x='985' y='145' fill='#F8FAFC' font-size='25' font-weight='700'>" & "R$ " & FORMAT(_ChAvg, "#,0") & "</text>" &
+"<text x='985' y='167' fill='#909DBE' font-size='10'>" & FORMAT(_ChN, "#,0") & " clientes VIP (2.6%)" & "</text>" &
+"<rect x='1111' y='99' width='68' height='18' rx='9' fill='#00E5D1' fill-opacity='0.14' stroke='#00E5D1' stroke-opacity='0.45'/>" &
+"<text x='1145' y='111' text-anchor='middle' fill='#14F1D9' font-size='9' font-weight='700'>" & FORMAT(DIVIDE(_ChR, _RfmRevTot, 0), "0.0%") & " rev." & "</text>" &
+"<circle cx='1216' cy='137' r='24' fill='none' stroke='#2A2F4D' stroke-width='7'/>" &
+"<circle cx='1216' cy='137' r='24' fill='none' stroke='url(#cyanBlueH)' stroke-width='7' stroke-linecap='round' stroke-dasharray='" & _K4D & " 150.80' transform='rotate(-90 1216 137)'/>" &
+"<text x='1216' y='141' text-anchor='middle' fill='#F8FAFC' font-size='11' font-weight='700'>" & FORMAT(DIVIDE(_ChR, _RfmRevTot, 0), "0%") & "</text>"
+VAR _LeftTop =
+"<rect x='20' y='198' width='620' height='262' rx='12' fill='#1D2035' stroke='url(#cardStroke)'/>" &
+"<text x='38' y='224' fill='#F8FAFC' font-size='12' font-weight='700' letter-spacing='0.6'>DONUT PARETO DUAL · % REV vs. % CLIENTES</text>" &
+"<text x='38' y='241' fill='#909DBE' font-size='10'>Anillo ext. = % Revenue · Anillo int. = % Clientes (R$ " & SUBSTITUTE(FORMAT(_RfmRevTot / 1000000, "0.00"), ",", ".") & "M)</text>" &
+"<circle cx='138' cy='352' r='66' fill='none' stroke='#2A2F4D' stroke-width='16'/>" &
+"<circle cx='138' cy='352' r='66' fill='none' stroke='#14F1D9' stroke-width='16' stroke-dasharray='" & _DOPr & " 414.69' transform='rotate(-90 138 352)'/>" &
+"<circle cx='138' cy='352' r='66' fill='none' stroke='#22D3EE' stroke-width='16' stroke-dasharray='" & _DOAr & " 414.69' stroke-dashoffset='" & _OOAr & "' transform='rotate(-90 138 352)'/>" &
+"<circle cx='138' cy='352' r='66' fill='none' stroke='#3B82F6' stroke-width='16' stroke-dasharray='" & _DOCh & " 414.69' stroke-dashoffset='" & _OOCh & "' transform='rotate(-90 138 352)'/>" &
+"<circle cx='138' cy='352' r='66' fill='none' stroke='#8B5CF6' stroke-width='16' stroke-dasharray='" & _DOLo & " 414.69' stroke-dashoffset='" & _OOLo & "' transform='rotate(-90 138 352)'/>" &
+"<circle cx='138' cy='352' r='42' fill='none' stroke='#222742' stroke-width='13'/>" &
+"<circle cx='138' cy='352' r='42' fill='none' stroke='#14F1D9' stroke-opacity='0.72' stroke-width='13' stroke-dasharray='" & _DIPr & " 263.89' transform='rotate(-90 138 352)'/>" &
+"<circle cx='138' cy='352' r='42' fill='none' stroke='#22D3EE' stroke-opacity='0.72' stroke-width='13' stroke-dasharray='" & _DIAr & " 263.89' stroke-dashoffset='" & _OIAr & "' transform='rotate(-90 138 352)'/>" &
+"<circle cx='138' cy='352' r='42' fill='none' stroke='#3B82F6' stroke-opacity='0.72' stroke-width='13' stroke-dasharray='" & _DICh & " 263.89' stroke-dashoffset='" & _OICh & "' transform='rotate(-90 138 352)'/>" &
+"<circle cx='138' cy='352' r='42' fill='none' stroke='#8B5CF6' stroke-opacity='0.72' stroke-width='13' stroke-dasharray='" & _DILo & " 263.89' stroke-dashoffset='" & _OILo & "' transform='rotate(-90 138 352)'/>" &
+"<text x='138' y='349' text-anchor='middle' fill='#F8FAFC' font-size='11' font-weight='700'>PARETO</text>" &
+"<text x='138' y='362' text-anchor='middle' fill='#909DBE' font-size='7.8'>REV / CLI</text>" &
+"<text x='246' y='274' fill='#909DBE' font-size='8' font-weight='700'>SEGMENTO</text>" &
+"<text x='410' y='274' text-anchor='end' fill='#909DBE' font-size='8' font-weight='700'>% CLI</text>" &
+"<text x='492' y='274' text-anchor='end' fill='#909DBE' font-size='8' font-weight='700'>% REV</text>" &
+"<text x='614' y='274' text-anchor='end' fill='#909DBE' font-size='8' font-weight='700'>VALOR/CLI</text>" &
+"<line x1='246' y1='282' x2='616' y2='282' stroke='#2A2F4D'/>" &
+"<rect x='246' y='296' width='10' height='10' rx='2.5' fill='#14F1D9'/><text x='262' y='305' fill='#F8FAFC' font-size='10.5' font-weight='600'>Promising</text><text x='410' y='305' text-anchor='end' fill='#909DBE' font-size='9.5'>" & SUBSTITUTE(FORMAT(_PrCP * 100, "0.0"), ",", ".") & "%</text><text x='432' y='305' fill='#6B779C' font-size='9'>→</text><text x='492' y='305' text-anchor='end' fill='#14F1D9' font-size='10' font-weight='700'>" & SUBSTITUTE(FORMAT(_PrRP * 100, "0.0"), ",", ".") & "%</text><text x='614' y='305' text-anchor='end' fill='#909DBE' font-size='9.5'>" & SUBSTITUTE(FORMAT(DIVIDE(_PrRP, MAX(0.001, _PrCP), 0), "0.00"), ",", ".") & "×</text>" &
+"<rect x='246' y='330' width='10' height='10' rx='2.5' fill='#22D3EE'/><text x='262' y='339' fill='#F8FAFC' font-size='10.5' font-weight='600'>At Risk / Lost</text><text x='410' y='339' text-anchor='end' fill='#909DBE' font-size='9.5'>" & SUBSTITUTE(FORMAT(_ArCP * 100, "0.0"), ",", ".") & "%</text><text x='432' y='339' fill='#6B779C' font-size='9'>→</text><text x='492' y='339' text-anchor='end' fill='#22D3EE' font-size='10' font-weight='700'>" & SUBSTITUTE(FORMAT(_ArRP * 100, "0.0"), ",", ".") & "%</text><text x='614' y='339' text-anchor='end' fill='#909DBE' font-size='9.5'>" & SUBSTITUTE(FORMAT(DIVIDE(_ArRP, MAX(0.001, _ArCP), 0), "0.00"), ",", ".") & "×</text>" &
+"<rect x='238' y='354' width='386' height='29' rx='6' fill='#3B82F6' fill-opacity='0.14' stroke='#60A5FA' stroke-opacity='0.55'/><rect x='246' y='364' width='10' height='10' rx='2.5' fill='#3B82F6'/><text x='262' y='373' fill='#F8FAFC' font-size='10.5' font-weight='700'>Champions</text><text x='410' y='373' text-anchor='end' fill='#BFDBFE' font-size='9.5' font-weight='600'>" & SUBSTITUTE(FORMAT(_ChCP * 100, "0.0"), ",", ".") & "%</text><text x='432' y='373' fill='#60A5FA' font-size='9'>→</text><text x='492' y='373' text-anchor='end' fill='#60A5FA' font-size='10.5' font-weight='700'>" & SUBSTITUTE(FORMAT(_ChRP * 100, "0.0"), ",", ".") & "%</text><rect x='562' y='360' width='56' height='17' rx='8.5' fill='#3B82F6' fill-opacity='0.32'/><text x='590' y='372' text-anchor='middle' fill='#F8FAFC' font-size='9' font-weight='700'>" & SUBSTITUTE(FORMAT(DIVIDE(_ChRP, MAX(0.001, _ChCP), 0), "0.0"), ",", ".") & "× ★</text>" &
+"<rect x='246' y='398' width='10' height='10' rx='2.5' fill='#8B5CF6'/><text x='262' y='407' fill='#F8FAFC' font-size='10.5' font-weight='600'>Loyal</text><text x='410' y='407' text-anchor='end' fill='#909DBE' font-size='9.5'>" & SUBSTITUTE(FORMAT(_LoCP * 100, "0.0"), ",", ".") & "%</text><text x='432' y='407' fill='#6B779C' font-size='9'>→</text><text x='492' y='407' text-anchor='end' fill='#A78BFA' font-size='10' font-weight='700'>" & SUBSTITUTE(FORMAT(_LoRP * 100, "0.0"), ",", ".") & "%</text><text x='614' y='407' text-anchor='end' fill='#A78BFA' font-size='9.5' font-weight='600'>" & SUBSTITUTE(FORMAT(DIVIDE(_LoRP, MAX(0.001, _LoCP), 0), "0.00"), ",", ".") & "×</text>" &
+"<text x='246' y='434' fill='#909DBE' font-size='8.5'>* Anillo ext.: % Revenue · Anillo int.: % Clientes únicos</text>"
+
+VAR _LeftBot =
+"<rect x='20' y='472' width='620' height='228' rx='12' fill='#1D2035' stroke='url(#cardStroke)'/>" &
+"<text x='38' y='498' fill='#F8FAFC' font-size='12' font-weight='700' letter-spacing='0.6'>PARALLEL COORDINATES · PERFIL 4 EJES RFM</text>" &
+"<text x='38' y='515' fill='#909DBE' font-size='10'>Cintas normalizadas (arriba = mejor desempeño)</text>" &
+"<line x1='102' y1='544' x2='102' y2='656' stroke='#3A4166' stroke-width='1.5'/><text x='102' y='534' text-anchor='middle' fill='#F8FAFC' font-size='8.5' font-weight='700'>RECENCY (0d↑)</text><text x='94' y='548' text-anchor='end' fill='#6B779C' font-size='7.2'>0d</text><text x='94' y='658' text-anchor='end' fill='#6B779C' font-size='7.2'>500d</text>" &
+"<line x1='254' y1='544' x2='254' y2='656' stroke='#3A4166' stroke-width='1.5'/><text x='254' y='534' text-anchor='middle' fill='#F8FAFC' font-size='8.5' font-weight='700'>FREQUENCY</text><text x='246' y='548' text-anchor='end' fill='#6B779C' font-size='7.2'>2.3</text><text x='246' y='658' text-anchor='end' fill='#6B779C' font-size='7.2'>1.0</text>" &
+"<line x1='406' y1='544' x2='406' y2='656' stroke='#3A4166' stroke-width='1.5'/><text x='406' y='534' text-anchor='middle' fill='#F8FAFC' font-size='8.5' font-weight='700'>TICKET AVG</text><text x='398' y='548' text-anchor='end' fill='#6B779C' font-size='7.2'>R$1.3k</text><text x='398' y='658' text-anchor='end' fill='#6B779C' font-size='7.2'>R$0</text>" &
+"<line x1='558' y1='544' x2='558' y2='656' stroke='#3A4166' stroke-width='1.5'/><text x='558' y='534' text-anchor='middle' fill='#F8FAFC' font-size='8.5' font-weight='700'>% REVENUE</text><text x='566' y='548' fill='#6B779C' font-size='7.2'>50%</text><text x='566' y='658' fill='#6B779C' font-size='7.2'>0%</text>" &
+"<path d='" & _RibAr & "' fill='none' stroke='#22D3EE' stroke-opacity='0.78' stroke-width='2.6' stroke-linecap='round'/>" &
+"<path d='" & _RibPr & "' fill='none' stroke='#14F1D9' stroke-opacity='0.90' stroke-width='2.8' stroke-linecap='round'/>" &
+"<path d='" & _RibLo & "' fill='none' stroke='#8B5CF6' stroke-opacity='0.88' stroke-width='2.8' stroke-linecap='round'/>" &
+"<path d='" & _RibCh & "' fill='none' stroke='#3B82F6' stroke-opacity='0.95' stroke-width='3.2' stroke-linecap='round'/>" &
+"<circle cx='102' cy='" & _PcPr1 & "' r='4' fill='#14F1D9'/><circle cx='254' cy='" & _PcPr2 & "' r='4' fill='#14F1D9'/><circle cx='406' cy='" & _PcPr3 & "' r='4' fill='#14F1D9'/><circle cx='558' cy='" & _PcPr4 & "' r='4' fill='#14F1D9'/>" &
+"<circle cx='102' cy='" & _PcAr1 & "' r='4' fill='#22D3EE'/><circle cx='254' cy='" & _PcAr2 & "' r='4' fill='#22D3EE'/><circle cx='406' cy='" & _PcAr3 & "' r='4' fill='#22D3EE'/><circle cx='558' cy='" & _PcAr4 & "' r='4' fill='#22D3EE'/>" &
+"<circle cx='102' cy='" & _PcCh1 & "' r='4.5' fill='#3B82F6' stroke='#F8FAFC' stroke-width='1'/><circle cx='254' cy='" & _PcCh2 & "' r='4.5' fill='#3B82F6' stroke='#F8FAFC' stroke-width='1'/><circle cx='406' cy='" & _PcCh3 & "' r='4.5' fill='#3B82F6' stroke='#F8FAFC' stroke-width='1'/><circle cx='558' cy='" & _PcCh4 & "' r='4.5' fill='#3B82F6' stroke='#F8FAFC' stroke-width='1'/>" &
+"<circle cx='102' cy='" & _PcLo1 & "' r='4' fill='#8B5CF6'/><circle cx='254' cy='" & _PcLo2 & "' r='4' fill='#8B5CF6'/><circle cx='406' cy='" & _PcLo3 & "' r='4' fill='#8B5CF6'/><circle cx='558' cy='" & _PcLo4 & "' r='4' fill='#8B5CF6'/>" &
+"<rect x='74' y='674' width='10' height='6' rx='3' fill='#14F1D9'/><text x='89' y='680' fill='#909DBE' font-size='8.5'>Promising (" & FORMAT(_PrRec, "0") & "d · R$" & FORMAT(_PrMon, "0") & ")</text>" &
+"<rect x='220' y='674' width='10' height='6' rx='3' fill='#22D3EE'/><text x='235' y='680' fill='#909DBE' font-size='8.5'>At Risk (" & FORMAT(_ArRec, "0") & "d · R$" & FORMAT(_ArMon, "0") & ")</text>" &
+"<rect x='358' y='674' width='10' height='6' rx='3' fill='#3B82F6'/><text x='373' y='680' fill='#F8FAFC' font-size='8.5' font-weight='600'>Champions (R$" & FORMAT(_ChAvg, "#,0") & ")</text>" &
+"<rect x='496' y='674' width='10' height='6' rx='3' fill='#8B5CF6'/><text x='511' y='680' fill='#909DBE' font-size='8.5'>Loyal (F " & SUBSTITUTE(FORMAT(_LoFr, "0.00"), ",", ".") & ")</text>"
+
+VAR _Right =
+"<rect x='652' y='198' width='608' height='502' rx='12' fill='#1D2035' stroke='url(#cardStroke)'/>" &
+"<text x='668' y='224' fill='#F8FAFC' font-size='12' font-weight='700' letter-spacing='0.6'>MAPA DE CUADRANTES · RECENCY VS. MONETARY</text>" &
+"<text x='668' y='241' fill='#909DBE' font-size='10'>Doble anillo: halo ext. = % Revenue · núcleo = % Clientes</text>" &
+"<rect x='708' y='268' width='257' height='88' fill='#3B82F6' fill-opacity='0.06'/><text x='718' y='284' fill='#60A5FA' font-size='7.8' font-weight='700' letter-spacing='0.6'>VIP ACTIVO</text>" &
+"<rect x='965' y='268' width='257' height='88' fill='#F59E0B' fill-opacity='0.05'/><text x='1212' y='284' text-anchor='end' fill='#FBBF24' font-size='7.8' font-weight='700' letter-spacing='0.6'>ALTO VALOR EN RIESGO</text>" &
+"<rect x='708' y='356' width='257' height='88' fill='#14F1D9' fill-opacity='0.05'/><text x='718' y='434' fill='#14F1D9' font-size='7.8' font-weight='700' letter-spacing='0.6'>ACTIVACIÓN</text>" &
+"<rect x='965' y='356' width='257' height='88' fill='#22D3EE' fill-opacity='0.04'/><text x='1212' y='434' text-anchor='end' fill='#22D3EE' font-size='7.8' font-weight='700' letter-spacing='0.6'>WIN-BACK</text>" &
+"<line x1='708' y1='268' x2='708' y2='444' stroke='#3A4166' stroke-width='1.3'/>" &
+"<line x1='708' y1='444' x2='1222' y2='444' stroke='#3A4166' stroke-width='1.3'/>" &
+"<line x1='965' y1='268' x2='965' y2='444' stroke='#3A4166' stroke-dasharray='4 4'/>" &
+"<line x1='708' y1='356' x2='1222' y2='356' stroke='#3A4166' stroke-dasharray='4 4'/>" &
+"<text x='700' y='276' text-anchor='end' fill='#909DBE' font-size='8.5'>R$1.3k</text>" &
+"<text x='700' y='360' text-anchor='end' fill='#909DBE' font-size='8.5'>R$650</text>" &
+"<text x='700' y='446' text-anchor='end' fill='#909DBE' font-size='8.5'>R$0</text>" &
+"<text x='708' y='460' fill='#909DBE' font-size='8.5'>0d</text><text x='965' y='460' text-anchor='middle' fill='#909DBE' font-size='8.5'>250d</text><text x='1222' y='460' text-anchor='end' fill='#909DBE' font-size='8.5'>500d Recency →</text>" &
+"<circle cx='" & _BxPr & "' cy='" & _ByPr & "' r='" & _HrPr & "' fill='#14F1D9' fill-opacity='0.14' stroke='#14F1D9' stroke-width='1.8' stroke-dasharray='4 2'/><circle cx='" & _BxPr & "' cy='" & _ByPr & "' r='" & _CrPr & "' fill='#14F1D9' fill-opacity='0.78'/><text x='" & _BxPr & "' y='" & _ByPr & "' text-anchor='middle' fill='#141126' font-size='8.5' font-weight='700'>Promising</text>" &
+"<circle cx='" & _BxAr & "' cy='" & _ByAr & "' r='" & _HrAr & "' fill='#22D3EE' fill-opacity='0.14' stroke='#22D3EE' stroke-width='1.8' stroke-dasharray='4 2'/><circle cx='" & _BxAr & "' cy='" & _ByAr & "' r='" & _CrAr & "' fill='#22D3EE' fill-opacity='0.78'/><text x='" & _BxAr & "' y='" & _ByAr & "' text-anchor='middle' fill='#141126' font-size='8.2' font-weight='700'>At Risk</text>" &
+"<circle cx='" & _BxCh & "' cy='" & _ByCh & "' r='" & _HrCh & "' fill='#3B82F6' fill-opacity='0.22' stroke='#60A5FA' stroke-width='2'/><circle cx='" & _BxCh & "' cy='" & _ByCh & "' r='" & _CrCh & "' fill='#60A5FA'/><text x='" & _BxCh & "' y='" & _ByCh & "' dy='-30' text-anchor='middle' fill='#F8FAFC' font-size='8.8' font-weight='700'>Champions · R$" & FORMAT(_ChAvg, "#,0") & "</text>" &
+"<circle cx='" & _BxLo & "' cy='" & _ByLo & "' r='" & _HrLo & "' fill='#8B5CF6' fill-opacity='0.20' stroke='#A78BFA' stroke-width='1.8'/><circle cx='" & _BxLo & "' cy='" & _ByLo & "' r='" & _CrLo & "' fill='#A78BFA'/><text x='" & _BxLo & "' y='" & _ByLo & "' dy='-20' text-anchor='middle' fill='#C4B5FD' font-size='8' font-weight='700'>Loyal</text>" &
+"<text x='668' y='496' fill='#F8FAFC' font-size='11' font-weight='700' letter-spacing='0.5'>ESTRATEGIA CRM RECOMENDADA</text>" &
+"<rect x='668' y='510' width='284' height='80' rx='8' fill='#181A2E' stroke='#14F1D9' stroke-opacity='0.45'/><rect x='668' y='510' width='4' height='80' rx='2' fill='#14F1D9'/><text x='684' y='530' fill='#14F1D9' font-size='10.2' font-weight='700'>PROMISING (54.3% cli.)</text><text x='684' y='549' fill='#F8FAFC' font-size='9.5'>Activación de 2ª compra</text><text x='684' y='567' fill='#909DBE' font-size='9'>Cupón de recompra + cross-selling</text><text x='684' y='581' fill='#909DBE' font-size='9'>antes de superar 180 días.</text>" &
+"<rect x='962' y='510' width='282' height='80' rx='8' fill='#181A2E' stroke='#3B82F6' stroke-opacity='0.45'/><rect x='962' y='510' width='4' height='80' rx='2' fill='#3B82F6'/><text x='978' y='530' fill='#60A5FA' font-size='10.2' font-weight='700'>CHAMPIONS (2.6% cli. / 18.2% rev.)</text><text x='978' y='549' fill='#F8FAFC' font-size='9.5'>Protección de ticket alto</text><text x='978' y='567' fill='#909DBE' font-size='9'>Envío prioritario SLA &lt; 8 días y</text><text x='978' y='581' fill='#909DBE' font-size='9'>programa VIP con atención dedicada.</text>" &
+"<rect x='668' y='602' width='284' height='80' rx='8' fill='#181A2E' stroke='#22D3EE' stroke-opacity='0.45'/><rect x='668' y='602' width='4' height='80' rx='2' fill='#22D3EE'/><text x='684' y='622' fill='#22D3EE' font-size='10.2' font-weight='700'>AT RISK / LOST (40.1% cli.)</text><text x='684' y='641' fill='#F8FAFC' font-size='9.5'>Campaña win-back selectiva</text><text x='684' y='659' fill='#909DBE' font-size='9'>Reactivación por categorías top y</text><text x='684' y='673' fill='#909DBE' font-size='9'>beneficio de flete gratis temporal.</text>" &
+"<rect x='962' y='602' width='282' height='80' rx='8' fill='#181A2E' stroke='#8B5CF6' stroke-opacity='0.45'/><rect x='962' y='602' width='4' height='80' rx='2' fill='#8B5CF6'/><text x='978' y='622' fill='#A78BFA' font-size='10.2' font-weight='700'>LOYAL (F = 2.11 avg)</text><text x='978' y='641' fill='#F8FAFC' font-size='9.5'>Referidos y fidelización</text><text x='978' y='659' fill='#909DBE' font-size='9'>Recompensas por frecuencia para</text><text x='978' y='673' fill='#909DBE' font-size='9'>impulsar migración a Champions.</text>"
+
+RETURN
+"<div style='width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#141126;display:flex;align-items:center;justify-content:center;font-family:Segoe UI,Inter,Arial,sans-serif;'>" &
+"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 82 1280 638' width='100%' height='100%' preserveAspectRatio='xMidYMid meet'>" &
+"<defs><radialGradient id='glowTL' cx='50%' cy='50%' r='50%'><stop offset='0%' stop-color='#2563EB' stop-opacity='0.22'/><stop offset='100%' stop-color='#2563EB' stop-opacity='0'/></radialGradient><radialGradient id='glowBR' cx='50%' cy='50%' r='50%'><stop offset='0%' stop-color='#00E5D1' stop-opacity='0.18'/><stop offset='100%' stop-color='#00E5D1' stop-opacity='0'/></radialGradient><radialGradient id='coreGlow' cx='50%' cy='50%' r='50%'><stop offset='0%' stop-color='#00E5D1' stop-opacity='0.28'/><stop offset='100%' stop-color='#00E5D1' stop-opacity='0'/></radialGradient><linearGradient id='cardStroke' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='#00E5D1' stop-opacity='0.55'/><stop offset='50%' stop-color='#3B82F6' stop-opacity='0.25'/><stop offset='100%' stop-color='#00E5D1' stop-opacity='0.45'/></linearGradient><linearGradient id='cyanBlueH' x1='0%' y1='0%' x2='100%' y2='0%'><stop offset='0%' stop-color='#00E5D1'/><stop offset='100%' stop-color='#2563EB'/></linearGradient><linearGradient id='cyanBlueV' x1='0%' y1='100%' x2='0%' y2='0%'><stop offset='0%' stop-color='#14F1D9'/><stop offset='100%' stop-color='#2563EB'/></linearGradient><linearGradient id='hudGrad' x1='0%' y1='50%' x2='100%' y2='0%'><stop offset='0%' stop-color='#2563EB'/><stop offset='55%' stop-color='#00E5D1'/><stop offset='100%' stop-color='#14F1D9'/></linearGradient><linearGradient id='tileWeb' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='#00E5D1' stop-opacity='0.20'/><stop offset='100%' stop-color='#2563EB' stop-opacity='0.09'/></linearGradient><linearGradient id='tileTda' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='#22D3EE' stop-opacity='0.16'/><stop offset='100%' stop-color='#2563EB' stop-opacity='0.07'/></linearGradient><linearGradient id='tileSub' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='#8B5CF6' stop-opacity='0.14'/><stop offset='100%' stop-color='#2563EB' stop-opacity='0.06'/></linearGradient><linearGradient id='tileDeb' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='#3B82F6' stop-opacity='0.14'/><stop offset='100%' stop-color='#00E5D1' stop-opacity='0.05'/></linearGradient><linearGradient id='area1' x1='0%' y1='0%' x2='0%' y2='100%'><stop offset='0%' stop-color='#14F1D9' stop-opacity='0.42'/><stop offset='100%' stop-color='#14F1D9' stop-opacity='0.01'/></linearGradient><linearGradient id='area2' x1='0%' y1='0%' x2='0%' y2='100%'><stop offset='0%' stop-color='#22D3EE' stop-opacity='0.30'/><stop offset='100%' stop-color='#22D3EE' stop-opacity='0.01'/></linearGradient><linearGradient id='area3' x1='0%' y1='0%' x2='0%' y2='100%'><stop offset='0%' stop-color='#3B82F6' stop-opacity='0.42'/><stop offset='100%' stop-color='#2563EB' stop-opacity='0.02'/></linearGradient><linearGradient id='warnGrad' x1='0%' y1='0%' x2='100%' y2='0%'><stop offset='0%' stop-color='#F59E0B'/><stop offset='100%' stop-color='#EF4444'/></linearGradient><linearGradient id='warnRev' x1='0%' y1='0%' x2='100%' y2='0%'><stop offset='0%' stop-color='#EF4444'/><stop offset='100%' stop-color='#F59E0B'/></linearGradient><linearGradient id='warnV' x1='0%' y1='100%' x2='0%' y2='0%'><stop offset='0%' stop-color='#F59E0B'/><stop offset='100%' stop-color='#EF4444'/></linearGradient><linearGradient id='purpleGrad' x1='0%' y1='0%' x2='100%' y2='0%'><stop offset='0%' stop-color='#3B82F6'/><stop offset='100%' stop-color='#8B5CF6'/></linearGradient><linearGradient id='specGrad' x1='0%' y1='0%' x2='100%' y2='0%'><stop offset='0%' stop-color='#14F1D9'/><stop offset='28%' stop-color='#22D3EE'/><stop offset='54%' stop-color='#3B82F6'/><stop offset='76%' stop-color='#8B5CF6'/><stop offset='100%' stop-color='#EF4444'/></linearGradient><linearGradient id='specArea' x1='0%' y1='0%' x2='100%' y2='0%'><stop offset='0%' stop-color='#14F1D9' stop-opacity='0.34'/><stop offset='28%' stop-color='#22D3EE' stop-opacity='0.28'/><stop offset='54%' stop-color='#3B82F6' stop-opacity='0.26'/><stop offset='76%' stop-color='#8B5CF6' stop-opacity='0.26'/><stop offset='100%' stop-color='#EF4444' stop-opacity='0.32'/></linearGradient><linearGradient id='slopeGrad' x1='0%' y1='0%' x2='100%' y2='0%'><stop offset='0%' stop-color='#14F1D9'/><stop offset='100%' stop-color='#EF4444'/></linearGradient></defs>" &
+"<rect x='0' y='82' width='1280' height='638' fill='#141126'/>" &
+"<circle cx='140' cy='110' r='260' fill='url(#glowTL)'/>" &
+"<circle cx='1140' cy='600' r='280' fill='url(#glowBR)'/>" &
+_Kpis & _LeftTop & _LeftBot & _Right &
+"</svg></div>"
