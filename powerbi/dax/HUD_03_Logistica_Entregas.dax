@@ -1,7 +1,11 @@
 HUD_03_Logistica_Entregas =
 VAR _LatePct = COALESCE([Late %], 0)
+VAR _OnTime = COALESCE([On Time %], 0)
 VAR _AvgDays = COALESCE([Avg Delivery Days], 0)
 VAR _Ord = COALESCE([Orders], 0)
+VAR _OnTimeOrd = MAX(0, _Ord - COALESCE([Late Orders], 0))
+VAR _EstDays = COALESCE(CALCULATE(AVERAGEX(fact_orders, DATEDIFF(fact_orders[order_purchase_timestamp], fact_orders[order_estimated_delivery_date], DAY)), fact_orders[order_status] = "delivered", NOT ISBLANK(fact_orders[order_estimated_delivery_date])), 0)
+VAR _MarginDays = _EstDays - _AvgDays
 
 VAR _StBase = ADDCOLUMNS(VALUES(dim_customer[customer_state]), "@ord", [Orders], "@lp", COALESCE([Late %], 0), "@ad", COALESCE([Avg Delivery Days], 0))
 VAR _MinOrd = IF(ISFILTERED(dim_customer[customer_state]), 1, 50)
@@ -18,7 +22,50 @@ VAR _WorstLP = COALESCE(MAXX(FILTER(_StR10, [@rk] = 1), [@lp]), 0)
 VAR _K1D = SUBSTITUTE(FORMAT(MIN(1, MAX(0.02, _LatePct * 4)) * 150.80, "0.00"), ",", ".")
 VAR _K2D = SUBSTITUTE(FORMAT(MIN(1, MAX(0.02, _AvgDays / 30)) * 150.80, "0.00"), ",", ".")
 VAR _K3D = SUBSTITUTE(FORMAT(MIN(1, MAX(0.02, _WorstLP * 3.5)) * 150.80, "0.00"), ",", ".")
-VAR _K4D = SUBSTITUTE(FORMAT(0.7631 * 150.80, "0.00"), ",", ".")
+VAR _K4D = SUBSTITUTE(FORMAT(MIN(1, MAX(0.02, _OnTime)) * 150.80, "0.00"), ",", ".")
+
+VAR _SelYr3 = IF(ISFILTERED(dim_date[year]), MAX(dim_date[year]), 2018)
+VAR _MStart3 = IF(_SelYr3 = 2018, 3, 7)
+VAR _MEnd3 = IF(_SelYr3 = 2018, 8, 12)
+VAR _MoLate = ADDCOLUMNS(SUMMARIZE(FILTER(ALL(dim_date), dim_date[year] = _SelYr3 && dim_date[month] >= _MStart3 && dim_date[month] <= _MEnd3), dim_date[year], dim_date[month]), "@lp", COALESCE(CALCULATE([Late %]), 0))
+VAR _MLV1 = COALESCE(MAXX(FILTER(_MoLate, dim_date[month] = _MStart3), [@lp]), 0)
+VAR _MLV2 = COALESCE(MAXX(FILTER(_MoLate, dim_date[month] = _MStart3 + 1), [@lp]), 0)
+VAR _MLV3 = COALESCE(MAXX(FILTER(_MoLate, dim_date[month] = _MStart3 + 2), [@lp]), 0)
+VAR _MLV4 = COALESCE(MAXX(FILTER(_MoLate, dim_date[month] = _MStart3 + 3), [@lp]), 0)
+VAR _MLV5 = COALESCE(MAXX(FILTER(_MoLate, dim_date[month] = _MStart3 + 4), [@lp]), 0)
+VAR _MLV6 = COALESCE(MAXX(FILTER(_MoLate, dim_date[month] = _MStart3 + 5), [@lp]), 0)
+VAR _MLL1 = IF(_SelYr3 = 2018, "Mar", "Jul")
+VAR _MLL2 = IF(_SelYr3 = 2018, "Abr", "Ago")
+VAR _MLL3 = IF(_SelYr3 = 2018, "May", "Sep")
+VAR _MLL4 = IF(_SelYr3 = 2018, "Jun", "Oct")
+VAR _MLL5 = IF(_SelYr3 = 2018, "Jul", "Nov")
+VAR _MLL6 = IF(_SelYr3 = 2018, "Ago", "Dic")
+VAR _LMax = MAX(0.15, MAX(_MLV1, MAX(_MLV2, MAX(_MLV3, MAX(_MLV4, MAX(_MLV5, _MLV6))))) * 1.25)
+VAR _LY1 = SUBSTITUTE(FORMAT(642 - (_MLV1 / _LMax) * 90, "0.0"), ",", ".")
+VAR _LY2 = SUBSTITUTE(FORMAT(642 - (_MLV2 / _LMax) * 90, "0.0"), ",", ".")
+VAR _LY3 = SUBSTITUTE(FORMAT(642 - (_MLV3 / _LMax) * 90, "0.0"), ",", ".")
+VAR _LY4 = SUBSTITUTE(FORMAT(642 - (_MLV4 / _LMax) * 90, "0.0"), ",", ".")
+VAR _LY5 = SUBSTITUTE(FORMAT(642 - (_MLV5 / _LMax) * 90, "0.0"), ",", ".")
+VAR _LY6 = SUBSTITUTE(FORMAT(642 - (_MLV6 / _LMax) * 90, "0.0"), ",", ".")
+VAR _SlaY = SUBSTITUTE(FORMAT(MAX(552, 642 - (0.10 / _LMax) * 90), "0.0"), ",", ".")
+VAR _LateCurve = "M 696 " & _LY1 & " C 718 " & _LY1 & ", 724 " & _LY2 & ", 746 " & _LY2 & " C 768 " & _LY2 & ", 774 " & _LY3 & ", 796 " & _LY3 & " C 818 " & _LY3 & ", 824 " & _LY4 & ", 846 " & _LY4 & " C 868 " & _LY4 & ", 874 " & _LY5 & ", 896 " & _LY5 & " C 918 " & _LY5 & ", 924 " & _LY6 & ", 946 " & _LY6
+VAR _LPkVal = MAX(_MLV1, MAX(_MLV2, MAX(_MLV3, MAX(_MLV4, MAX(_MLV5, _MLV6)))))
+VAR _LMnVal = MIN(_MLV1, MIN(_MLV2, MIN(_MLV3, MIN(_MLV4, MIN(_MLV5, _MLV6)))))
+VAR _LPkIdx = IF(_MLV1 = _LPkVal, 1, IF(_MLV2 = _LPkVal, 2, IF(_MLV3 = _LPkVal, 3, IF(_MLV4 = _LPkVal, 4, IF(_MLV5 = _LPkVal, 5, 6)))))
+VAR _LPkMo = SWITCH(_LPkIdx, 1, _MLL1, 2, _MLL2, 3, _MLL3, 4, _MLL4, 5, _MLL5, _MLL6)
+VAR _LPkX = 696 + (_LPkIdx - 1) * 50
+VAR _LPkYNum = 642 - (_LPkVal / _LMax) * 90
+VAR _LPkBoxX = MIN(858, MAX(670, _LPkX - 44))
+VAR _LPkBoxY = MAX(526, _LPkYNum - 25)
+VAR _LPkYS = SUBSTITUTE(FORMAT(_LPkYNum, "0.0"), ",", ".")
+VAR _LPkBYS = SUBSTITUTE(FORMAT(_LPkBoxY, "0.0"), ",", ".")
+VAR _LPkTYS = SUBSTITUTE(FORMAT(_LPkBoxY + 11, "0.0"), ",", ".")
+VAR _LC1 = IF(_MLV1 >= 0.10, "#F87171", "#14F1D9")
+VAR _LC2 = IF(_MLV2 >= 0.10, "#F87171", "#14F1D9")
+VAR _LC3 = IF(_MLV3 >= 0.10, "#F87171", "#14F1D9")
+VAR _LC4 = IF(_MLV4 >= 0.10, "#F87171", "#14F1D9")
+VAR _LC5 = IF(_MLV5 >= 0.10, "#F87171", "#14F1D9")
+VAR _LC6 = IF(_MLV6 >= 0.10, "#F87171", "#14F1D9")
 
 VAR _Dumbbells =
   CONCATENATEX(
@@ -119,14 +166,14 @@ VAR _Kpis =
 "<text x='903' y='141' text-anchor='middle' fill='#F8FAFC' font-size='11' font-weight='700'>" & FORMAT(_WorstLP, "0%") & "</text>" &
 "<rect x='959' y='88' width='301' height='98' rx='12' fill='#1D2035' stroke='url(#cardStroke)'/>" &
 "<rect x='973' y='104' width='3' height='66' rx='1.5' fill='url(#cyanBlueV)'/>" &
-"<text x='985' y='111' fill='#909DBE' font-size='9.5' font-weight='600' letter-spacing='0.45'>PRECISIÓN MODELO ML</text>" &
-"<text x='985' y='145' fill='#F8FAFC' font-size='25' font-weight='700'>" & "0.763 AUC" & "</text>" &
-"<text x='985' y='167' fill='#909DBE' font-size='10'>" & "F1: 0.357 · Umbral OOB: 0.239" & "</text>" &
+"<text x='985' y='111' fill='#909DBE' font-size='9.5' font-weight='600' letter-spacing='0.45'>ENTREGAS A TIEMPO</text>" &
+"<text x='985' y='145' fill='#F8FAFC' font-size='25' font-weight='700'>" & SUBSTITUTE(FORMAT(_OnTime * 100, "0.0"), ",", ".") & "%" & "</text>" &
+"<text x='985' y='167' fill='#909DBE' font-size='10'>" & "Promesa " & SUBSTITUTE(FORMAT(_EstDays, "0.0"), ",", ".") & "d (" & IF(_MarginDays >= 0, "+", "") & SUBSTITUTE(FORMAT(_MarginDays, "0.0"), ",", ".") & "d)" & "</text>" &
 "<rect x='1113' y='99' width='66' height='18' rx='9' fill='#00E5D1' fill-opacity='0.14' stroke='#00E5D1' stroke-opacity='0.45'/>" &
-"<text x='1146' y='111' text-anchor='middle' fill='#14F1D9' font-size='9' font-weight='700'>" & "Balanceado" & "</text>" &
+"<text x='1146' y='111' text-anchor='middle' fill='#14F1D9' font-size='9' font-weight='700'>" & FORMAT(_OnTimeOrd, "#,0") & "</text>" &
 "<circle cx='1216' cy='137' r='24' fill='none' stroke='#2A2F4D' stroke-width='7'/>" &
 "<circle cx='1216' cy='137' r='24' fill='none' stroke='url(#cyanBlueH)' stroke-width='7' stroke-linecap='round' stroke-dasharray='" & _K4D & " 150.80' transform='rotate(-90 1216 137)'/>" &
-"<text x='1216' y='141' text-anchor='middle' fill='#F8FAFC' font-size='11' font-weight='700'>" & "76%" & "</text>"
+"<text x='1216' y='141' text-anchor='middle' fill='#F8FAFC' font-size='11' font-weight='700'>" & FORMAT(_OnTime, "0%") & "</text>"
 VAR _Left =
 "<rect x='20' y='198' width='620' height='502' rx='12' fill='#1D2035' stroke='url(#cardStroke)'/>" &
 "<text x='38' y='224' fill='#F8FAFC' font-size='11.5' font-weight='700' letter-spacing='0.45'>ESTADOS CON MÁS RETRASOS VS. MEDIA</text>" &
@@ -170,24 +217,40 @@ VAR _RightTop =
 
 VAR _RightBot =
 "<rect x='652' y='472' width='608' height='228' rx='12' fill='#1D2035' stroke='url(#cardStroke)'/>" &
-"<text x='668' y='498' fill='#F8FAFC' font-size='11.2' font-weight='700' letter-spacing='0.45'>MODELO PREDICTIVO DE RETRASOS</text>" &
-"<text x='668' y='515' fill='#909DBE' font-size='9.5'>Desempeño antes del envío · 22.530 pedidos</text>" &
+"<text x='668' y='498' fill='#F8FAFC' font-size='10.8' font-weight='700' letter-spacing='0.4'>EVOLUCIÓN MENSUAL DE RETRASOS</text>" &
+"<text x='668' y='515' fill='#909DBE' font-size='9.2'>% tardíos · " & _SelYr3 & " " & _MLL1 & "–" & _MLL6 & " (techo SLA 10%)</text>" &
 "<circle cx='948' cy='492' r='8.5' fill='#181A2E' stroke='#00E5D1' stroke-opacity='0.5' stroke-width='1'/><text x='948' y='495' text-anchor='middle' fill='#14F1D9' font-size='9.5' font-weight='700'>?</text>" &
 "<text x='984' y='498' fill='#F8FAFC' font-size='11' font-weight='700' letter-spacing='0.45'>ORIGEN DE VENDEDORES</text>" &
 "<text x='984' y='515' fill='#909DBE' font-size='9.5'>Tamaño = pedidos · Color = % retraso</text>" &
 "<circle cx='1240' cy='492' r='8.5' fill='#181A2E' stroke='#00E5D1' stroke-opacity='0.5' stroke-width='1'/><text x='1240' y='495' text-anchor='middle' fill='#14F1D9' font-size='9.5' font-weight='700'>?</text>" &
 "<line x1='968' y1='494' x2='968' y2='682' stroke='#2A2F4D' stroke-width='1'/>" &
-"<circle cx='714' cy='588' r='34' fill='none' stroke='#2A2F4D' stroke-width='9' stroke-dasharray='106.81 213.63' transform='rotate(180 714 588)'/>" &
-"<circle cx='714' cy='588' r='34' fill='none' stroke='url(#cyanBlueH)' stroke-width='9' stroke-linecap='round' stroke-dasharray='81.51 213.63' transform='rotate(180 714 588)'/>" &
-"<text x='714' y='586' text-anchor='middle' fill='#F8FAFC' font-size='14' font-weight='700'>0.763</text><text x='714' y='604' text-anchor='middle' fill='#14F1D9' font-size='8.5' font-weight='700'>ROC-AUC</text>" &
-"<circle cx='812' cy='588' r='34' fill='none' stroke='#2A2F4D' stroke-width='9' stroke-dasharray='106.81 213.63' transform='rotate(180 812 588)'/>" &
-"<circle cx='812' cy='588' r='34' fill='none' stroke='url(#warnGrad)' stroke-width='9' stroke-linecap='round' stroke-dasharray='37.92 213.63' transform='rotate(180 812 588)'/>" &
-"<text x='812' y='586' text-anchor='middle' fill='#F8FAFC' font-size='14' font-weight='700'>35.5%</text><text x='812' y='604' text-anchor='middle' fill='#FBBF24' font-size='8.5' font-weight='700'>RECALL</text>" &
-"<circle cx='910' cy='588' r='34' fill='none' stroke='#2A2F4D' stroke-width='9' stroke-dasharray='106.81 213.63' transform='rotate(180 910 588)'/>" &
-"<circle cx='910' cy='588' r='34' fill='none' stroke='url(#purpleGrad)' stroke-width='9' stroke-linecap='round' stroke-dasharray='38.13 213.63' transform='rotate(180 910 588)'/>" &
-"<text x='910' y='586' text-anchor='middle' fill='#F8FAFC' font-size='14' font-weight='700'>0.357</text><text x='910' y='604' text-anchor='middle' fill='#A78BFA' font-size='8.5' font-weight='700'>F1 SCORE</text>" &
-"<rect x='674' y='624' width='276' height='26' rx='8' fill='#181A2E' stroke='#00E5D1' stroke-opacity='0.45'/><text x='812' y='640.5' text-anchor='middle' fill='#14F1D9' font-size='9' font-weight='700'>OOB threshold 0.239 · Precision 36.0% · +27% F1 vs base</text>" &
-"<text x='812' y='669' text-anchor='middle' fill='#909DBE' font-size='8.5'>Sin leakage · Recall base 19.2% → 35.5% con balanceo</text>" &
+"<line x1='696' y1='552' x2='946' y2='552' stroke='#2A2F4D' stroke-dasharray='2 3'/>" &
+"<line x1='696' y1='597' x2='946' y2='597' stroke='#2A2F4D' stroke-dasharray='2 3'/>" &
+"<line x1='696' y1='642' x2='946' y2='642' stroke='#3A4166'/>" &
+"<line x1='696' y1='" & _SlaY & "' x2='946' y2='" & _SlaY & "' stroke='#F59E0B' stroke-opacity='0.78' stroke-width='1.2' stroke-dasharray='4 3'/>" &
+"<text x='689' y='555' text-anchor='end' fill='#909DBE' font-size='7.8'>" & FORMAT(ROUND(_LMax * 100, 0), "0") & "%</text>" &
+"<text x='689' y='" & _SlaY & "' dy='3' text-anchor='end' fill='#FBBF24' font-size='7.5' font-weight='700'>10%</text>" &
+"<text x='689' y='645' text-anchor='end' fill='#909DBE' font-size='7.8'>0%</text>" &
+"<path d='" & _LateCurve & " L 946 642 L 696 642 Z' fill='#F59E0B' fill-opacity='0.14'/>" &
+"<path d='" & _LateCurve & "' fill='none' stroke='url(#warnGrad)' stroke-width='2.4' stroke-linecap='round'/>" &
+"<circle cx='696' cy='" & _LY1 & "' r='4.0' fill='" & _LC1 & "' stroke='#141126' stroke-width='1.2'/>" &
+"<circle cx='746' cy='" & _LY2 & "' r='4.0' fill='" & _LC2 & "' stroke='#141126' stroke-width='1.2'/>" &
+"<circle cx='796' cy='" & _LY3 & "' r='4.0' fill='" & _LC3 & "' stroke='#141126' stroke-width='1.2'/>" &
+"<circle cx='846' cy='" & _LY4 & "' r='4.0' fill='" & _LC4 & "' stroke='#141126' stroke-width='1.2'/>" &
+"<circle cx='896' cy='" & _LY5 & "' r='4.0' fill='" & _LC5 & "' stroke='#141126' stroke-width='1.2'/>" &
+"<circle cx='946' cy='" & _LY6 & "' r='4.0' fill='" & _LC6 & "' stroke='#141126' stroke-width='1.2'/>" &
+"<circle cx='" & _LPkX & "' cy='" & _LPkYS & "' r='7.5' fill='#F87171' fill-opacity='0.26'/>" &
+"<circle cx='" & _LPkX & "' cy='" & _LPkYS & "' r='3.5' fill='#F8FAFC'/>" &
+"<rect x='" & _LPkBoxX & "' y='" & _LPkBYS & "' width='88' height='16' rx='8' fill='#181A2E' stroke='#F87171' stroke-opacity='0.78'/>" &
+"<text x='" & (_LPkBoxX + 44) & "' y='" & _LPkTYS & "' text-anchor='middle' fill='#F87171' font-size='7.8' font-weight='700'>Pico " & _LPkMo & ": " & SUBSTITUTE(FORMAT(_LPkVal * 100, "0.0"), ",", ".") & "%</text>" &
+"<text x='696' y='658' text-anchor='middle' fill='#909DBE' font-size='8.2'>" & _MLL1 & "</text>" &
+"<text x='746' y='658' text-anchor='middle' fill='#909DBE' font-size='8.2'>" & _MLL2 & "</text>" &
+"<text x='796' y='658' text-anchor='middle' fill='#909DBE' font-size='8.2'>" & _MLL3 & "</text>" &
+"<text x='846' y='658' text-anchor='middle' fill='#909DBE' font-size='8.2'>" & _MLL4 & "</text>" &
+"<text x='896' y='658' text-anchor='middle' fill='#909DBE' font-size='8.2'>" & _MLL5 & "</text>" &
+"<text x='946' y='658' text-anchor='middle' fill='#909DBE' font-size='8.2'>" & _MLL6 & "</text>" &
+"<rect x='674' y='667' width='272' height='22' rx='6' fill='#181A2E' stroke='#2A2F4D'/>" &
+"<text x='810' y='681' text-anchor='middle' fill='#909DBE' font-size='8.0'>Techo 10% · Máx " & SUBSTITUTE(FORMAT(_LPkVal * 100, "0.0"), ",", ".") & "% · Mín " & SUBSTITUTE(FORMAT(_LMnVal * 100, "0.0"), ",", ".") & "%</text>" &
 _SelBubbles
 
 RETURN
@@ -198,4 +261,4 @@ RETURN
 "<circle cx='140' cy='110' r='260' fill='url(#glowTL)'/>" &
 "<circle cx='1140' cy='600' r='280' fill='url(#glowBR)'/>" &
 _Kpis & _Left & _RightTop & _RightBot &
-"</svg><div style='position:absolute;left:1.56%;top:0.94%;width:23.52%;height:15.36%;cursor:help;' title='Pedidos con retraso&#10;Porcentaje y cantidad total de pedidos entregados después de la fecha estimada.&#10;Fuente: fact_orders.'></div><div style='position:absolute;left:26.02%;top:0.94%;width:23.52%;height:15.36%;cursor:help;' title='Tiempo de entrega&#10;Días calendario promedio transcurridos entre la compra y la recepción por el cliente.&#10;Fuente: fact_orders.'></div><div style='position:absolute;left:50.47%;top:0.94%;width:23.52%;height:15.36%;cursor:help;' title='Estado más lento&#10;Estado con la mayor tasa de retrasos considerando al menos 50 pedidos (o el estado filtrado).&#10;Fuente: fact_orders + dim_customer.'></div><div style='position:absolute;left:74.92%;top:0.94%;width:23.52%;height:15.36%;cursor:help;' title='Precisión modelo ML&#10;Capacidad del modelo Random Forest balanceado para anticipar pedidos tardíos antes del envío (ROC-AUC 0.763).&#10;Fuente: notebook 03_delay_prediction.ipynb.'></div><div style='position:absolute;left:1.56%;top:18.18%;width:48.44%;height:78.68%;cursor:help;' title='Estados con más retrasos vs. media nacional&#10;Cada línea muestra cuánto se aleja un estado del promedio del país (punto hueco). El halo alrededor del punto refleja los días promedio de entrega.&#10;Fuente: fact_orders + dim_customer.'></div><div style='position:absolute;left:50.94%;top:18.18%;width:47.50%;height:41.07%;cursor:help;' title='Distribución de tiempos de entrega&#10;Agrupa los pedidos por rango de días desde la compra hasta la entrega, destacando el pico más frecuente y el promedio general.&#10;Fuente: fact_orders (delivery_days).'></div><div style='position:absolute;left:50.94%;top:61.13%;width:24.69%;height:35.74%;cursor:help;' title='Modelo predictivo de retrasos&#10;Resume qué tan bien el algoritmo detecta retrasos en 22.530 pedidos de prueba sin usar datos futuros. Umbral optimizado fuera de muestra (OOB 0.239).&#10;Fuente: 03_delay_prediction.ipynb.'></div><div style='position:absolute;left:75.62%;top:61.13%;width:22.81%;height:35.74%;cursor:help;' title='Origen de vendedores&#10;Compara los 4 estados donde despachan más vendedores. El tamaño representa pedidos enviados y el color indica si su tasa de retraso supera el 8%.&#10;Fuente: fact_order_items + dim_seller + fact_orders.'></div></div>"
+"</svg><div style='position:absolute;left:1.56%;top:0.94%;width:23.52%;height:15.36%;cursor:help;' title='Pedidos con retraso&#10;Porcentaje y cantidad total de pedidos entregados después de la fecha estimada.&#10;Fuente: fact_orders.'></div><div style='position:absolute;left:26.02%;top:0.94%;width:23.52%;height:15.36%;cursor:help;' title='Tiempo de entrega&#10;Días calendario promedio transcurridos entre la compra y la recepción por el cliente.&#10;Fuente: fact_orders.'></div><div style='position:absolute;left:50.47%;top:0.94%;width:23.52%;height:15.36%;cursor:help;' title='Estado más lento&#10;Estado con la mayor tasa de retrasos considerando al menos 50 pedidos (o el estado filtrado).&#10;Fuente: fact_orders + dim_customer.'></div><div style='position:absolute;left:74.92%;top:0.94%;width:23.52%;height:15.36%;cursor:help;' title='Entregas a tiempo&#10;Porcentaje y cantidad de pedidos recibidos en o antes de la fecha prometida. También compara la promesa promedio frente al tiempo real.&#10;Fuente: fact_orders.'></div><div style='position:absolute;left:1.56%;top:18.18%;width:48.44%;height:78.68%;cursor:help;' title='Estados con más retrasos vs. media nacional&#10;Cada línea muestra cuánto se aleja un estado del promedio del país (punto hueco). El halo alrededor del punto refleja los días promedio de entrega.&#10;Fuente: fact_orders + dim_customer.'></div><div style='position:absolute;left:50.94%;top:18.18%;width:47.50%;height:41.07%;cursor:help;' title='Distribución de tiempos de entrega&#10;Agrupa los pedidos por rango de días desde la compra hasta la entrega, destacando el pico más frecuente y el promedio general.&#10;Fuente: fact_orders (delivery_days).'></div><div style='position:absolute;left:50.94%;top:61.13%;width:24.69%;height:35.74%;cursor:help;' title='Evolución mensual de retrasos&#10;Muestra cómo varió el porcentaje de pedidos tardíos mes a mes en el año filtrado, comparado contra un techo de referencia del 10%. Puntos rojos superan el techo.&#10;Fuente: fact_orders + dim_date.'></div><div style='position:absolute;left:75.62%;top:61.13%;width:22.81%;height:35.74%;cursor:help;' title='Origen de vendedores&#10;Compara los 4 estados donde despachan más vendedores. El tamaño representa pedidos enviados y el color indica si su tasa de retraso supera el 8%.&#10;Fuente: fact_order_items + dim_seller + fact_orders.'></div></div>"

@@ -1,42 +1,68 @@
-# Proyecto: Retail Intelligence — MCPs Locales (Figma + Power BI)
+# Proyecto: Retail Intelligence (Olist E-Commerce Brasil)
 
-## MCPs configurados
+## Resumen del proyecto
+Análisis end-to-end del dataset **Olist Brazilian E-Commerce (2016–2018)** con **96.478 pedidos entregados** y **93.358 clientes únicos** (`customer_unique_id`).
+- **Modelo estrella y export:** `data/processed/powerbi/` (9 tablas del modelo estrella + `rfm_segments.csv`), generado desde `src/export_powerbi.py`.
+- **Notebooks analíticos y ML/NLP:** `notebooks/` (EDA, segmentación RFM por cliente único, predicción balanceada de retrasos con Random Forest y análisis de sentimiento TF-IDF + Regresión Logística).
+- **App interactiva de ML/exploración:** `app/streamlit_app.py` (los KPIs técnicos de evaluación ML/NLP viven en notebooks, `src/train.py` y Streamlit — **no** en el tablero ejecutivo de Power BI).
+- **Tablero Power BI:** `powerbi/Retail_Intelligence.pbip` (5 páginas `1280×720` Dark HUD) + `powerbi/retail_intelligence.pdf` + capturas 2× en `docs/dashboard_01_resumen.png`..`05`.
+- **Skill reutilizable:** `.agents/skills/figma-powerbi-hud-dashboard/` (replicado en `~/.gemini/config/skills/figma-powerbi-hud-dashboard/`).
 
-### 1. Figma Console MCP (traído de `Figma_tablero_PBI_1`)
-- Config local (opencode): `opencode.json` → servidor `figma-console` (`npx -y figma-console-mcp@latest`)
-- Plugin Antigravity: `figma-console` (`C:\Users\DELL\.gemini\config\plugins\figma-console\`)
-- Lanzador del plugin: `scripts/launch.mjs`
-- Token: `~/.secrets/figma-token` (fuera del proyecto; nunca commitear ni escribir en el chat)
-- Plugin Desktop Bridge en Figma Desktop: `C:\Users\DELL\.figma-console-mcp\plugin\manifest.json`
-  - Abrir en Figma Desktop: `Plugins → Development → Figma Desktop Bridge`
-- Puerto WebSocket: `9223` (fallback `9224–9232`)
-- Validación rápida: llamar `figma_get_status` con `probe: true`.
+## MCPs locales configurados
+
+### 1. Figma Console MCP
+- Config local (opencode): `opencode.json` → servidor `figma-console` (`npx -y figma-console-mcp@latest`).
+- Plugin Antigravity: `figma-console` (`C:\Users\DELL\.gemini\config\plugins\figma-console\`).
+- Token: `~/.secrets/figma-token` (fuera del repositorio; **nunca** commitear ni mostrar en chat).
+- Plugin Desktop Bridge en Figma Desktop: `C:\Users\DELL\.figma-console-mcp\plugin\manifest.json` (`Plugins → Development → Figma Desktop Bridge`).
+- Puerto WebSocket: `9223` (fallback `9224–9232`).
+- Validación rápida: `figma_get_status` con `probe: true`. Con múltiples archivos abiertos, pasar siempre `fileKey: "kMTeJkAvDNzzQdb7cKWRAe"` en `figma_execute` y **no** tocar archivos ajenos (p. ej., `SECOP II`).
 
 ### 2. Power BI Modeling MCP (`microsoft/powerbi-modeling-mcp`)
-- Config local (opencode): `opencode.json` → servidor `powerbi-modeling-mcp` (`npx -y @microsoft/powerbi-modeling-mcp@latest --start`)
-- Config global Antigravity: `C:\Users\DELL\.gemini\config\mcp_config.json`
-- EULA de Microsoft requerida antes del primer uso: https://go.microsoft.com/fwlink/?LinkId=2381247
-  - Revisar y aceptar explícitamente antes de ejecutar `accept_eula` (o pasar `--accept-eula` / `PBI_MODELING_MCP_ACCEPT_EULA=true`).
-- Validación rápida: con Power BI Desktop abierto en un `.pbix`, usar `connection_operations` con `operation: "ListLocalInstances"`.
+- Config local (opencode): `opencode.json` → servidor `powerbi-modeling-mcp` (`npx -y @microsoft/powerbi-modeling-mcp@latest --start`).
+- Config global Antigravity: `C:\Users\DELL\.gemini\config\mcp_config.json`.
+- EULA de Microsoft: https://go.microsoft.com/fwlink/?LinkId=2381247
+- Validación rápida: con Power BI Desktop abierto en `powerbi/Retail_Intelligence.pbip`, usar `connection_operations` con `operation: "ListLocalInstances"`. Verificar `MainWindowTitle` antes de conectar o reiniciar para **nunca** tocar otras instancias abiertas (p. ej., `ContratacionColombia`).
 
-## Lienzo Figma existente (referencia de `Figma_tablero_PBI_1`)
+## Arquitectura Power BI (`powerbi/Retail_Intelligence.pbip`)
 
-- Archivo: `Retail_Intelligence` (fileKey `kMTeJkAvDNzzQdb7cKWRAe`)
-- Página: `Page 1`
-- Frame activo: `Dashboard Retail Intelligence · HUD 1280×720` (node ID `7:4`, `x: 640, y: -460`)
-- Frame anterior (respaldo): `Dashboard Power BI · 1080×920` (node ID `2:2`)
-- Tamaño activo: `1280 × 720 px` (Power BI 16:9), padding `20`, gap `12`
-- Paleta Dark HUD: fondo `#141126`; tarjetas `#1D2035` / `#181A2E`; track `#2A2F4D`; acentos degradado cian `#00E5D1` / `#14F1D9` → azul `#2563EB` / `#3B82F6`; texto `#F8FAFC` / `#909DBE`
-- Tipografía: `Space Grotesk` (display/KPIs) + `Inter` (etiquetas/filtros)
+- **Visual personalizado:** **HTML Content Secure** (`htmlContent443BE3AD55E043BF878BED274D3A6865`), esquemas `report/3.5.0` y `visualContainer/2.7.0`.
+- **Distribución por página (`1280×720`, 16:9):**
+  - **Barra superior (`y: 12, height: 64`):** `v_hdr_left` (`x: 20, w: 484`), 3 segmentadores nativos Dropdown sincronizados entre las 5 páginas (`AÑO` / `sg_anio`, `ESTADO` / `sg_estado`, `SEGMENTO RFM` / `sg_segmento`) y `v_hdr_right` (`x: 1040, w: 220`).
+  - **Encabezados anti-colapso:** `HUD_0X_Header_L` y `HUD_0X_Header_R` usan `<svg>` inline autoproporcionado (`viewBox 484×60` y `220×60`) porque `.htmlViewerEntry` colapsa contenedores flex `height:100%`.
+  - **Cuerpo (`x: 0, y: 82, w: 1280, h: 638`):** visual único `v_hud_body` (`viewBox='0 82 1280 638'`).
+- **Principios de visualización y contenido:**
+  - Gráficos SVG inspirados en [100.datavizproject.com](https://100.datavizproject.com/).
+  - **100% métricas de negocio dinámicas con filtros** (sin métricas estáticas de evaluación ML/NLP como `ROC-AUC`, `OOB`, `F1` o `coef -` en las páginas ejecutivas).
+  - **Títulos simples y educativos** sin jerga de tipos de gráfico.
+  - **Tooltips DOMPurify-safe:** ícono `?` en cada gráfico + capas HTML `<div>` transparentes con `title='...'` (explicación + fuente; `39` tooltips en total: `10` P1, `7` P2, `8` P3, `7` P4, `7` P5).
+  - **Decimales seguros para SVG:** usar `SUBSTITUTE(FORMAT(val, "0.0"), ",", ".")`.
+  - **Medidas DAX fuente:** `powerbi/dax/HUD_*.dax` sincronizadas en `powerbi/Retail_Intelligence.SemanticModel/definition/tables/_Medidas.tmdl`.
 
-### Estructura actual del frame `7:4`
-1. `01 · Header` (`1240 × 56`): título `RETAIL INTELLIGENCE`, filtros, badge y fecha.
-2. `02 · KPIs` (`1240 × 98`): 4 tarjetas con métrica, delta y anillo circular.
-3. `03 · Fila media` (`1240 × 268`): 3 visuales (`7:69`, `7:72`, `7:75`).
-4. `04 · Fila inferior` (`1240 × 222`): 3 visuales (`7:79`, `7:82`, `7:85`).
+### Páginas del tablero
+1. `01 · Resumen Ejecutivo` — Ingresos, entregas a tiempo, clientes únicos, calificación media, medios de pago, top 4 categorías, evolución mensual, top 6 estados, ingresos RFM y cumplimiento SLA (`Real` vs. `Promesa`).
+2. `02 · Ventas y Categorías` — Venta de productos, flete, unidades, categorías activas, top 10 categorías por ingresos, comparativa de las 6 líderes y preferencia de cuotas.
+3. `03 · Logística y Entregas` — Pedidos con retraso, tiempo de entrega, estado más lento, entregas a tiempo (`Promesa` y margen), brecha por estado vs. media nacional, distribución de tiempos, evolución mensual de retrasos (techo SLA 10%) y origen de vendedores.
+4. `04 · Clientes RFM` — Clientes únicos, frecuentes, días sin comprar, ticket VIP, concentración de ingresos vs. clientes, perfil comparativo y mapa de valor con acciones CRM.
+5. `05 · Reviews y Sentimiento` — Calificación media, positivas, negativas, con comentario, balance 1–5★, impacto de retrasos en satisfacción y motivos principales de quejas (escala `0–100`, centro dinámico `DETRACTORES %` y tarjeta `IMPACTO DEL RETRASO`).
 
-## Flujo de trabajo
+## Lienzo Figma (`Retail_Intelligence`, `fileKey: kMTeJkAvDNzzQdb7cKWRAe`)
 
-- **Figma**: crear/modificar con `figma_execute`; tras cambios visuales ejecutar `figma_capture_screenshot` para verificar alineación y espaciado.
-- **Power BI**: importar los 10 CSVs de `data/processed/powerbi/` (9 tablas del modelo estrella + `rfm_segments.csv`) en `powerbi/retail_intelligence.pbix`, luego construir relaciones, medidas DAX y visuales con `powerbi-modeling-mcp`.
-- **Seguridad**: nunca escribir tokens ni credenciales en archivos del repositorio ni en el chat.
+- **Página activa:** `Olist · Dashboard HUD` (`id: 14:2`) — **5 frames `1280×720`** (`gap: 80px`, `y: 0`):
+  - `23:1165` — `01 · Resumen Ejecutivo` (`x: 0`)
+  - `22:2` — `02 · Ventas y Categorías` (`x: 1360`)
+  - `23:1611` — `03 · Logística y Entregas` (`x: 2720`)
+  - `23:599` — `04 · Clientes RFM` (`x: 4080`)
+  - `24:1891` — `05 · Reviews y Sentimiento` (`x: 5440`)
+- **Página de respaldo (no modificar):** `Page 1` (`0:1`), contiene `2:2` (`1080×920`) y `7:4` (`1280×720`).
+- **Paleta Dark HUD:** fondo `#141126`; tarjetas `#1D2035` / `#181A2E`; track `#2A2F4D`; borde slicer `#22596B`; acentos cian `#00E5D1` / `#14F1D9` → azul `#2563EB` / `#3B82F6`; alerta `#F59E0B` → `#EF4444`; secundario `#8B5CF6`; texto `#F8FAFC` / `#909DBE`.
+
+## Flujo de trabajo y verificación
+
+1. Generar/editar medidas DAX (`powerbi/dax/HUD_*.dax`) validando cero `VAR` duplicados, cero jerga técnica/ML y cero plantillas sin expandir.
+2. Sincronizar `_Medidas.tmdl`, reiniciar **solo** la instancia `Retail_Intelligence` de Power BI Desktop y ejecutar `RefreshWithXMLA Full`.
+3. Ejecutar consultas DAX en vivo (estado base + filtros cruzados, p. ej., `SP` y `2017`), validar XML `<svg>` estricto y ausencia de `NaN`/`Infinity`/`undefined`/`null` (regex sensible a mayúsculas).
+4. Renderizar PNGs 2× (`docs/dashboard_01..05_*.png`), PDF vectorial (`powerbi/retail_intelligence.pdf`) y SVGs completos `1280×720` con Playwright; hacer QA visual con `read_file`.
+5. Importar SVGs en Figma con `figma_execute` usando **strings SVG inline** (nunca `fetch` local), verificando `exportAsync` y persistencia final de los 5 frames y respaldos en `Page 1`.
+6. Correr `pytest -q` y crear commit local en Git (**no hacer `push`** salvo solicitud explícita).
+- **Seguridad:** nunca escribir tokens ni credenciales en archivos del repositorio ni en el chat.
