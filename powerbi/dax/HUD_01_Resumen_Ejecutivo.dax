@@ -10,14 +10,13 @@ VAR _Ticket = COALESCE([Avg Ticket], 0)
 VAR _AvgDays = COALESCE([Avg Delivery Days], 0)
 VAR _EstDays = COALESCE(CALCULATE(AVERAGEX(fact_orders, DATEDIFF(fact_orders[order_purchase_timestamp], fact_orders[order_estimated_delivery_date], DAY)), fact_orders[order_status] = "delivered", NOT ISBLANK(fact_orders[order_estimated_delivery_date])), 0)
 VAR _RepCust = COALESCE([Repeat Customers], 0)
+VAR _PosPct1 = COALESCE([Positive Reviews %], 0)
 
-VAR _K1Pct = MIN(1, MAX(0.02, _DelivPct))
-VAR _K2Pct = MIN(1, MAX(0.02, _OnTime))
-VAR _K3Pct = MIN(1, MAX(0.02, DIVIDE(_Cust, 95000, 0)))
-VAR _K4Pct = MIN(1, MAX(0.02, DIVIDE(_AvgRev, 5, 0)))
+VAR _K1Pct = MIN(1, MAX(0.03, _DelivPct))
+VAR _K2Pct = MIN(1, MAX(0.03, _OnTime))
+VAR _K4Pct = MIN(1, MAX(0.03, _PosPct1))
 VAR _K1D = SUBSTITUTE(FORMAT(_K1Pct * 150.80, "0.00"), ",", ".")
 VAR _K2D = SUBSTITUTE(FORMAT(_K2Pct * 150.80, "0.00"), ",", ".")
-VAR _K3D = SUBSTITUTE(FORMAT(_K3Pct * 150.80, "0.00"), ",", ".")
 VAR _K4D = SUBSTITUTE(FORMAT(_K4Pct * 150.80, "0.00"), ",", ".")
 
 VAR _PayCC = COALESCE(CALCULATE(SUM(fact_payments[payment_value]), fact_payments[payment_type] = "credit_card", fact_orders[order_status] = "delivered"), 0)
@@ -187,41 +186,44 @@ VAR _Kpis =
 "<text x='46' y='111' fill='#909DBE' font-size='9.5' font-weight='600' letter-spacing='0.45'>INGRESOS TOTALES</text>" &
 "<text x='46' y='145' fill='#F8FAFC' font-size='25' font-weight='700'>" & "R$ " & SUBSTITUTE(FORMAT(DIVIDE(_Rev, 1000000, 0), "0.00"), ",", ".") & "M" & "</text>" &
 "<text x='46' y='167' fill='#909DBE' font-size='10'>" & "Ticket medio: R$ " & SUBSTITUTE(FORMAT(_Ticket, "0.00"), ",", ".") & "</text>" &
-"<rect x='174' y='99' width='66' height='18' rx='9' fill='#00E5D1' fill-opacity='0.14' stroke='#00E5D1' stroke-opacity='0.45'/>" &
-"<text x='207' y='111' text-anchor='middle' fill='#14F1D9' font-size='9' font-weight='700'>" & FORMAT(_DelivPct, "0.0%") & " ent." & "</text>" &
+"<rect x='174' y='99' width='68' height='18' rx='9' fill='#00E5D1' fill-opacity='0.14' stroke='#00E5D1' stroke-opacity='0.45'/>" &
+"<text x='208' y='111' text-anchor='middle' fill='#14F1D9' font-size='8.8' font-weight='700'>" & FORMAT(_Ord, "#,0") & " ped." & "</text>" &
 "<circle cx='277' cy='137' r='24' fill='none' stroke='#2A2F4D' stroke-width='7'/>" &
 "<circle cx='277' cy='137' r='24' fill='none' stroke='url(#cyanBlueH)' stroke-width='7' stroke-linecap='round' stroke-dasharray='" & _K1D & " 150.80' transform='rotate(-90 277 137)'/>" &
-"<text x='277' y='141' text-anchor='middle' fill='#F8FAFC' font-size='11' font-weight='700'>" & FORMAT(_DelivPct, "0%") & "</text>" &
+"<text x='277' y='136' text-anchor='middle' fill='#F8FAFC' font-size='11' font-weight='700'>" & FORMAT(_DelivPct, "0%") & "</text>" &
+"<text x='277' y='147' text-anchor='middle' fill='#909DBE' font-size='7.2' font-weight='600' letter-spacing='0.2'>entr.</text>" &
 "<rect x='333' y='88' width='301' height='98' rx='12' fill='#1D2035' stroke='url(#cardStroke)'/>" &
 "<rect x='347' y='104' width='3' height='66' rx='1.5' fill='url(#cyanBlueV)'/>" &
 "<text x='359' y='111' fill='#909DBE' font-size='9.5' font-weight='600' letter-spacing='0.45'>ENTREGAS A TIEMPO</text>" &
 "<text x='359' y='145' fill='#F8FAFC' font-size='25' font-weight='700'>" & SUBSTITUTE(FORMAT(_OnTime * 100, "0.0"), ",", ".") & "%" & "</text>" &
 "<text x='359' y='167' fill='#909DBE' font-size='10'>" & "Promedio: " & SUBSTITUTE(FORMAT(_AvgDays, "0.0"), ",", ".") & " días" & "</text>" &
-"<rect x='487' y='99' width='66' height='18' rx='9' fill='#00E5D1' fill-opacity='0.14' stroke='#00E5D1' stroke-opacity='0.45'/>" &
-"<text x='520' y='111' text-anchor='middle' fill='#14F1D9' font-size='9' font-weight='700'>" & SUBSTITUTE(FORMAT(_LatePct * 100, "0.0"), ",", ".") & "% tarde" & "</text>" &
-"<circle cx='590' cy='137' r='24' fill='none' stroke='#2A2F4D' stroke-width='7'/>" &
-"<circle cx='590' cy='137' r='24' fill='none' stroke='url(#cyanBlueH)' stroke-width='7' stroke-linecap='round' stroke-dasharray='" & _K2D & " 150.80' transform='rotate(-90 590 137)'/>" &
-"<text x='590' y='141' text-anchor='middle' fill='#F8FAFC' font-size='11' font-weight='700'>" & FORMAT(_OnTime, "0%") & "</text>" &
+"<rect x='487' y='99' width='68' height='18' rx='9' fill='#00E5D1' fill-opacity='0.14' stroke='#00E5D1' stroke-opacity='0.45'/>" &
+"<text x='521' y='111' text-anchor='middle' fill='#14F1D9' font-size='8.8' font-weight='700'>" & SUBSTITUTE(FORMAT(_LatePct * 100, "0.0"), ",", ".") & "% tarde" & "</text>" &
+"<circle cx='590' cy='137' r='24' fill='none' stroke='#2A2F4D' stroke-width='6.5'/>" &
+"<circle cx='590' cy='137' r='24' fill='none' stroke='url(#cyanBlueH)' stroke-width='6.5' stroke-linecap='round' stroke-dasharray='" & _K2D & " 150.80' transform='rotate(-90 590 137)'/>" &
+"<circle cx='590' cy='137' r='18' fill='#181A2E'/>" &
+"<g transform='translate(590,137)'><path d='M -7 0.5 L -2 5.5 L 7.5 -5' fill='none' stroke='#14F1D9' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/></g>" &
 "<rect x='646' y='88' width='301' height='98' rx='12' fill='#1D2035' stroke='url(#cardStroke)'/>" &
 "<rect x='660' y='104' width='3' height='66' rx='1.5' fill='url(#cyanBlueV)'/>" &
 "<text x='672' y='111' fill='#909DBE' font-size='9.5' font-weight='600' letter-spacing='0.45'>CLIENTES ÚNICOS</text>" &
 "<text x='672' y='145' fill='#F8FAFC' font-size='25' font-weight='700'>" & FORMAT(_Cust, "#,0") & "</text>" &
-"<text x='672' y='167' fill='#909DBE' font-size='10'>" & "Personas únicas · 4 grupos RFM" & "</text>" &
-"<rect x='800' y='99' width='66' height='18' rx='9' fill='#00E5D1' fill-opacity='0.14' stroke='#00E5D1' stroke-opacity='0.45'/>" &
-"<text x='833' y='111' text-anchor='middle' fill='#14F1D9' font-size='9' font-weight='700'>" & FORMAT(_RepCust, "#,0") & " frec." & "</text>" &
-"<circle cx='903' cy='137' r='24' fill='none' stroke='#2A2F4D' stroke-width='7'/>" &
-"<circle cx='903' cy='137' r='24' fill='none' stroke='url(#cyanBlueH)' stroke-width='7' stroke-linecap='round' stroke-dasharray='" & _K3D & " 150.80' transform='rotate(-90 903 137)'/>" &
-"<text x='903' y='141' text-anchor='middle' fill='#F8FAFC' font-size='11' font-weight='700'>" & FORMAT(_K3Pct, "0%") & "</text>" &
+"<text x='672' y='167' fill='#909DBE' font-size='10'>" & SUBSTITUTE(FORMAT(DIVIDE(_RepCust, MAX(1, _Cust), 0) * 100, "0.0"), ",", ".") & "% recompran · 4 grupos RFM" & "</text>" &
+"<rect x='800' y='99' width='68' height='18' rx='9' fill='#00E5D1' fill-opacity='0.14' stroke='#00E5D1' stroke-opacity='0.45'/>" &
+"<text x='834' y='111' text-anchor='middle' fill='#14F1D9' font-size='8.8' font-weight='700'>" & FORMAT(_RepCust, "#,0") & " frec." & "</text>" &
+"<circle cx='903' cy='137' r='24' fill='#00E5D1' fill-opacity='0.12' stroke='#00E5D1' stroke-opacity='0.42' stroke-width='1.2'/>" &
+"<circle cx='903' cy='137' r='19' fill='none' stroke='#00E5D1' stroke-opacity='0.28' stroke-width='1' stroke-dasharray='3 2.5'/>" &
+"<g transform='translate(903,137)'><circle cx='-2.5' cy='-4.2' r='3.6' fill='none' stroke='#14F1D9' stroke-width='1.7'/><path d='M -9.2 7.5 C -9.2 3.2 -6.2 1 -2.5 1 C 1.2 1 4.2 3.2 4.2 7.5' fill='none' stroke='#14F1D9' stroke-width='1.7' stroke-linecap='round'/><circle cx='5.4' cy='-2.6' r='2.5' fill='none' stroke='#14F1D9' stroke-width='1.4'/><path d='M 5.6 1.8 C 7.9 2.2 9.4 4.1 9.4 7' fill='none' stroke='#14F1D9' stroke-width='1.4' stroke-linecap='round'/></g>" &
 "<rect x='959' y='88' width='301' height='98' rx='12' fill='#1D2035' stroke='url(#cardStroke)'/>" &
 "<rect x='973' y='104' width='3' height='66' rx='1.5' fill='url(#cyanBlueV)'/>" &
 "<text x='985' y='111' fill='#909DBE' font-size='9.5' font-weight='600' letter-spacing='0.45'>CALIFICACIÓN MEDIA</text>" &
 "<text x='985' y='145' fill='#F8FAFC' font-size='25' font-weight='700'>" & SUBSTITUTE(FORMAT(_AvgRev, "0.00"), ",", ".") & " ★" & "</text>" &
-"<text x='985' y='167' fill='#909DBE' font-size='10'>" & FORMAT(COALESCE([Reviews Count], 0), "#,0") & " reseñas" & "</text>" &
-"<rect x='1113' y='99' width='66' height='18' rx='9' fill='#00E5D1' fill-opacity='0.14' stroke='#00E5D1' stroke-opacity='0.45'/>" &
-"<text x='1146' y='111' text-anchor='middle' fill='#14F1D9' font-size='9' font-weight='700'>" & FORMAT(COALESCE([Positive Reviews %], 0), "0%") & " pos." & "</text>" &
+"<text x='985' y='167' fill='#909DBE' font-size='10'>" & "Escala 1 a 5 estrellas" & "</text>" &
+"<rect x='1113' y='99' width='68' height='18' rx='9' fill='#00E5D1' fill-opacity='0.14' stroke='#00E5D1' stroke-opacity='0.45'/>" &
+"<text x='1147' y='111' text-anchor='middle' fill='#14F1D9' font-size='8.8' font-weight='700'>" & FORMAT(COALESCE([Reviews Count], 0), "#,0") & "</text>" &
 "<circle cx='1216' cy='137' r='24' fill='none' stroke='#2A2F4D' stroke-width='7'/>" &
 "<circle cx='1216' cy='137' r='24' fill='none' stroke='url(#cyanBlueH)' stroke-width='7' stroke-linecap='round' stroke-dasharray='" & _K4D & " 150.80' transform='rotate(-90 1216 137)'/>" &
-"<text x='1216' y='141' text-anchor='middle' fill='#F8FAFC' font-size='11' font-weight='700'>" & FORMAT(_K4Pct, "0%") & "</text>"
+"<text x='1216' y='136' text-anchor='middle' fill='#F8FAFC' font-size='11' font-weight='700'>" & FORMAT(_PosPct1, "0%") & "</text>" &
+"<text x='1216' y='147' text-anchor='middle' fill='#909DBE' font-size='7.2' font-weight='600' letter-spacing='0.2'>pos.</text>"
 VAR _CardA =
 "<rect x='20' y='198' width='340' height='268' rx='12' fill='#1D2035' stroke='url(#cardStroke)'/>" &
 "<text x='36' y='222' fill='#F8FAFC' font-size='11.5' font-weight='700' letter-spacing='0.5'>CÓMO PAGAN LOS CLIENTES</text>" &
@@ -373,4 +375,4 @@ RETURN
 "<circle cx='140' cy='110' r='260' fill='url(#glowTL)'/>" &
 "<circle cx='1140' cy='600' r='280' fill='url(#glowBR)'/>" &
 _Kpis & _CardA & _CardB & _CardC & _CardD & _CardE & _CardF &
-"</svg><div style='position:absolute;left:1.56%;top:0.94%;width:23.52%;height:15.36%;cursor:help;' title='Ingresos totales&#10;Suma del precio de productos más el valor de flete en pedidos entregados. El anillo indica qué porcentaje de las compras se completó con éxito.&#10;Fuente: fact_order_items + fact_orders.'></div><div style='position:absolute;left:26.02%;top:0.94%;width:23.52%;height:15.36%;cursor:help;' title='Entregas a tiempo&#10;Porcentaje de pedidos entregados en o antes de la fecha prometida al cliente. También muestra los días promedio desde la compra.&#10;Fuente: fact_orders.'></div><div style='position:absolute;left:50.47%;top:0.94%;width:23.52%;height:15.36%;cursor:help;' title='Clientes únicos&#10;Personas distintas agrupadas por customer_unique_id (en Olist cada compra crea un order_id nuevo). Incluye cuántos volvieron a comprar.&#10;Fuente: dim_customer + rfm_segments.'></div><div style='position:absolute;left:74.92%;top:0.94%;width:23.52%;height:15.36%;cursor:help;' title='Calificación media&#10;Promedio de estrellas (1 a 5) dejadas por los compradores y porcentaje de reseñas positivas (4 o 5 estrellas).&#10;Fuente: fact_reviews.'></div><div style='position:absolute;left:1.56%;top:18.18%;width:26.56%;height:42.01%;cursor:help;' title='Cómo pagan los clientes&#10;Muestra qué parte del dinero cobrado entra por tarjeta de crédito, boleto bancario, vale o débito. Los bloques grandes dominan la facturación.&#10;Fuente: fact_payments + fact_orders (pedidos entregados).'></div><div style='position:absolute;left:29.06%;top:18.18%;width:34.38%;height:42.01%;cursor:help;' title='Categorías que más venden&#10;Compara el peso de las 4 categorías con mayor venta junto al ticket medio, días de entrega y calificación promedio.&#10;Fuente: fact_order_items + dim_product.'></div><div style='position:absolute;left:64.38%;top:18.18%;width:34.06%;height:42.01%;cursor:help;' title='Evolución mensual de ingresos&#10;Muestra cómo cambiaron las ventas totales, de producto y de flete en 6 meses del año seleccionado. La etiqueta señala el pico más alto.&#10;Fuente: fact_order_items + dim_date.'></div><div style='position:absolute;left:1.56%;top:62.07%;width:26.56%;height:34.80%;cursor:help;' title='Ventas por estado (Top 6)&#10;Presenta los 6 estados de Brasil con mayor facturación. Entre más grande el círculo, mayores son las ventas en ese estado.&#10;Fuente: fact_order_items + dim_customer.'></div><div style='position:absolute;left:29.06%;top:62.07%;width:37.50%;height:34.80%;cursor:help;' title='Ingresos por tipo de cliente (RFM)&#10;Divide las ventas en 4 grupos según qué tan reciente, frecuente y grande es su compra. Cada figura encendida equivale aproximadamente al 10% de las ventas.&#10;Fuente: rfm_segments (02_rfm_segmentation.ipynb).'></div><div style='position:absolute;left:67.50%;top:62.07%;width:30.94%;height:34.80%;cursor:help;' title='Cumplimiento de entregas (SLA)&#10;Compara el total entregado, los pedidos a tiempo y los retrasados frente a la meta de puntualidad del 90% (línea blanca). El indicador inferior contrasta los días reales promedio frente a la fecha prometida.&#10;Fuente: fact_orders.'></div></div>"
+"</svg><div style='position:absolute;left:1.56%;top:0.94%;width:23.52%;height:15.36%;cursor:help;' title='Ingresos totales&#10;Suma del precio de productos más el valor de flete en pedidos entregados. El anillo indica qué porcentaje de las compras se completó con éxito.&#10;Fuente: fact_order_items + fact_orders.'></div><div style='position:absolute;left:26.02%;top:0.94%;width:23.52%;height:15.36%;cursor:help;' title='Entregas a tiempo&#10;Porcentaje de pedidos entregados en o antes de la fecha prometida al cliente. También muestra los días promedio desde la compra.&#10;Fuente: fact_orders.'></div><div style='position:absolute;left:50.47%;top:0.94%;width:23.52%;height:15.36%;cursor:help;' title='Clientes únicos&#10;Personas distintas agrupadas por customer_unique_id (en Olist cada compra crea un order_id nuevo). Incluye cuántos volvieron a comprar.&#10;Fuente: dim_customer + rfm_segments.'></div><div style='position:absolute;left:74.92%;top:0.94%;width:23.52%;height:15.36%;cursor:help;' title='Calificación media&#10;Promedio de estrellas (1 a 5) dejadas por los compradores. El anillo indica el porcentaje real de reseñas positivas (4 o 5 estrellas).&#10;Fuente: fact_reviews.'></div><div style='position:absolute;left:1.56%;top:18.18%;width:26.56%;height:42.01%;cursor:help;' title='Cómo pagan los clientes&#10;Muestra qué parte del dinero cobrado entra por tarjeta de crédito, boleto bancario, vale o débito. Los bloques grandes dominan la facturación.&#10;Fuente: fact_payments + fact_orders (pedidos entregados).'></div><div style='position:absolute;left:29.06%;top:18.18%;width:34.38%;height:42.01%;cursor:help;' title='Categorías que más venden&#10;Compara el peso de las 4 categorías con mayor venta junto al ticket medio, días de entrega y calificación promedio.&#10;Fuente: fact_order_items + dim_product.'></div><div style='position:absolute;left:64.38%;top:18.18%;width:34.06%;height:42.01%;cursor:help;' title='Evolución mensual de ingresos&#10;Muestra cómo cambiaron las ventas totales, de producto y de flete en 6 meses del año seleccionado. La etiqueta señala el pico más alto.&#10;Fuente: fact_order_items + dim_date.'></div><div style='position:absolute;left:1.56%;top:62.07%;width:26.56%;height:34.80%;cursor:help;' title='Ventas por estado (Top 6)&#10;Presenta los 6 estados de Brasil con mayor facturación. Entre más grande el círculo, mayores son las ventas en ese estado.&#10;Fuente: fact_order_items + dim_customer.'></div><div style='position:absolute;left:29.06%;top:62.07%;width:37.50%;height:34.80%;cursor:help;' title='Ingresos por tipo de cliente (RFM)&#10;Divide las ventas en 4 grupos según qué tan reciente, frecuente y grande es su compra. Cada figura encendida equivale aproximadamente al 10% de las ventas.&#10;Fuente: rfm_segments (02_rfm_segmentation.ipynb).'></div><div style='position:absolute;left:67.50%;top:62.07%;width:30.94%;height:34.80%;cursor:help;' title='Cumplimiento de entregas (SLA)&#10;Compara el total entregado, los pedidos a tiempo y los retrasados frente a la meta de puntualidad del 90% (línea blanca). El indicador inferior contrasta los días reales promedio frente a la fecha prometida.&#10;Fuente: fact_orders.'></div></div>"

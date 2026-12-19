@@ -66,7 +66,17 @@ f"<div style='position:absolute;left:{left:.2f}%;top:{top:.2f}%;width:{width:.2f
 
 Set `pointer-events:none;` on the body `<svg>` so overlays capture hover smoothly.
 
-## 5. Known Pitfalls Checklist
+## 5. KPI Card Clarity Rule (3 Right-Side Modes)
+
+Never render redundant or unexplained percentages inside KPI rings, and never inflate arcs with fake multipliers (`*3`, `*4`, `*10`) or arbitrary denominators (`95000`, `500`, `1500`, `75`). Use three clean right-side modes (all centered at `cx = x + 257, cy = 137, r = 24` inside a `301×98` card):
+
+| Mode | When to use | Visual behavior |
+| :--- | :--- | :--- |
+| `ring_metric` | Big value is NOT a `%`, and a complementary **true `0–100%` share** adds real context (e.g., `%` delivered, `%` positive reviews, `%` of total revenue). | True `0–100%` arc (`MIN(1, MAX(0.03, real_pct)) * 150.80`) + 2-line center: value (`font-size='11'`, `y='136'`) + 1-word caption (`font-size='7.2'`, `y='147'`, e.g., `entr.`, `pos.`, `total`, `base`, `ingr.`). |
+| `ring_icon` | Big value IS already a `%` (e.g., `91.9%`, `8.11%`, `77.1%`, `41.3%`). | True `0–100%` arc around an inner disc (`r='18' fill='#181A2E'`) with a crisp stroke icon (`check`, `alert`, `chat`) instead of repeating the percentage. |
+| `emblem` | Counts, durations, or scores without a natural `0–100%` denominator (e.g., unique customers, units sold, active categories, avg days, avg stars). | Circular soft-glow emblem (`r='24'`) + dashed inner ring (`r='19'`) with a crisp stroke icon (`users`, `box`, `grid`, `clock`, `calendar`, `star`) and **no** fake progress arc. |
+
+## 6. Known Pitfalls Checklist
 
 - **DAX decimal separator:** always use `SUBSTITUTE(FORMAT(x, "0.0"), ",", ".")` for SVG coordinates, `stroke-dasharray`, and display decimals if needed.
 - **DAX `CONTAINSSTRING` is case-insensitive:** checking `"NaN"` matches Spanish words like `"dominan"`. Validate with case-sensitive Python regex.

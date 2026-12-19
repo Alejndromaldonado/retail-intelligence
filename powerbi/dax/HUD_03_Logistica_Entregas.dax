@@ -19,10 +19,9 @@ VAR _NatXS = SUBSTITUTE(FORMAT(_NatXNum, "0.0"), ",", ".")
 VAR _WorstSt = COALESCE(MAXX(FILTER(_StR10, [@rk] = 1), dim_customer[customer_state]), "-")
 VAR _WorstLP = COALESCE(MAXX(FILTER(_StR10, [@rk] = 1), [@lp]), 0)
 
-VAR _K1D = SUBSTITUTE(FORMAT(MIN(1, MAX(0.02, _LatePct * 4)) * 150.80, "0.00"), ",", ".")
-VAR _K2D = SUBSTITUTE(FORMAT(MIN(1, MAX(0.02, _AvgDays / 30)) * 150.80, "0.00"), ",", ".")
-VAR _K3D = SUBSTITUTE(FORMAT(MIN(1, MAX(0.02, _WorstLP * 3.5)) * 150.80, "0.00"), ",", ".")
-VAR _K4D = SUBSTITUTE(FORMAT(MIN(1, MAX(0.02, _OnTime)) * 150.80, "0.00"), ",", ".")
+VAR _K1D = SUBSTITUTE(FORMAT(MIN(1, MAX(0.03, _LatePct)) * 150.80, "0.00"), ",", ".")
+VAR _K3D = SUBSTITUTE(FORMAT(MIN(1, MAX(0.03, _WorstLP)) * 150.80, "0.00"), ",", ".")
+VAR _K4D = SUBSTITUTE(FORMAT(MIN(1, MAX(0.03, _OnTime)) * 150.80, "0.00"), ",", ".")
 
 VAR _SelYr3 = IF(ISFILTERED(dim_date[year]), MAX(dim_date[year]), 2018)
 VAR _MStart3 = IF(_SelYr3 = 2018, 3, 7)
@@ -139,41 +138,44 @@ VAR _Kpis =
 "<text x='46' y='111' fill='#909DBE' font-size='9.5' font-weight='600' letter-spacing='0.45'>PEDIDOS CON RETRASO</text>" &
 "<text x='46' y='145' fill='#F8FAFC' font-size='25' font-weight='700'>" & SUBSTITUTE(FORMAT(_LatePct * 100, "0.00"), ",", ".") & "%" & "</text>" &
 "<text x='46' y='167' fill='#909DBE' font-size='10'>" & "de " & FORMAT(_Ord, "#,0") & " entregados" & "</text>" &
-"<rect x='174' y='99' width='66' height='18' rx='9' fill='#EF4444' fill-opacity='0.14' stroke='#EF4444' stroke-opacity='0.45'/>" &
-"<text x='207' y='111' text-anchor='middle' fill='#F87171' font-size='9' font-weight='700'>" & FORMAT(COALESCE([Late Orders], 0), "#,0") & "</text>" &
-"<circle cx='277' cy='137' r='24' fill='none' stroke='#2A2F4D' stroke-width='7'/>" &
-"<circle cx='277' cy='137' r='24' fill='none' stroke='url(#warnGrad)' stroke-width='7' stroke-linecap='round' stroke-dasharray='" & _K1D & " 150.80' transform='rotate(-90 277 137)'/>" &
-"<text x='277' y='141' text-anchor='middle' fill='#F8FAFC' font-size='11' font-weight='700'>" & FORMAT(_LatePct, "0%") & "</text>" &
+"<rect x='174' y='99' width='68' height='18' rx='9' fill='#EF4444' fill-opacity='0.14' stroke='#EF4444' stroke-opacity='0.45'/>" &
+"<text x='208' y='111' text-anchor='middle' fill='#F87171' font-size='8.8' font-weight='700'>" & FORMAT(COALESCE([Late Orders], 0), "#,0") & "</text>" &
+"<circle cx='277' cy='137' r='24' fill='none' stroke='#2A2F4D' stroke-width='6.5'/>" &
+"<circle cx='277' cy='137' r='24' fill='none' stroke='url(#warnGrad)' stroke-width='6.5' stroke-linecap='round' stroke-dasharray='" & _K1D & " 150.80' transform='rotate(-90 277 137)'/>" &
+"<circle cx='277' cy='137' r='18' fill='#181A2E'/>" &
+"<g transform='translate(277,137)'><path d='M 0 -7.5 L 8.2 6.5 L -8.2 6.5 Z' fill='none' stroke='#F87171' stroke-width='1.9' stroke-linejoin='round'/><line x1='0' y1='-2.5' x2='0' y2='2' stroke='#F87171' stroke-width='1.9' stroke-linecap='round'/><circle cx='0' cy='4.5' r='0.9' fill='#F87171' stroke='none'/></g>" &
 "<rect x='333' y='88' width='301' height='98' rx='12' fill='#1D2035' stroke='url(#cardStroke)'/>" &
 "<rect x='347' y='104' width='3' height='66' rx='1.5' fill='url(#cyanBlueV)'/>" &
 "<text x='359' y='111' fill='#909DBE' font-size='9.5' font-weight='600' letter-spacing='0.45'>TIEMPO DE ENTREGA</text>" &
 "<text x='359' y='145' fill='#F8FAFC' font-size='25' font-weight='700'>" & SUBSTITUTE(FORMAT(_AvgDays, "0.0"), ",", ".") & " d" & "</text>" &
 "<text x='359' y='167' fill='#909DBE' font-size='10'>" & "Desde compra hasta entrega" & "</text>" &
-"<rect x='487' y='99' width='66' height='18' rx='9' fill='#00E5D1' fill-opacity='0.14' stroke='#00E5D1' stroke-opacity='0.45'/>" &
-"<text x='520' y='111' text-anchor='middle' fill='#14F1D9' font-size='9' font-weight='700'>" & "Meta SLA" & "</text>" &
-"<circle cx='590' cy='137' r='24' fill='none' stroke='#2A2F4D' stroke-width='7'/>" &
-"<circle cx='590' cy='137' r='24' fill='none' stroke='url(#cyanBlueH)' stroke-width='7' stroke-linecap='round' stroke-dasharray='" & _K2D & " 150.80' transform='rotate(-90 590 137)'/>" &
-"<text x='590' y='141' text-anchor='middle' fill='#F8FAFC' font-size='11' font-weight='700'>" & FORMAT(MIN(1, _AvgDays / 30), "0%") & "</text>" &
+"<rect x='487' y='99' width='68' height='18' rx='9' fill='#00E5D1' fill-opacity='0.14' stroke='#00E5D1' stroke-opacity='0.45'/>" &
+"<text x='521' y='111' text-anchor='middle' fill='#14F1D9' font-size='8.8' font-weight='700'>" & "Prom. " & SUBSTITUTE(FORMAT(_EstDays, "0.0"), ",", ".") & "d" & "</text>" &
+"<circle cx='590' cy='137' r='24' fill='#00E5D1' fill-opacity='0.12' stroke='#00E5D1' stroke-opacity='0.42' stroke-width='1.2'/>" &
+"<circle cx='590' cy='137' r='19' fill='none' stroke='#00E5D1' stroke-opacity='0.28' stroke-width='1' stroke-dasharray='3 2.5'/>" &
+"<g transform='translate(590,137)'><circle cx='0' cy='0' r='8.2' fill='none' stroke='#14F1D9' stroke-width='1.7'/><path d='M 0 -4.8 V 0.3 L 3.8 2.6' fill='none' stroke='#14F1D9' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></g>" &
 "<rect x='646' y='88' width='301' height='98' rx='12' fill='#1D2035' stroke='url(#cardStroke)'/>" &
 "<rect x='660' y='104' width='3' height='66' rx='1.5' fill='url(#warnV)'/>" &
 "<text x='672' y='111' fill='#909DBE' font-size='9.5' font-weight='600' letter-spacing='0.45'>ESTADO MÁS LENTO</text>" &
 "<text x='672' y='145' fill='#F8FAFC' font-size='25' font-weight='700'>" & _WorstSt & " · " & SUBSTITUTE(FORMAT(_WorstLP * 100, "0.0"), ",", ".") & "%" & "</text>" &
 "<text x='672' y='167' fill='#909DBE' font-size='10'>" & "Estados con ≥ 50 pedidos" & "</text>" &
-"<rect x='800' y='99' width='66' height='18' rx='9' fill='#F59E0B' fill-opacity='0.14' stroke='#F59E0B' stroke-opacity='0.45'/>" &
-"<text x='833' y='111' text-anchor='middle' fill='#FBBF24' font-size='9' font-weight='700'>" & "Riesgo alto" & "</text>" &
-"<circle cx='903' cy='137' r='24' fill='none' stroke='#2A2F4D' stroke-width='7'/>" &
-"<circle cx='903' cy='137' r='24' fill='none' stroke='url(#warnGrad)' stroke-width='7' stroke-linecap='round' stroke-dasharray='" & _K3D & " 150.80' transform='rotate(-90 903 137)'/>" &
-"<text x='903' y='141' text-anchor='middle' fill='#F8FAFC' font-size='11' font-weight='700'>" & FORMAT(_WorstLP, "0%") & "</text>" &
+"<rect x='800' y='99' width='68' height='18' rx='9' fill='#F59E0B' fill-opacity='0.14' stroke='#F59E0B' stroke-opacity='0.45'/>" &
+"<text x='834' y='111' text-anchor='middle' fill='#FBBF24' font-size='8.8' font-weight='700'>" & "Riesgo alto" & "</text>" &
+"<circle cx='903' cy='137' r='24' fill='none' stroke='#2A2F4D' stroke-width='6.5'/>" &
+"<circle cx='903' cy='137' r='24' fill='none' stroke='url(#warnGrad)' stroke-width='6.5' stroke-linecap='round' stroke-dasharray='" & _K3D & " 150.80' transform='rotate(-90 903 137)'/>" &
+"<circle cx='903' cy='137' r='18' fill='#181A2E'/>" &
+"<g transform='translate(903,137)'><path d='M 0 -7.5 L 8.2 6.5 L -8.2 6.5 Z' fill='none' stroke='#FBBF24' stroke-width='1.9' stroke-linejoin='round'/><line x1='0' y1='-2.5' x2='0' y2='2' stroke='#FBBF24' stroke-width='1.9' stroke-linecap='round'/><circle cx='0' cy='4.5' r='0.9' fill='#FBBF24' stroke='none'/></g>" &
 "<rect x='959' y='88' width='301' height='98' rx='12' fill='#1D2035' stroke='url(#cardStroke)'/>" &
 "<rect x='973' y='104' width='3' height='66' rx='1.5' fill='url(#cyanBlueV)'/>" &
 "<text x='985' y='111' fill='#909DBE' font-size='9.5' font-weight='600' letter-spacing='0.45'>ENTREGAS A TIEMPO</text>" &
 "<text x='985' y='145' fill='#F8FAFC' font-size='25' font-weight='700'>" & SUBSTITUTE(FORMAT(_OnTime * 100, "0.0"), ",", ".") & "%" & "</text>" &
-"<text x='985' y='167' fill='#909DBE' font-size='10'>" & "Promesa " & SUBSTITUTE(FORMAT(_EstDays, "0.0"), ",", ".") & "d (" & IF(_MarginDays >= 0, "+", "") & SUBSTITUTE(FORMAT(_MarginDays, "0.0"), ",", ".") & "d)" & "</text>" &
-"<rect x='1113' y='99' width='66' height='18' rx='9' fill='#00E5D1' fill-opacity='0.14' stroke='#00E5D1' stroke-opacity='0.45'/>" &
-"<text x='1146' y='111' text-anchor='middle' fill='#14F1D9' font-size='9' font-weight='700'>" & FORMAT(_OnTimeOrd, "#,0") & "</text>" &
-"<circle cx='1216' cy='137' r='24' fill='none' stroke='#2A2F4D' stroke-width='7'/>" &
-"<circle cx='1216' cy='137' r='24' fill='none' stroke='url(#cyanBlueH)' stroke-width='7' stroke-linecap='round' stroke-dasharray='" & _K4D & " 150.80' transform='rotate(-90 1216 137)'/>" &
-"<text x='1216' y='141' text-anchor='middle' fill='#F8FAFC' font-size='11' font-weight='700'>" & FORMAT(_OnTime, "0%") & "</text>"
+"<text x='985' y='167' fill='#909DBE' font-size='10'>" & "Holgura: " & IF(_MarginDays >= 0, "+", "") & SUBSTITUTE(FORMAT(_MarginDays, "0.0"), ",", ".") & "d vs. promesa" & "</text>" &
+"<rect x='1113' y='99' width='68' height='18' rx='9' fill='#00E5D1' fill-opacity='0.14' stroke='#00E5D1' stroke-opacity='0.45'/>" &
+"<text x='1147' y='111' text-anchor='middle' fill='#14F1D9' font-size='8.8' font-weight='700'>" & FORMAT(_OnTimeOrd, "#,0") & "</text>" &
+"<circle cx='1216' cy='137' r='24' fill='none' stroke='#2A2F4D' stroke-width='6.5'/>" &
+"<circle cx='1216' cy='137' r='24' fill='none' stroke='url(#cyanBlueH)' stroke-width='6.5' stroke-linecap='round' stroke-dasharray='" & _K4D & " 150.80' transform='rotate(-90 1216 137)'/>" &
+"<circle cx='1216' cy='137' r='18' fill='#181A2E'/>" &
+"<g transform='translate(1216,137)'><path d='M -7 0.5 L -2 5.5 L 7.5 -5' fill='none' stroke='#14F1D9' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/></g>"
 VAR _Left =
 "<rect x='20' y='198' width='620' height='502' rx='12' fill='#1D2035' stroke='url(#cardStroke)'/>" &
 "<text x='38' y='224' fill='#F8FAFC' font-size='11.5' font-weight='700' letter-spacing='0.45'>ESTADOS CON MÁS RETRASOS VS. MEDIA</text>" &

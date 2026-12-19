@@ -30,11 +30,6 @@ VAR _PrMon = COALESCE(CALCULATE(AVERAGE(rfm_segments[monetary]), KEEPFILTERS(rfm
 VAR _ArMon = COALESCE(CALCULATE(AVERAGE(rfm_segments[monetary]), KEEPFILTERS(rfm_segments[segment_name] = "At Risk / Lost"), CROSSFILTER(fact_orders[customer_key], dim_customer[customer_key], Both), CROSSFILTER(dim_customer[customer_unique_id], rfm_segments[customer_unique_id], Both)), 0)
 VAR _LoMon = COALESCE(CALCULATE(AVERAGE(rfm_segments[monetary]), KEEPFILTERS(rfm_segments[segment_name] = "Loyal"), CROSSFILTER(fact_orders[customer_key], dim_customer[customer_key], Both), CROSSFILTER(dim_customer[customer_unique_id], rfm_segments[customer_unique_id], Both)), 0)
 
-VAR _K1D = SUBSTITUTE(FORMAT(MIN(1, MAX(0.02, DIVIDE(_RfmN, 95000, 0))) * 150.80, "0.00"), ",", ".")
-VAR _K2D = SUBSTITUTE(FORMAT(MIN(1, MAX(0.02, DIVIDE(_RfmRep, _RfmN, 0) * 10)) * 150.80, "0.00"), ",", ".")
-VAR _K3D = SUBSTITUTE(FORMAT(MIN(1, MAX(0.02, DIVIDE(_RfmRec, 500, 0))) * 150.80, "0.00"), ",", ".")
-VAR _K4D = SUBSTITUTE(FORMAT(MIN(1, MAX(0.02, DIVIDE(_ChAvg, 1500, 0))) * 150.80, "0.00"), ",", ".")
-
 VAR _PrRP = DIVIDE(_PrR, _RfmRevTot, 0)
 VAR _ArRP = DIVIDE(_ArR, _RfmRevTot, 0)
 VAR _ChRP = DIVIDE(_ChR, _RfmRevTot, 0)
@@ -43,6 +38,8 @@ VAR _PrCP = DIVIDE(_PrN, _RfmN, 0)
 VAR _ArCP = DIVIDE(_ArN, _RfmN, 0)
 VAR _ChCP = DIVIDE(_ChN, _RfmN, 0)
 VAR _LoCP = DIVIDE(_LoN, _RfmN, 0)
+VAR _K2D = SUBSTITUTE(FORMAT(MIN(1, MAX(0.03, DIVIDE(_RfmRep, _RfmN, 0))) * 150.80, "0.00"), ",", ".")
+VAR _K4D = SUBSTITUTE(FORMAT(MIN(1, MAX(0.03, _ChRP)) * 150.80, "0.00"), ",", ".")
 
 VAR _CircO = 414.69
 VAR _LOPr = _PrRP * _CircO
@@ -115,41 +112,43 @@ VAR _Kpis =
 "<text x='46' y='111' fill='#909DBE' font-size='9.5' font-weight='600' letter-spacing='0.45'>CLIENTES ÚNICOS</text>" &
 "<text x='46' y='145' fill='#F8FAFC' font-size='25' font-weight='700'>" & FORMAT(_RfmNRaw, "#,0") & "</text>" &
 "<text x='46' y='167' fill='#909DBE' font-size='10'>" & "Pedidos entregados (RFM)" & "</text>" &
-"<rect x='174' y='99' width='66' height='18' rx='9' fill='#00E5D1' fill-opacity='0.14' stroke='#00E5D1' stroke-opacity='0.45'/>" &
-"<text x='207' y='111' text-anchor='middle' fill='#14F1D9' font-size='9' font-weight='700'>" & "4 grupos" & "</text>" &
-"<circle cx='277' cy='137' r='24' fill='none' stroke='#2A2F4D' stroke-width='7'/>" &
-"<circle cx='277' cy='137' r='24' fill='none' stroke='url(#cyanBlueH)' stroke-width='7' stroke-linecap='round' stroke-dasharray='" & _K1D & " 150.80' transform='rotate(-90 277 137)'/>" &
-"<text x='277' y='141' text-anchor='middle' fill='#F8FAFC' font-size='11' font-weight='700'>" & "98%" & "</text>" &
+"<rect x='174' y='99' width='68' height='18' rx='9' fill='#00E5D1' fill-opacity='0.14' stroke='#00E5D1' stroke-opacity='0.45'/>" &
+"<text x='208' y='111' text-anchor='middle' fill='#14F1D9' font-size='8.8' font-weight='700'>" & "4 grupos" & "</text>" &
+"<circle cx='277' cy='137' r='24' fill='#00E5D1' fill-opacity='0.12' stroke='#00E5D1' stroke-opacity='0.42' stroke-width='1.2'/>" &
+"<circle cx='277' cy='137' r='19' fill='none' stroke='#00E5D1' stroke-opacity='0.28' stroke-width='1' stroke-dasharray='3 2.5'/>" &
+"<g transform='translate(277,137)'><circle cx='-2.5' cy='-4.2' r='3.6' fill='none' stroke='#14F1D9' stroke-width='1.7'/><path d='M -9.2 7.5 C -9.2 3.2 -6.2 1 -2.5 1 C 1.2 1 4.2 3.2 4.2 7.5' fill='none' stroke='#14F1D9' stroke-width='1.7' stroke-linecap='round'/><circle cx='5.4' cy='-2.6' r='2.5' fill='none' stroke='#14F1D9' stroke-width='1.4'/><path d='M 5.6 1.8 C 7.9 2.2 9.4 4.1 9.4 7' fill='none' stroke='#14F1D9' stroke-width='1.4' stroke-linecap='round'/></g>" &
 "<rect x='333' y='88' width='301' height='98' rx='12' fill='#1D2035' stroke='url(#cardStroke)'/>" &
 "<rect x='347' y='104' width='3' height='66' rx='1.5' fill='url(#cyanBlueV)'/>" &
 "<text x='359' y='111' fill='#909DBE' font-size='9.5' font-weight='600' letter-spacing='0.45'>CLIENTES FRECUENTES</text>" &
 "<text x='359' y='145' fill='#F8FAFC' font-size='25' font-weight='700'>" & FORMAT(_RfmRep, "#,0") & "</text>" &
-"<text x='359' y='167' fill='#909DBE' font-size='10'>" & "Con 2 o más compras reales" & "</text>" &
-"<rect x='487' y='99' width='66' height='18' rx='9' fill='#00E5D1' fill-opacity='0.14' stroke='#00E5D1' stroke-opacity='0.45'/>" &
-"<text x='520' y='111' text-anchor='middle' fill='#14F1D9' font-size='9' font-weight='700'>" & SUBSTITUTE(FORMAT(DIVIDE(_RfmRep, MAX(1, _RfmN), 0) * 100, "0.0"), ",", ".") & "%" & "</text>" &
+"<text x='359' y='167' fill='#909DBE' font-size='10'>" & "Clientes con recompra real" & "</text>" &
+"<rect x='487' y='99' width='68' height='18' rx='9' fill='#00E5D1' fill-opacity='0.14' stroke='#00E5D1' stroke-opacity='0.45'/>" &
+"<text x='521' y='111' text-anchor='middle' fill='#14F1D9' font-size='8.8' font-weight='700'>" & "2+ compras" & "</text>" &
 "<circle cx='590' cy='137' r='24' fill='none' stroke='#2A2F4D' stroke-width='7'/>" &
 "<circle cx='590' cy='137' r='24' fill='none' stroke='url(#cyanBlueH)' stroke-width='7' stroke-linecap='round' stroke-dasharray='" & _K2D & " 150.80' transform='rotate(-90 590 137)'/>" &
-"<text x='590' y='141' text-anchor='middle' fill='#F8FAFC' font-size='11' font-weight='700'>" & FORMAT(DIVIDE(_RfmRep, MAX(1, _RfmN), 0), "0.0%") & "</text>" &
+"<text x='590' y='136' text-anchor='middle' fill='#F8FAFC' font-size='11' font-weight='700'>" & SUBSTITUTE(FORMAT(DIVIDE(_RfmRep, _RfmN, 0) * 100, "0.0"), ",", ".") & "%" & "</text>" &
+"<text x='590' y='147' text-anchor='middle' fill='#909DBE' font-size='7.2' font-weight='600' letter-spacing='0.2'>base</text>" &
 "<rect x='646' y='88' width='301' height='98' rx='12' fill='#1D2035' stroke='url(#cardStroke)'/>" &
 "<rect x='660' y='104' width='3' height='66' rx='1.5' fill='url(#purpleGrad)'/>" &
 "<text x='672' y='111' fill='#909DBE' font-size='9.5' font-weight='600' letter-spacing='0.45'>DÍAS SIN COMPRAR</text>" &
 "<text x='672' y='145' fill='#F8FAFC' font-size='25' font-weight='700'>" & SUBSTITUTE(FORMAT(_RfmRec, "0.0"), ",", ".") & " d" & "</text>" &
-"<text x='672' y='167' fill='#909DBE' font-size='10'>" & "Desde la última compra registrada" & "</text>" &
-"<rect x='800' y='99' width='66' height='18' rx='9' fill='#8B5CF6' fill-opacity='0.14' stroke='#8B5CF6' stroke-opacity='0.45'/>" &
-"<text x='833' y='111' text-anchor='middle' fill='#A78BFA' font-size='9' font-weight='700'>" & "Promedio" & "</text>" &
-"<circle cx='903' cy='137' r='24' fill='none' stroke='#2A2F4D' stroke-width='7'/>" &
-"<circle cx='903' cy='137' r='24' fill='none' stroke='url(#purpleGrad)' stroke-width='7' stroke-linecap='round' stroke-dasharray='" & _K3D & " 150.80' transform='rotate(-90 903 137)'/>" &
-"<text x='903' y='141' text-anchor='middle' fill='#F8FAFC' font-size='11' font-weight='700'>" & FORMAT(MIN(1, _RfmRec / 500), "0%") & "</text>" &
+"<text x='672' y='167' fill='#909DBE' font-size='10'>" & "Desde la última compra" & "</text>" &
+"<rect x='800' y='99' width='68' height='18' rx='9' fill='#8B5CF6' fill-opacity='0.14' stroke='#8B5CF6' stroke-opacity='0.45'/>" &
+"<text x='834' y='111' text-anchor='middle' fill='#A78BFA' font-size='8.8' font-weight='700'>" & "Promedio" & "</text>" &
+"<circle cx='903' cy='137' r='24' fill='#8B5CF6' fill-opacity='0.12' stroke='#8B5CF6' stroke-opacity='0.42' stroke-width='1.2'/>" &
+"<circle cx='903' cy='137' r='19' fill='none' stroke='#8B5CF6' stroke-opacity='0.28' stroke-width='1' stroke-dasharray='3 2.5'/>" &
+"<g transform='translate(903,137)'><rect x='-8.2' y='-6' width='16.4' height='14' rx='2' fill='none' stroke='#A78BFA' stroke-width='1.7'/><line x1='-8.2' y1='-1.5' x2='8.2' y2='-1.5' stroke='#A78BFA' stroke-width='1.5'/><line x1='-4' y1='-8.5' x2='-4' y2='-4.5' stroke='#A78BFA' stroke-width='1.8' stroke-linecap='round'/><line x1='4' y1='-8.5' x2='4' y2='-4.5' stroke='#A78BFA' stroke-width='1.8' stroke-linecap='round'/><rect x='-4.2' y='1.6' width='2.6' height='2.6' rx='0.5' fill='#A78BFA' stroke='none'/><rect x='1.6' y='1.6' width='2.6' height='2.6' rx='0.5' fill='#A78BFA' stroke='none'/></g>" &
 "<rect x='959' y='88' width='301' height='98' rx='12' fill='#1D2035' stroke='url(#cardStroke)'/>" &
 "<rect x='973' y='104' width='3' height='66' rx='1.5' fill='url(#cyanBlueV)'/>" &
 "<text x='985' y='111' fill='#909DBE' font-size='9.5' font-weight='600' letter-spacing='0.45'>TICKET CLIENTES VIP</text>" &
 "<text x='985' y='145' fill='#F8FAFC' font-size='25' font-weight='700'>" & "R$ " & FORMAT(_ChAvg, "#,0") & "</text>" &
-"<text x='985' y='167' fill='#909DBE' font-size='10'>" & FORMAT(_ChN, "#,0") & " clientes VIP (2.6%)" & "</text>" &
-"<rect x='1113' y='99' width='66' height='18' rx='9' fill='#00E5D1' fill-opacity='0.14' stroke='#00E5D1' stroke-opacity='0.45'/>" &
-"<text x='1146' y='111' text-anchor='middle' fill='#14F1D9' font-size='9' font-weight='700'>" & FORMAT(DIVIDE(_ChR, _RfmRevTot, 0), "0.0%") & " rev." & "</text>" &
+"<text x='985' y='167' fill='#909DBE' font-size='10'>" & SUBSTITUTE(FORMAT(_ChCP * 100, "0.0"), ",", ".") & "% de la base (Champions)" & "</text>" &
+"<rect x='1113' y='99' width='68' height='18' rx='9' fill='#00E5D1' fill-opacity='0.14' stroke='#00E5D1' stroke-opacity='0.45'/>" &
+"<text x='1147' y='111' text-anchor='middle' fill='#14F1D9' font-size='8.8' font-weight='700'>" & FORMAT(_ChN, "#,0") & " VIP" & "</text>" &
 "<circle cx='1216' cy='137' r='24' fill='none' stroke='#2A2F4D' stroke-width='7'/>" &
 "<circle cx='1216' cy='137' r='24' fill='none' stroke='url(#cyanBlueH)' stroke-width='7' stroke-linecap='round' stroke-dasharray='" & _K4D & " 150.80' transform='rotate(-90 1216 137)'/>" &
-"<text x='1216' y='141' text-anchor='middle' fill='#F8FAFC' font-size='11' font-weight='700'>" & FORMAT(DIVIDE(_ChR, _RfmRevTot, 0), "0%") & "</text>"
+"<text x='1216' y='136' text-anchor='middle' fill='#F8FAFC' font-size='11' font-weight='700'>" & FORMAT(_ChRP, "0%") & "</text>" &
+"<text x='1216' y='147' text-anchor='middle' fill='#909DBE' font-size='7.2' font-weight='600' letter-spacing='0.2'>ingr.</text>"
 VAR _LeftTop =
 "<rect x='20' y='198' width='620' height='262' rx='12' fill='#1D2035' stroke='url(#cardStroke)'/>" &
 "<text x='38' y='224' fill='#F8FAFC' font-size='11.8' font-weight='700' letter-spacing='0.45'>CONCENTRACIÓN DE INGRESOS VS. CLIENTES</text>" &

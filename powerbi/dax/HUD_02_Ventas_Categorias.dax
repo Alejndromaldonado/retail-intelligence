@@ -5,14 +5,10 @@ VAR _TotRev = MAX(1, _ProdRev + _FrRev)
 VAR _Items = COALESCE([Items Sold], 0)
 VAR _Cats = COALESCE([Categories Count], 0)
 VAR _Ticket = COALESCE([Avg Ticket], 0)
-VAR _K1P = MIN(1, MAX(0.02, DIVIDE(_ProdRev, _TotRev, 0)))
-VAR _K2P = MIN(1, MAX(0.02, DIVIDE(_FrRev, _TotRev, 0)))
-VAR _K3P = MIN(1, MAX(0.02, DIVIDE(_Items, 115000, 0)))
-VAR _K4P = MIN(1, MAX(0.02, DIVIDE(_Cats, 75, 0)))
+VAR _K1P = MIN(1, MAX(0.03, DIVIDE(_ProdRev, _TotRev, 0)))
+VAR _K2P = MIN(1, MAX(0.03, DIVIDE(_FrRev, _TotRev, 0)))
 VAR _K1D = SUBSTITUTE(FORMAT(_K1P * 150.80, "0.00"), ",", ".")
 VAR _K2D = SUBSTITUTE(FORMAT(_K2P * 150.80, "0.00"), ",", ".")
-VAR _K3D = SUBSTITUTE(FORMAT(_K3P * 150.80, "0.00"), ",", ".")
-VAR _K4D = SUBSTITUTE(FORMAT(_K4P * 150.80, "0.00"), ",", ".")
 
 VAR _CatBase = ADDCOLUMNS(FILTER(VALUES(dim_product[product_category_name_english]), NOT ISBLANK(dim_product[product_category_name_english])), "@v", [Revenue], "@o", CALCULATE(DISTINCTCOUNT(fact_order_items[order_id]), fact_orders[order_status] = "delivered"), "@sc", COALESCE(CALCULATE(AVERAGE(fact_reviews[review_score]), CROSSFILTER(fact_order_items[order_id], fact_orders[order_id], Both), fact_orders[order_status] = "delivered"), 0))
 VAR _CatTop10 = TOPN(10, _CatBase, [@v], DESC, dim_product[product_category_name_english], ASC)
@@ -107,42 +103,44 @@ VAR _Kpis =
 "<rect x='34' y='104' width='3' height='66' rx='1.5' fill='url(#cyanBlueV)'/>" &
 "<text x='46' y='111' fill='#909DBE' font-size='9.5' font-weight='600' letter-spacing='0.45'>VENTA DE PRODUCTOS</text>" &
 "<text x='46' y='145' fill='#F8FAFC' font-size='25' font-weight='700'>" & "R$ " & SUBSTITUTE(FORMAT(DIVIDE(_ProdRev, 1000000, 0), "0.00"), ",", ".") & "M" & "</text>" &
-"<text x='46' y='167' fill='#909DBE' font-size='10'>" & "Ticket medio pedido: R$ " & SUBSTITUTE(FORMAT(_Ticket, "0.00"), ",", ".") & "</text>" &
-"<rect x='174' y='99' width='66' height='18' rx='9' fill='#00E5D1' fill-opacity='0.14' stroke='#00E5D1' stroke-opacity='0.45'/>" &
-"<text x='207' y='111' text-anchor='middle' fill='#14F1D9' font-size='9' font-weight='700'>" & FORMAT(_K1P, "0.0%") & " tot." & "</text>" &
+"<text x='46' y='167' fill='#909DBE' font-size='10'>" & "Ticket medio por pedido" & "</text>" &
+"<rect x='174' y='99' width='68' height='18' rx='9' fill='#00E5D1' fill-opacity='0.14' stroke='#00E5D1' stroke-opacity='0.45'/>" &
+"<text x='208' y='111' text-anchor='middle' fill='#14F1D9' font-size='8.8' font-weight='700'>" & "R$ " & FORMAT(_Ticket, "0") & " /ped" & "</text>" &
 "<circle cx='277' cy='137' r='24' fill='none' stroke='#2A2F4D' stroke-width='7'/>" &
 "<circle cx='277' cy='137' r='24' fill='none' stroke='url(#cyanBlueH)' stroke-width='7' stroke-linecap='round' stroke-dasharray='" & _K1D & " 150.80' transform='rotate(-90 277 137)'/>" &
-"<text x='277' y='141' text-anchor='middle' fill='#F8FAFC' font-size='11' font-weight='700'>" & FORMAT(_K1P, "0%") & "</text>" &
+"<text x='277' y='136' text-anchor='middle' fill='#F8FAFC' font-size='11' font-weight='700'>" & FORMAT(_K1P, "0%") & "</text>" &
+"<text x='277' y='147' text-anchor='middle' fill='#909DBE' font-size='7.2' font-weight='600' letter-spacing='0.2'>total</text>" &
 "<rect x='333' y='88' width='301' height='98' rx='12' fill='#1D2035' stroke='url(#cardStroke)'/>" &
 "<rect x='347' y='104' width='3' height='66' rx='1.5' fill='url(#purpleGrad)'/>" &
 "<text x='359' y='111' fill='#909DBE' font-size='9.5' font-weight='600' letter-spacing='0.45'>INGRESO POR FLETE</text>" &
 "<text x='359' y='145' fill='#F8FAFC' font-size='25' font-weight='700'>" & "R$ " & SUBSTITUTE(FORMAT(DIVIDE(_FrRev, 1000000, 0), "0.00"), ",", ".") & "M" & "</text>" &
-"<text x='359' y='167' fill='#909DBE' font-size='10'>" & "Costo de envío sobre ventas" & "</text>" &
-"<rect x='487' y='99' width='66' height='18' rx='9' fill='#8B5CF6' fill-opacity='0.14' stroke='#8B5CF6' stroke-opacity='0.45'/>" &
-"<text x='520' y='111' text-anchor='middle' fill='#A78BFA' font-size='9' font-weight='700'>" & FORMAT(_K2P, "0.0%") & " tot." & "</text>" &
+"<text x='359' y='167' fill='#909DBE' font-size='10'>" & "Costo de envío por pedido" & "</text>" &
+"<rect x='487' y='99' width='68' height='18' rx='9' fill='#8B5CF6' fill-opacity='0.14' stroke='#8B5CF6' stroke-opacity='0.45'/>" &
+"<text x='521' y='111' text-anchor='middle' fill='#A78BFA' font-size='8.8' font-weight='700'>" & "R$ " & SUBSTITUTE(FORMAT(DIVIDE(_FrRev, MAX(1, COALESCE([Orders], 1)), 0), "0.0"), ",", ".") & " /ped" & "</text>" &
 "<circle cx='590' cy='137' r='24' fill='none' stroke='#2A2F4D' stroke-width='7'/>" &
 "<circle cx='590' cy='137' r='24' fill='none' stroke='url(#purpleGrad)' stroke-width='7' stroke-linecap='round' stroke-dasharray='" & _K2D & " 150.80' transform='rotate(-90 590 137)'/>" &
-"<text x='590' y='141' text-anchor='middle' fill='#F8FAFC' font-size='11' font-weight='700'>" & FORMAT(_K2P, "0%") & "</text>" &
+"<text x='590' y='136' text-anchor='middle' fill='#F8FAFC' font-size='11' font-weight='700'>" & FORMAT(_K2P, "0%") & "</text>" &
+"<text x='590' y='147' text-anchor='middle' fill='#909DBE' font-size='7.2' font-weight='600' letter-spacing='0.2'>total</text>" &
 "<rect x='646' y='88' width='301' height='98' rx='12' fill='#1D2035' stroke='url(#cardStroke)'/>" &
 "<rect x='660' y='104' width='3' height='66' rx='1.5' fill='url(#cyanBlueV)'/>" &
 "<text x='672' y='111' fill='#909DBE' font-size='9.5' font-weight='600' letter-spacing='0.45'>UNIDADES VENDIDAS</text>" &
 "<text x='672' y='145' fill='#F8FAFC' font-size='25' font-weight='700'>" & FORMAT(_Items, "#,0") & "</text>" &
 "<text x='672' y='167' fill='#909DBE' font-size='10'>" & "Artículos entregados totales" & "</text>" &
-"<rect x='800' y='99' width='66' height='18' rx='9' fill='#00E5D1' fill-opacity='0.14' stroke='#00E5D1' stroke-opacity='0.45'/>" &
-"<text x='833' y='111' text-anchor='middle' fill='#14F1D9' font-size='9' font-weight='700'>" & SUBSTITUTE(FORMAT(DIVIDE(_Items, MAX(1, COALESCE([Orders], 1)), 0), "0.00"), ",", ".") & " /ped" & "</text>" &
-"<circle cx='903' cy='137' r='24' fill='none' stroke='#2A2F4D' stroke-width='7'/>" &
-"<circle cx='903' cy='137' r='24' fill='none' stroke='url(#cyanBlueH)' stroke-width='7' stroke-linecap='round' stroke-dasharray='" & _K3D & " 150.80' transform='rotate(-90 903 137)'/>" &
-"<text x='903' y='141' text-anchor='middle' fill='#F8FAFC' font-size='11' font-weight='700'>" & FORMAT(_K3P, "0%") & "</text>" &
+"<rect x='800' y='99' width='68' height='18' rx='9' fill='#00E5D1' fill-opacity='0.14' stroke='#00E5D1' stroke-opacity='0.45'/>" &
+"<text x='834' y='111' text-anchor='middle' fill='#14F1D9' font-size='8.8' font-weight='700'>" & SUBSTITUTE(FORMAT(DIVIDE(_Items, MAX(1, COALESCE([Orders], 1)), 0), "0.00"), ",", ".") & " /ped" & "</text>" &
+"<circle cx='903' cy='137' r='24' fill='#00E5D1' fill-opacity='0.12' stroke='#00E5D1' stroke-opacity='0.42' stroke-width='1.2'/>" &
+"<circle cx='903' cy='137' r='19' fill='none' stroke='#00E5D1' stroke-opacity='0.28' stroke-width='1' stroke-dasharray='3 2.5'/>" &
+"<g transform='translate(903,137)'><path d='M 0 -8.5 L 8 -4.2 V 4.4 L 0 8.6 L -8 4.4 V -4.2 Z' fill='none' stroke='#14F1D9' stroke-width='1.7' stroke-linejoin='round'/><path d='M -8 -4.2 L 0 0 L 8 -4.2 M 0 0 V 8.6' fill='none' stroke='#14F1D9' stroke-width='1.5' stroke-linejoin='round'/></g>" &
 "<rect x='959' y='88' width='301' height='98' rx='12' fill='#1D2035' stroke='url(#cardStroke)'/>" &
 "<rect x='973' y='104' width='3' height='66' rx='1.5' fill='url(#cyanBlueV)'/>" &
 "<text x='985' y='111' fill='#909DBE' font-size='9.5' font-weight='600' letter-spacing='0.45'>CATEGORÍAS ACTIVAS</text>" &
 "<text x='985' y='145' fill='#F8FAFC' font-size='25' font-weight='700'>" & FORMAT(_Cats, "0") & "</text>" &
-"<text x='985' y='167' fill='#909DBE' font-size='10'>" & "Con nombre en inglés / portugués" & "</text>" &
-"<rect x='1113' y='99' width='66' height='18' rx='9' fill='#00E5D1' fill-opacity='0.14' stroke='#00E5D1' stroke-opacity='0.45'/>" &
-"<text x='1146' y='111' text-anchor='middle' fill='#14F1D9' font-size='9' font-weight='700'>" & "EN/PT ok" & "</text>" &
-"<circle cx='1216' cy='137' r='24' fill='none' stroke='#2A2F4D' stroke-width='7'/>" &
-"<circle cx='1216' cy='137' r='24' fill='none' stroke='url(#cyanBlueH)' stroke-width='7' stroke-linecap='round' stroke-dasharray='" & _K4D & " 150.80' transform='rotate(-90 1216 137)'/>" &
-"<text x='1216' y='141' text-anchor='middle' fill='#F8FAFC' font-size='11' font-weight='700'>" & FORMAT(_K4P, "0%") & "</text>"
+"<text x='985' y='167' fill='#909DBE' font-size='10'>" & "Categorías con ventas" & "</text>" &
+"<rect x='1113' y='99' width='68' height='18' rx='9' fill='#00E5D1' fill-opacity='0.14' stroke='#00E5D1' stroke-opacity='0.45'/>" &
+"<text x='1147' y='111' text-anchor='middle' fill='#14F1D9' font-size='8.8' font-weight='700'>" & "EN/PT ok" & "</text>" &
+"<circle cx='1216' cy='137' r='24' fill='#00E5D1' fill-opacity='0.12' stroke='#00E5D1' stroke-opacity='0.42' stroke-width='1.2'/>" &
+"<circle cx='1216' cy='137' r='19' fill='none' stroke='#00E5D1' stroke-opacity='0.28' stroke-width='1' stroke-dasharray='3 2.5'/>" &
+"<g transform='translate(1216,137)'><rect x='-8' y='-8' width='6.5' height='6.5' rx='1.5' fill='none' stroke='#14F1D9' stroke-width='1.7'/><rect x='1.5' y='-8' width='6.5' height='6.5' rx='1.5' fill='none' stroke='#14F1D9' stroke-width='1.7'/><rect x='-8' y='1.5' width='6.5' height='6.5' rx='1.5' fill='none' stroke='#14F1D9' stroke-width='1.7'/><rect x='1.5' y='1.5' width='6.5' height='6.5' rx='1.5' fill='none' stroke='#14F1D9' stroke-width='1.7'/></g>"
 VAR _Left =
 "<rect x='20' y='198' width='620' height='502' rx='12' fill='#1D2035' stroke='url(#cardStroke)'/>" &
 "<text x='38' y='224' fill='#F8FAFC' font-size='12' font-weight='700' letter-spacing='0.5'>TOP 10 CATEGORÍAS POR INGRESOS</text>" &
@@ -187,4 +185,4 @@ RETURN
 "<circle cx='140' cy='110' r='260' fill='url(#glowTL)'/>" &
 "<circle cx='1140' cy='600' r='280' fill='url(#glowBR)'/>" &
 _Kpis & _Left & _RightTop & _RightBot &
-"</svg><div style='position:absolute;left:1.56%;top:0.94%;width:23.52%;height:15.36%;cursor:help;' title='Venta de productos&#10;Suma del precio base de los artículos entregados, sin incluir el costo de envío.&#10;Fuente: fact_order_items (order_status = delivered).'></div><div style='position:absolute;left:26.02%;top:0.94%;width:23.52%;height:15.36%;cursor:help;' title='Ingreso por flete&#10;Total cobrado por concepto de envío en pedidos entregados y su peso frente a la venta total.&#10;Fuente: fact_order_items.'></div><div style='position:absolute;left:50.47%;top:0.94%;width:23.52%;height:15.36%;cursor:help;' title='Unidades vendidas&#10;Cantidad total de artículos incluidos en pedidos entregados y promedio de unidades por pedido.&#10;Fuente: fact_order_items.'></div><div style='position:absolute;left:74.92%;top:0.94%;width:23.52%;height:15.36%;cursor:help;' title='Categorías activas&#10;Número de categorías distintas con ventas en el filtro actual, con traducción disponible entre inglés y portugués.&#10;Fuente: dim_product.'></div><div style='position:absolute;left:1.56%;top:18.18%;width:48.44%;height:78.68%;cursor:help;' title='Top 10 categorías por ingresos&#10;Ordena las 10 categorías que más facturan. El tamaño del círculo muestra volumen de pedidos y su color resume la satisfacción en estrellas frente al promedio del grupo (línea vertical).&#10;Fuente: fact_order_items + dim_product + fact_reviews.'></div><div style='position:absolute;left:50.94%;top:18.18%;width:47.50%;height:41.07%;cursor:help;' title='Comparativa de las 6 categorías líderes&#10;Compara de un vistazo el tamaño relativo en ventas de las 6 principales categorías del catálogo, junto con su facturación y calificación promedio.&#10;Fuente: fact_order_items + dim_product + fact_reviews.'></div><div style='position:absolute;left:50.94%;top:61.13%;width:47.50%;height:35.74%;cursor:help;' title='Preferencia de cuotas de pago&#10;Muestra cómo se distribuyen las transacciones según el número de cuotas elegidas al pagar. Cada cuadro representa aproximadamente el 1% del total de pagos.&#10;Fuente: fact_payments + fact_orders.'></div></div>"
+"</svg><div style='position:absolute;left:1.56%;top:0.94%;width:23.52%;height:15.36%;cursor:help;' title='Venta de productos&#10;Suma del precio base de los artículos entregados, sin incluir el costo de envío. El anillo muestra su peso sobre la venta total.&#10;Fuente: fact_order_items (order_status = delivered).'></div><div style='position:absolute;left:26.02%;top:0.94%;width:23.52%;height:15.36%;cursor:help;' title='Ingreso por flete&#10;Total cobrado por concepto de envío en pedidos entregados y su peso frente a la venta total.&#10;Fuente: fact_order_items.'></div><div style='position:absolute;left:50.47%;top:0.94%;width:23.52%;height:15.36%;cursor:help;' title='Unidades vendidas&#10;Cantidad total de artículos incluidos en pedidos entregados y promedio de unidades por pedido.&#10;Fuente: fact_order_items.'></div><div style='position:absolute;left:74.92%;top:0.94%;width:23.52%;height:15.36%;cursor:help;' title='Categorías activas&#10;Número de categorías distintas con ventas en el filtro actual, con traducción disponible entre inglés y portugués.&#10;Fuente: dim_product.'></div><div style='position:absolute;left:1.56%;top:18.18%;width:48.44%;height:78.68%;cursor:help;' title='Top 10 categorías por ingresos&#10;Ordena las 10 categorías que más facturan. El tamaño del círculo muestra volumen de pedidos y su color resume la satisfacción en estrellas frente al promedio del grupo (línea vertical).&#10;Fuente: fact_order_items + dim_product + fact_reviews.'></div><div style='position:absolute;left:50.94%;top:18.18%;width:47.50%;height:41.07%;cursor:help;' title='Comparativa de las 6 categorías líderes&#10;Compara de un vistazo el tamaño relativo en ventas de las 6 principales categorías del catálogo, junto con su facturación y calificación promedio.&#10;Fuente: fact_order_items + dim_product + fact_reviews.'></div><div style='position:absolute;left:50.94%;top:61.13%;width:47.50%;height:35.74%;cursor:help;' title='Preferencia de cuotas de pago&#10;Muestra cómo se distribuyen las transacciones según el número de cuotas elegidas al pagar. Cada cuadro representa aproximadamente el 1% del total de pagos.&#10;Fuente: fact_payments + fact_orders.'></div></div>"

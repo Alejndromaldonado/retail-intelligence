@@ -35,6 +35,11 @@ Análisis end-to-end del dataset **Olist Brazilian E-Commerce (2016–2018)** co
   - Gráficos SVG inspirados en [100.datavizproject.com](https://100.datavizproject.com/).
   - **100% métricas de negocio dinámicas con filtros** (sin métricas estáticas de evaluación ML/NLP como `ROC-AUC`, `OOB`, `F1` o `coef -` en las páginas ejecutivas).
   - **Títulos simples y educativos** sin jerga de tipos de gráfico.
+  - **Tarjetas KPI sin redundancia (3 modos visuales):**
+    - `ring_metric`: arco estrictamente proporcional `0–100%` (`MIN(1, MAX(0.03, pct)) * 150.80`) con 2 líneas (`valor` + etiqueta de 1 palabra: `entr.`, `pos.`, `total`, `base`, `ingr.`).
+    - `ring_icon`: arco estrictamente proporcional `0–100%` alrededor de un ícono de trazo (`check`, `alert`, `chat`) cuando el valor grande **ya es un `%`** (cero duplicación de porcentajes).
+    - `emblem`: emblema circular punteado con ícono (`users`, `box`, `grid`, `clock`, `calendar`, `star`) y **sin** arco de progreso falso para conteos, días o calificaciones sin denominador natural `0–100%`.
+    - Prohibido usar multiplicadores artificiales (`*3`, `*4`, `*10`) o topes arbitrarios (`95000`, `115000`, `75`, `500`, `1500`) en anillos KPI.
   - **Tooltips DOMPurify-safe:** ícono `?` en cada gráfico + capas HTML `<div>` transparentes con `title='...'` (explicación + fuente; `39` tooltips en total: `10` P1, `7` P2, `8` P3, `7` P4, `7` P5).
   - **Decimales seguros para SVG:** usar `SUBSTITUTE(FORMAT(val, "0.0"), ",", ".")`.
   - **Medidas DAX fuente:** `powerbi/dax/HUD_*.dax` sincronizadas en `powerbi/Retail_Intelligence.SemanticModel/definition/tables/_Medidas.tmdl`.
@@ -49,11 +54,11 @@ Análisis end-to-end del dataset **Olist Brazilian E-Commerce (2016–2018)** co
 ## Lienzo Figma (`Retail_Intelligence`, `fileKey: kMTeJkAvDNzzQdb7cKWRAe`)
 
 - **Página activa:** `Olist · Dashboard HUD` (`id: 14:2`) — **5 frames `1280×720`** (`gap: 80px`, `y: 0`):
-  - `23:1165` — `01 · Resumen Ejecutivo` (`x: 0`)
-  - `22:2` — `02 · Ventas y Categorías` (`x: 1360`)
-  - `23:1611` — `03 · Logística y Entregas` (`x: 2720`)
-  - `23:599` — `04 · Clientes RFM` (`x: 4080`)
-  - `24:1891` — `05 · Reviews y Sentimiento` (`x: 5440`)
+  - `24:2230` — `01 · Resumen Ejecutivo` (`x: 0`)
+  - `24:2684` — `02 · Ventas y Categorías` (`x: 1360`)
+  - `24:3021` — `03 · Logística y Entregas` (`x: 2720`)
+  - `25:3313` — `04 · Clientes RFM` (`x: 4080`)
+  - `25:3552` — `05 · Reviews y Sentimiento` (`x: 5440`)
 - **Página de respaldo (no modificar):** `Page 1` (`0:1`), contiene `2:2` (`1080×920`) y `7:4` (`1280×720`).
 - **Paleta Dark HUD:** fondo `#141126`; tarjetas `#1D2035` / `#181A2E`; track `#2A2F4D`; borde slicer `#22596B`; acentos cian `#00E5D1` / `#14F1D9` → azul `#2563EB` / `#3B82F6`; alerta `#F59E0B` → `#EF4444`; secundario `#8B5CF6`; texto `#F8FAFC` / `#909DBE`.
 
