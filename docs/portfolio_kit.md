@@ -42,10 +42,10 @@ export interface Project {
   description:
     'Análisis end-to-end sobre 96.478 pedidos entregados de Olist (Brasil, 2016–2018): modelo estrella SQL/DuckDB (9 tablas), dashboard ejecutivo de 5 páginas en Power BI Dark HUD (HTML Content Secure + segmentadores nativos sincronizados + tooltips), sincronizado con Figma, segmentación RFM + K-Means por cliente único, predicción balanceada de retrasos (Random Forest + SHAP) y análisis de sentimiento NLP (TF-IDF + Regresión Logística).',
   tags: ['SQL', 'DuckDB', 'Power BI', 'DAX', 'Figma', 'Python', 'Machine Learning', 'SHAP', 'NLP', 'Streamlit'],
-  imageUrl: '<URL de Cloudinary subiendo docs/dashboard_01_resumen.png>',
+  imageUrl: 'https://res.cloudinary.com/dowmf68wy/image/upload/v1797693847/dashboard_01_resumen_omf4os.png',
   updatedAt: 'Dic 2026',
   category: 'Power BI',
-  demoUrl: '<URL Publish to web de Power BI Service>',
+  demoUrl: 'https://app.powerbi.com/view?r=eyJrIjoiMzdjODE0NjUtYWMyNC00YzAxLWEyMmYtOTAwNWIxN2E2YTQ0IiwidCI6IjZjYTM0YWUxLTQ2NmYtNDRiYy1hN2FhLTBhYzVhNzhjNjFiMSIsImMiOjR9',
   repoUrl: 'https://github.com/Alejndromaldonado/retail-intelligence',
   notebookUrl: 'https://nbviewer.org/github/Alejndromaldonado/retail-intelligence/blob/main/notebooks/03_delay_prediction.ipynb',
   docsUrl: 'https://github.com/Alejndromaldonado/retail-intelligence/blob/main/powerbi/retail_intelligence.pdf',
@@ -90,6 +90,6 @@ export interface Project {
 > 5️⃣ **App interactiva local (Streamlit)** para explorar datos y probar el predictor de retrasos en vivo.
 >
 > 💻 Código y notebooks: https://github.com/Alejndromaldonado/retail-intelligence
-> 📊 Dashboard Power BI: `<URL Publish to web>`
+> 📊 Dashboard Power BI: https://app.powerbi.com/view?r=eyJrIjoiMzdjODE0NjUtYWMyNC00YzAxLWEyMmYtOTAwNWIxN2E2YTQ0IiwidCI6IjZjYTM0YWUxLTQ2NmYtNDRiYy1hN2FhLTBhYzVhNzhjNjFiMSIsImMiOjR9
 >
 > #DataAnalytics #PowerBI #SQL #MachineLearning #NLP #Python #Portfolio

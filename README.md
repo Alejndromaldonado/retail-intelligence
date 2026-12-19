@@ -38,7 +38,7 @@ Construido como Power BI Project en `powerbi/Retail_Intelligence.pbip` (TMDL + P
   - [03 — Predicción de retraso (ML)](https://nbviewer.org/github/Alejndromaldonado/retail-intelligence/blob/main/notebooks/03_delay_prediction.ipynb)
   - [04 — Análisis de sentimiento (NLP)](https://nbviewer.org/github/Alejndromaldonado/retail-intelligence/blob/main/notebooks/04_sentiment_analysis.ipynb)
 - **Kit de publicación, portafolio, CV y LinkedIn:** [`docs/portfolio_kit.md`](docs/portfolio_kit.md)
-- **Publicación Power BI Service (*Publish to web*):** `<pendiente de publicar desde Power BI Desktop — ver docs/portfolio_kit.md>`
+- **Publicación Power BI Service (*Publish to web*):** [Dashboard interactivo en Power BI Service](https://app.powerbi.com/view?r=eyJrIjoiMzdjODE0NjUtYWMyNC00YzAxLWEyMmYtOTAwNWIxN2E2YTQ0IiwidCI6IjZjYTM0YWUxLTQ2NmYtNDRiYy1hN2FhLTBhYzVhNzhjNjFiMSIsImMiOjR9)
 
 ## 🛠️ Stack
 Python 3.11, DuckDB, SQL, Power BI (TMDL / PBIR / DAX / HTML Content Secure), Figma Console MCP, Power BI Modeling MCP, scikit-learn, SHAP, TF-IDF, Streamlit, Playwright, pytest.
