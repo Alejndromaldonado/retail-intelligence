@@ -105,48 +105,49 @@ VAR _Waffle =
 VAR _Kpis =
 "<rect x='20' y='88' width='301' height='98' rx='12' fill='#1D2035' stroke='url(#cardStroke)'/>" &
 "<rect x='34' y='104' width='3' height='66' rx='1.5' fill='url(#cyanBlueV)'/>" &
-"<text x='46' y='111' fill='#909DBE' font-size='10' font-weight='600' letter-spacing='0.6'>REVENUE PRODUCTO</text>" &
+"<text x='46' y='111' fill='#909DBE' font-size='9.5' font-weight='600' letter-spacing='0.45'>VENTA DE PRODUCTOS</text>" &
 "<text x='46' y='145' fill='#F8FAFC' font-size='25' font-weight='700'>" & "R$ " & SUBSTITUTE(FORMAT(DIVIDE(_ProdRev, 1000000, 0), "0.00"), ",", ".") & "M" & "</text>" &
 "<text x='46' y='167' fill='#909DBE' font-size='10'>" & "Ticket medio pedido: R$ " & SUBSTITUTE(FORMAT(_Ticket, "0.00"), ",", ".") & "</text>" &
-"<rect x='172' y='99' width='68' height='18' rx='9' fill='#00E5D1' fill-opacity='0.14' stroke='#00E5D1' stroke-opacity='0.45'/>" &
-"<text x='206' y='111' text-anchor='middle' fill='#14F1D9' font-size='9' font-weight='700'>" & FORMAT(_K1P, "0.0%") & " tot." & "</text>" &
+"<rect x='174' y='99' width='66' height='18' rx='9' fill='#00E5D1' fill-opacity='0.14' stroke='#00E5D1' stroke-opacity='0.45'/>" &
+"<text x='207' y='111' text-anchor='middle' fill='#14F1D9' font-size='9' font-weight='700'>" & FORMAT(_K1P, "0.0%") & " tot." & "</text>" &
 "<circle cx='277' cy='137' r='24' fill='none' stroke='#2A2F4D' stroke-width='7'/>" &
 "<circle cx='277' cy='137' r='24' fill='none' stroke='url(#cyanBlueH)' stroke-width='7' stroke-linecap='round' stroke-dasharray='" & _K1D & " 150.80' transform='rotate(-90 277 137)'/>" &
 "<text x='277' y='141' text-anchor='middle' fill='#F8FAFC' font-size='11' font-weight='700'>" & FORMAT(_K1P, "0%") & "</text>" &
 "<rect x='333' y='88' width='301' height='98' rx='12' fill='#1D2035' stroke='url(#cardStroke)'/>" &
 "<rect x='347' y='104' width='3' height='66' rx='1.5' fill='url(#purpleGrad)'/>" &
-"<text x='359' y='111' fill='#909DBE' font-size='10' font-weight='600' letter-spacing='0.6'>REVENUE FLETE</text>" &
+"<text x='359' y='111' fill='#909DBE' font-size='9.5' font-weight='600' letter-spacing='0.45'>INGRESO POR FLETE</text>" &
 "<text x='359' y='145' fill='#F8FAFC' font-size='25' font-weight='700'>" & "R$ " & SUBSTITUTE(FORMAT(DIVIDE(_FrRev, 1000000, 0), "0.00"), ",", ".") & "M" & "</text>" &
-"<text x='359' y='167' fill='#909DBE' font-size='10'>" & "Costo logístico sobre GMV" & "</text>" &
-"<rect x='485' y='99' width='68' height='18' rx='9' fill='#8B5CF6' fill-opacity='0.14' stroke='#8B5CF6' stroke-opacity='0.45'/>" &
-"<text x='519' y='111' text-anchor='middle' fill='#A78BFA' font-size='9' font-weight='700'>" & FORMAT(_K2P, "0.0%") & " tot." & "</text>" &
+"<text x='359' y='167' fill='#909DBE' font-size='10'>" & "Costo de envío sobre ventas" & "</text>" &
+"<rect x='487' y='99' width='66' height='18' rx='9' fill='#8B5CF6' fill-opacity='0.14' stroke='#8B5CF6' stroke-opacity='0.45'/>" &
+"<text x='520' y='111' text-anchor='middle' fill='#A78BFA' font-size='9' font-weight='700'>" & FORMAT(_K2P, "0.0%") & " tot." & "</text>" &
 "<circle cx='590' cy='137' r='24' fill='none' stroke='#2A2F4D' stroke-width='7'/>" &
 "<circle cx='590' cy='137' r='24' fill='none' stroke='url(#purpleGrad)' stroke-width='7' stroke-linecap='round' stroke-dasharray='" & _K2D & " 150.80' transform='rotate(-90 590 137)'/>" &
 "<text x='590' y='141' text-anchor='middle' fill='#F8FAFC' font-size='11' font-weight='700'>" & FORMAT(_K2P, "0%") & "</text>" &
 "<rect x='646' y='88' width='301' height='98' rx='12' fill='#1D2035' stroke='url(#cardStroke)'/>" &
 "<rect x='660' y='104' width='3' height='66' rx='1.5' fill='url(#cyanBlueV)'/>" &
-"<text x='672' y='111' fill='#909DBE' font-size='10' font-weight='600' letter-spacing='0.6'>ITEMS VENDIDOS</text>" &
+"<text x='672' y='111' fill='#909DBE' font-size='9.5' font-weight='600' letter-spacing='0.45'>UNIDADES VENDIDAS</text>" &
 "<text x='672' y='145' fill='#F8FAFC' font-size='25' font-weight='700'>" & FORMAT(_Items, "#,0") & "</text>" &
-"<text x='672' y='167' fill='#909DBE' font-size='10'>" & "Unidades entregadas totales" & "</text>" &
-"<rect x='798' y='99' width='68' height='18' rx='9' fill='#00E5D1' fill-opacity='0.14' stroke='#00E5D1' stroke-opacity='0.45'/>" &
-"<text x='832' y='111' text-anchor='middle' fill='#14F1D9' font-size='9' font-weight='700'>" & SUBSTITUTE(FORMAT(DIVIDE(_Items, MAX(1, COALESCE([Orders], 1)), 0), "0.00"), ",", ".") & " /ped" & "</text>" &
+"<text x='672' y='167' fill='#909DBE' font-size='10'>" & "Artículos entregados totales" & "</text>" &
+"<rect x='800' y='99' width='66' height='18' rx='9' fill='#00E5D1' fill-opacity='0.14' stroke='#00E5D1' stroke-opacity='0.45'/>" &
+"<text x='833' y='111' text-anchor='middle' fill='#14F1D9' font-size='9' font-weight='700'>" & SUBSTITUTE(FORMAT(DIVIDE(_Items, MAX(1, COALESCE([Orders], 1)), 0), "0.00"), ",", ".") & " /ped" & "</text>" &
 "<circle cx='903' cy='137' r='24' fill='none' stroke='#2A2F4D' stroke-width='7'/>" &
 "<circle cx='903' cy='137' r='24' fill='none' stroke='url(#cyanBlueH)' stroke-width='7' stroke-linecap='round' stroke-dasharray='" & _K3D & " 150.80' transform='rotate(-90 903 137)'/>" &
 "<text x='903' y='141' text-anchor='middle' fill='#F8FAFC' font-size='11' font-weight='700'>" & FORMAT(_K3P, "0%") & "</text>" &
 "<rect x='959' y='88' width='301' height='98' rx='12' fill='#1D2035' stroke='url(#cardStroke)'/>" &
 "<rect x='973' y='104' width='3' height='66' rx='1.5' fill='url(#cyanBlueV)'/>" &
-"<text x='985' y='111' fill='#909DBE' font-size='10' font-weight='600' letter-spacing='0.6'>CATEGORÍAS ACTIVAS</text>" &
+"<text x='985' y='111' fill='#909DBE' font-size='9.5' font-weight='600' letter-spacing='0.45'>CATEGORÍAS ACTIVAS</text>" &
 "<text x='985' y='145' fill='#F8FAFC' font-size='25' font-weight='700'>" & FORMAT(_Cats, "0") & "</text>" &
-"<text x='985' y='167' fill='#909DBE' font-size='10'>" & "Traducidas en dim_product" & "</text>" &
-"<rect x='1111' y='99' width='68' height='18' rx='9' fill='#00E5D1' fill-opacity='0.14' stroke='#00E5D1' stroke-opacity='0.45'/>" &
-"<text x='1145' y='111' text-anchor='middle' fill='#14F1D9' font-size='9' font-weight='700'>" & "EN/PT ok" & "</text>" &
+"<text x='985' y='167' fill='#909DBE' font-size='10'>" & "Con nombre en inglés / portugués" & "</text>" &
+"<rect x='1113' y='99' width='66' height='18' rx='9' fill='#00E5D1' fill-opacity='0.14' stroke='#00E5D1' stroke-opacity='0.45'/>" &
+"<text x='1146' y='111' text-anchor='middle' fill='#14F1D9' font-size='9' font-weight='700'>" & "EN/PT ok" & "</text>" &
 "<circle cx='1216' cy='137' r='24' fill='none' stroke='#2A2F4D' stroke-width='7'/>" &
 "<circle cx='1216' cy='137' r='24' fill='none' stroke='url(#cyanBlueH)' stroke-width='7' stroke-linecap='round' stroke-dasharray='" & _K4D & " 150.80' transform='rotate(-90 1216 137)'/>" &
 "<text x='1216' y='141' text-anchor='middle' fill='#F8FAFC' font-size='11' font-weight='700'>" & FORMAT(_K4P, "0%") & "</text>"
 VAR _Left =
 "<rect x='20' y='198' width='620' height='502' rx='12' fill='#1D2035' stroke='url(#cardStroke)'/>" &
-"<text x='38' y='224' fill='#F8FAFC' font-size='12' font-weight='700' letter-spacing='0.6'>CLEVELAND LOLLIPOP · TOP 10 CATEGORÍAS</text>" &
-"<text x='38' y='241' fill='#909DBE' font-size='10'>Tamaño nodo = pedidos (SQRT) · Color = rating ★</text>" &
+"<text x='38' y='224' fill='#F8FAFC' font-size='12' font-weight='700' letter-spacing='0.5'>TOP 10 CATEGORÍAS POR INGRESOS</text>" &
+"<text x='38' y='241' fill='#909DBE' font-size='9.5'>Tamaño del punto = volumen de pedidos · Color = satisfacción ★</text>" &
+"<circle cx='620' cy='218' r='8.5' fill='#181A2E' stroke='#00E5D1' stroke-opacity='0.5' stroke-width='1'/><text x='620' y='221' text-anchor='middle' fill='#14F1D9' font-size='9.5' font-weight='700'>?</text>" &
 "<line x1='" & _AvgLineX & "' y1='262' x2='" & _AvgLineX & "' y2='662' stroke='#F59E0B' stroke-opacity='0.65' stroke-width='1.2' stroke-dasharray='4 3'/>" &
 "<rect x='" & _AvgLineX & "' y='249' width='62' height='14' rx='7' fill='#181A2E' stroke='#F59E0B' stroke-opacity='0.6' transform='translate(-31,0)'/><text x='" & _AvgLineX & "' y='259' text-anchor='middle' fill='#FBBF24' font-size='7.8' font-weight='700'>Avg " & SUBSTITUTE(FORMAT(_CatAvg / 1000000, "0.00"), ",", ".") & "M</text>" &
 _Top10Lollies &
@@ -157,8 +158,9 @@ _Top10Lollies &
 
 VAR _RightTop =
 "<rect x='652' y='198' width='608' height='262' rx='12' fill='#1D2035' stroke='url(#cardStroke)'/>" &
-"<text x='668' y='224' fill='#F8FAFC' font-size='12' font-weight='700' letter-spacing='0.6'>ROSA DE NIGHTINGALE · TOP 6</text>" &
-"<text x='668' y='241' fill='#909DBE' font-size='10'>Área polar proporcional al revenue (pétalos de 54°)</text>" &
+"<text x='668' y='224' fill='#F8FAFC' font-size='12' font-weight='700' letter-spacing='0.5'>COMPARATIVA DE LAS 6 CATEGORÍAS LÍDERES</text>" &
+"<text x='668' y='241' fill='#909DBE' font-size='9.5'>Mayor alcance visual indica mayores ventas en el catálogo</text>" &
+"<circle cx='1240' cy='218' r='8.5' fill='#181A2E' stroke='#00E5D1' stroke-opacity='0.5' stroke-width='1'/><text x='1240' y='221' text-anchor='middle' fill='#14F1D9' font-size='9.5' font-weight='700'>?</text>" &
 "<circle cx='764' cy='352' r='82' fill='none' stroke='#2A2F4D' stroke-dasharray='3 3'/>" &
 "<circle cx='764' cy='352' r='55' fill='none' stroke='#2A2F4D' stroke-dasharray='3 3'/>" &
 "<circle cx='764' cy='352' r='28' fill='none' stroke='#2A2F4D' stroke-dasharray='3 3'/>" &
@@ -167,8 +169,9 @@ _RosePetals &
 
 VAR _RightBot =
 "<rect x='652' y='472' width='608' height='228' rx='12' fill='#1D2035' stroke='url(#cardStroke)'/>" &
-"<text x='668' y='498' fill='#F8FAFC' font-size='12' font-weight='700' letter-spacing='0.6'>WAFFLE MATRIX (100 BLOQUES) · CUOTAS DE PAGO</text>" &
-"<text x='668' y='515' fill='#909DBE' font-size='10'>Cada bloque = 1% de transacciones entregadas (20×5)</text>" &
+"<text x='668' y='498' fill='#F8FAFC' font-size='12' font-weight='700' letter-spacing='0.5'>PREFERENCIA DE CUOTAS DE PAGO</text>" &
+"<text x='668' y='515' fill='#909DBE' font-size='9.5'>Cada cuadro equivale al 1% de los pagos realizados</text>" &
+"<circle cx='1240' cy='492' r='8.5' fill='#181A2E' stroke='#00E5D1' stroke-opacity='0.5' stroke-width='1'/><text x='1240' y='495' text-anchor='middle' fill='#14F1D9' font-size='9.5' font-weight='700'>?</text>" &
 _Waffle &
 "<rect x='676' y='648' width='104' height='36' rx='6' fill='#181A2E' stroke='#14F1D9' stroke-opacity='0.45'/><rect x='685' y='656' width='8' height='8' rx='2' fill='#14F1D9'/><text x='698' y='664' fill='#F8FAFC' font-size='9.5' font-weight='700'>1x · " & FORMAT(DIVIDE(_Ins1, _ITot, 0), "0.0%") & "</text><text x='685' y='677' fill='#909DBE' font-size='8'>" & FORMAT(_Ins1, "#,0") & " tx</text>" &
 "<rect x='788' y='648' width='106' height='36' rx='6' fill='#181A2E' stroke='#22D3EE' stroke-opacity='0.45'/><rect x='797' y='656' width='8' height='8' rx='2' fill='#22D3EE'/><text x='810' y='664' fill='#F8FAFC' font-size='9.5' font-weight='700'>2–3x · " & FORMAT(DIVIDE(_Ins2, _ITot, 0), "0.0%") & "</text><text x='797' y='677' fill='#909DBE' font-size='8'>" & FORMAT(_Ins2, "#,0") & " tx</text>" &
@@ -177,11 +180,11 @@ _Waffle &
 "<rect x='1136' y='648' width='100' height='36' rx='6' fill='#181A2E' stroke='#F59E0B' stroke-opacity='0.45'/><rect x='1145' y='656' width='8' height='8' rx='2' fill='#F59E0B'/><text x='1158' y='664' fill='#F8FAFC' font-size='9.5' font-weight='700'>10x+ · " & FORMAT(DIVIDE(_Ins5, _ITot, 0), "0.0%") & "</text><text x='1145' y='677' fill='#909DBE' font-size='8'>" & FORMAT(_Ins5, "#,0") & " tx</text>"
 
 RETURN
-"<div style='width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#141126;display:flex;align-items:center;justify-content:center;font-family:Segoe UI,Inter,Arial,sans-serif;'>" &
-"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 82 1280 638' width='100%' height='100%' preserveAspectRatio='xMidYMid meet'>" &
+"<div style='position:relative;width:100%;aspect-ratio:1280/638;margin:0;padding:0;overflow:hidden;background:#141126;font-family:Segoe UI,Inter,Arial,sans-serif;'>" &
+"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 82 1280 638' width='100%' height='100%' preserveAspectRatio='xMidYMid meet' style='display:block;width:100%;height:100%;pointer-events:none;'>" &
 "<defs><radialGradient id='glowTL' cx='50%' cy='50%' r='50%'><stop offset='0%' stop-color='#2563EB' stop-opacity='0.22'/><stop offset='100%' stop-color='#2563EB' stop-opacity='0'/></radialGradient><radialGradient id='glowBR' cx='50%' cy='50%' r='50%'><stop offset='0%' stop-color='#00E5D1' stop-opacity='0.18'/><stop offset='100%' stop-color='#00E5D1' stop-opacity='0'/></radialGradient><radialGradient id='coreGlow' cx='50%' cy='50%' r='50%'><stop offset='0%' stop-color='#00E5D1' stop-opacity='0.28'/><stop offset='100%' stop-color='#00E5D1' stop-opacity='0'/></radialGradient><linearGradient id='cardStroke' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='#00E5D1' stop-opacity='0.55'/><stop offset='50%' stop-color='#3B82F6' stop-opacity='0.25'/><stop offset='100%' stop-color='#00E5D1' stop-opacity='0.45'/></linearGradient><linearGradient id='cyanBlueH' x1='0%' y1='0%' x2='100%' y2='0%'><stop offset='0%' stop-color='#00E5D1'/><stop offset='100%' stop-color='#2563EB'/></linearGradient><linearGradient id='cyanBlueV' x1='0%' y1='100%' x2='0%' y2='0%'><stop offset='0%' stop-color='#14F1D9'/><stop offset='100%' stop-color='#2563EB'/></linearGradient><linearGradient id='hudGrad' x1='0%' y1='50%' x2='100%' y2='0%'><stop offset='0%' stop-color='#2563EB'/><stop offset='55%' stop-color='#00E5D1'/><stop offset='100%' stop-color='#14F1D9'/></linearGradient><linearGradient id='tileWeb' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='#00E5D1' stop-opacity='0.20'/><stop offset='100%' stop-color='#2563EB' stop-opacity='0.09'/></linearGradient><linearGradient id='tileTda' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='#22D3EE' stop-opacity='0.16'/><stop offset='100%' stop-color='#2563EB' stop-opacity='0.07'/></linearGradient><linearGradient id='tileSub' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='#8B5CF6' stop-opacity='0.14'/><stop offset='100%' stop-color='#2563EB' stop-opacity='0.06'/></linearGradient><linearGradient id='tileDeb' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='#3B82F6' stop-opacity='0.14'/><stop offset='100%' stop-color='#00E5D1' stop-opacity='0.05'/></linearGradient><linearGradient id='area1' x1='0%' y1='0%' x2='0%' y2='100%'><stop offset='0%' stop-color='#14F1D9' stop-opacity='0.42'/><stop offset='100%' stop-color='#14F1D9' stop-opacity='0.01'/></linearGradient><linearGradient id='area2' x1='0%' y1='0%' x2='0%' y2='100%'><stop offset='0%' stop-color='#22D3EE' stop-opacity='0.30'/><stop offset='100%' stop-color='#22D3EE' stop-opacity='0.01'/></linearGradient><linearGradient id='area3' x1='0%' y1='0%' x2='0%' y2='100%'><stop offset='0%' stop-color='#3B82F6' stop-opacity='0.42'/><stop offset='100%' stop-color='#2563EB' stop-opacity='0.02'/></linearGradient><linearGradient id='warnGrad' x1='0%' y1='0%' x2='100%' y2='0%'><stop offset='0%' stop-color='#F59E0B'/><stop offset='100%' stop-color='#EF4444'/></linearGradient><linearGradient id='warnRev' x1='0%' y1='0%' x2='100%' y2='0%'><stop offset='0%' stop-color='#EF4444'/><stop offset='100%' stop-color='#F59E0B'/></linearGradient><linearGradient id='warnV' x1='0%' y1='100%' x2='0%' y2='0%'><stop offset='0%' stop-color='#F59E0B'/><stop offset='100%' stop-color='#EF4444'/></linearGradient><linearGradient id='purpleGrad' x1='0%' y1='0%' x2='100%' y2='0%'><stop offset='0%' stop-color='#3B82F6'/><stop offset='100%' stop-color='#8B5CF6'/></linearGradient><linearGradient id='specGrad' x1='0%' y1='0%' x2='100%' y2='0%'><stop offset='0%' stop-color='#14F1D9'/><stop offset='28%' stop-color='#22D3EE'/><stop offset='54%' stop-color='#3B82F6'/><stop offset='76%' stop-color='#8B5CF6'/><stop offset='100%' stop-color='#EF4444'/></linearGradient><linearGradient id='specArea' x1='0%' y1='0%' x2='100%' y2='0%'><stop offset='0%' stop-color='#14F1D9' stop-opacity='0.34'/><stop offset='28%' stop-color='#22D3EE' stop-opacity='0.28'/><stop offset='54%' stop-color='#3B82F6' stop-opacity='0.26'/><stop offset='76%' stop-color='#8B5CF6' stop-opacity='0.26'/><stop offset='100%' stop-color='#EF4444' stop-opacity='0.32'/></linearGradient><linearGradient id='slopeGrad' x1='0%' y1='0%' x2='100%' y2='0%'><stop offset='0%' stop-color='#14F1D9'/><stop offset='100%' stop-color='#EF4444'/></linearGradient></defs>" &
 "<rect x='0' y='82' width='1280' height='638' fill='#141126'/>" &
 "<circle cx='140' cy='110' r='260' fill='url(#glowTL)'/>" &
 "<circle cx='1140' cy='600' r='280' fill='url(#glowBR)'/>" &
 _Kpis & _Left & _RightTop & _RightBot &
-"</svg></div>"
+"</svg><div style='position:absolute;left:1.56%;top:0.94%;width:23.52%;height:15.36%;cursor:help;' title='Venta de productos&#10;Suma del precio base de los artículos entregados, sin incluir el costo de envío.&#10;Fuente: fact_order_items (order_status = delivered).'></div><div style='position:absolute;left:26.02%;top:0.94%;width:23.52%;height:15.36%;cursor:help;' title='Ingreso por flete&#10;Total cobrado por concepto de envío en pedidos entregados y su peso frente a la venta total.&#10;Fuente: fact_order_items.'></div><div style='position:absolute;left:50.47%;top:0.94%;width:23.52%;height:15.36%;cursor:help;' title='Unidades vendidas&#10;Cantidad total de artículos incluidos en pedidos entregados y promedio de unidades por pedido.&#10;Fuente: fact_order_items.'></div><div style='position:absolute;left:74.92%;top:0.94%;width:23.52%;height:15.36%;cursor:help;' title='Categorías activas&#10;Número de categorías distintas con ventas en el filtro actual, con traducción disponible entre inglés y portugués.&#10;Fuente: dim_product.'></div><div style='position:absolute;left:1.56%;top:18.18%;width:48.44%;height:78.68%;cursor:help;' title='Top 10 categorías por ingresos&#10;Ordena las 10 categorías que más facturan. El tamaño del círculo muestra volumen de pedidos y su color resume la satisfacción en estrellas frente al promedio del grupo (línea vertical).&#10;Fuente: fact_order_items + dim_product + fact_reviews.'></div><div style='position:absolute;left:50.94%;top:18.18%;width:47.50%;height:41.07%;cursor:help;' title='Comparativa de las 6 categorías líderes&#10;Compara de un vistazo el tamaño relativo en ventas de las 6 principales categorías del catálogo, junto con su facturación y calificación promedio.&#10;Fuente: fact_order_items + dim_product + fact_reviews.'></div><div style='position:absolute;left:50.94%;top:61.13%;width:47.50%;height:35.74%;cursor:help;' title='Preferencia de cuotas de pago&#10;Muestra cómo se distribuyen las transacciones según el número de cuotas elegidas al pagar. Cada cuadro representa aproximadamente el 1% del total de pagos.&#10;Fuente: fact_payments + fact_orders.'></div></div>"

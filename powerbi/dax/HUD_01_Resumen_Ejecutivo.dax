@@ -183,48 +183,49 @@ VAR _BarLtW = MAX(8, ROUND(MIN(1, _LatePct) * 204, 0))
 VAR _Kpis =
 "<rect x='20' y='88' width='301' height='98' rx='12' fill='#1D2035' stroke='url(#cardStroke)'/>" &
 "<rect x='34' y='104' width='3' height='66' rx='1.5' fill='url(#cyanBlueV)'/>" &
-"<text x='46' y='111' fill='#909DBE' font-size='10' font-weight='600' letter-spacing='0.6'>REVENUE TOTAL</text>" &
+"<text x='46' y='111' fill='#909DBE' font-size='9.5' font-weight='600' letter-spacing='0.45'>INGRESOS TOTALES</text>" &
 "<text x='46' y='145' fill='#F8FAFC' font-size='25' font-weight='700'>" & "R$ " & SUBSTITUTE(FORMAT(DIVIDE(_Rev, 1000000, 0), "0.00"), ",", ".") & "M" & "</text>" &
 "<text x='46' y='167' fill='#909DBE' font-size='10'>" & "Ticket medio: R$ " & SUBSTITUTE(FORMAT(_Ticket, "0.00"), ",", ".") & "</text>" &
-"<rect x='172' y='99' width='68' height='18' rx='9' fill='#00E5D1' fill-opacity='0.14' stroke='#00E5D1' stroke-opacity='0.45'/>" &
-"<text x='206' y='111' text-anchor='middle' fill='#14F1D9' font-size='9' font-weight='700'>" & FORMAT(_DelivPct, "0.0%") & " ent." & "</text>" &
+"<rect x='174' y='99' width='66' height='18' rx='9' fill='#00E5D1' fill-opacity='0.14' stroke='#00E5D1' stroke-opacity='0.45'/>" &
+"<text x='207' y='111' text-anchor='middle' fill='#14F1D9' font-size='9' font-weight='700'>" & FORMAT(_DelivPct, "0.0%") & " ent." & "</text>" &
 "<circle cx='277' cy='137' r='24' fill='none' stroke='#2A2F4D' stroke-width='7'/>" &
 "<circle cx='277' cy='137' r='24' fill='none' stroke='url(#cyanBlueH)' stroke-width='7' stroke-linecap='round' stroke-dasharray='" & _K1D & " 150.80' transform='rotate(-90 277 137)'/>" &
 "<text x='277' y='141' text-anchor='middle' fill='#F8FAFC' font-size='11' font-weight='700'>" & FORMAT(_DelivPct, "0%") & "</text>" &
 "<rect x='333' y='88' width='301' height='98' rx='12' fill='#1D2035' stroke='url(#cardStroke)'/>" &
 "<rect x='347' y='104' width='3' height='66' rx='1.5' fill='url(#cyanBlueV)'/>" &
-"<text x='359' y='111' fill='#909DBE' font-size='10' font-weight='600' letter-spacing='0.6'>ENTREGA A TIEMPO</text>" &
+"<text x='359' y='111' fill='#909DBE' font-size='9.5' font-weight='600' letter-spacing='0.45'>ENTREGAS A TIEMPO</text>" &
 "<text x='359' y='145' fill='#F8FAFC' font-size='25' font-weight='700'>" & SUBSTITUTE(FORMAT(_OnTime * 100, "0.0"), ",", ".") & "%" & "</text>" &
 "<text x='359' y='167' fill='#909DBE' font-size='10'>" & "Promedio: " & SUBSTITUTE(FORMAT(_AvgDays, "0.0"), ",", ".") & " días" & "</text>" &
-"<rect x='485' y='99' width='68' height='18' rx='9' fill='#00E5D1' fill-opacity='0.14' stroke='#00E5D1' stroke-opacity='0.45'/>" &
-"<text x='519' y='111' text-anchor='middle' fill='#14F1D9' font-size='9' font-weight='700'>" & SUBSTITUTE(FORMAT(_LatePct * 100, "0.0"), ",", ".") & "% tarde" & "</text>" &
+"<rect x='487' y='99' width='66' height='18' rx='9' fill='#00E5D1' fill-opacity='0.14' stroke='#00E5D1' stroke-opacity='0.45'/>" &
+"<text x='520' y='111' text-anchor='middle' fill='#14F1D9' font-size='9' font-weight='700'>" & SUBSTITUTE(FORMAT(_LatePct * 100, "0.0"), ",", ".") & "% tarde" & "</text>" &
 "<circle cx='590' cy='137' r='24' fill='none' stroke='#2A2F4D' stroke-width='7'/>" &
 "<circle cx='590' cy='137' r='24' fill='none' stroke='url(#cyanBlueH)' stroke-width='7' stroke-linecap='round' stroke-dasharray='" & _K2D & " 150.80' transform='rotate(-90 590 137)'/>" &
 "<text x='590' y='141' text-anchor='middle' fill='#F8FAFC' font-size='11' font-weight='700'>" & FORMAT(_OnTime, "0%") & "</text>" &
 "<rect x='646' y='88' width='301' height='98' rx='12' fill='#1D2035' stroke='url(#cardStroke)'/>" &
 "<rect x='660' y='104' width='3' height='66' rx='1.5' fill='url(#cyanBlueV)'/>" &
-"<text x='672' y='111' fill='#909DBE' font-size='10' font-weight='600' letter-spacing='0.6'>CLIENTES ÚNICOS</text>" &
+"<text x='672' y='111' fill='#909DBE' font-size='9.5' font-weight='600' letter-spacing='0.45'>CLIENTES ÚNICOS</text>" &
 "<text x='672' y='145' fill='#F8FAFC' font-size='25' font-weight='700'>" & FORMAT(_Cust, "#,0") & "</text>" &
-"<text x='672' y='167' fill='#909DBE' font-size='10'>" & "customer_unique_id · 4 seg. RFM" & "</text>" &
-"<rect x='798' y='99' width='68' height='18' rx='9' fill='#00E5D1' fill-opacity='0.14' stroke='#00E5D1' stroke-opacity='0.45'/>" &
-"<text x='832' y='111' text-anchor='middle' fill='#14F1D9' font-size='9' font-weight='700'>" & FORMAT(_RepCust, "#,0") & " frec." & "</text>" &
+"<text x='672' y='167' fill='#909DBE' font-size='10'>" & "Personas únicas · 4 grupos RFM" & "</text>" &
+"<rect x='800' y='99' width='66' height='18' rx='9' fill='#00E5D1' fill-opacity='0.14' stroke='#00E5D1' stroke-opacity='0.45'/>" &
+"<text x='833' y='111' text-anchor='middle' fill='#14F1D9' font-size='9' font-weight='700'>" & FORMAT(_RepCust, "#,0") & " frec." & "</text>" &
 "<circle cx='903' cy='137' r='24' fill='none' stroke='#2A2F4D' stroke-width='7'/>" &
 "<circle cx='903' cy='137' r='24' fill='none' stroke='url(#cyanBlueH)' stroke-width='7' stroke-linecap='round' stroke-dasharray='" & _K3D & " 150.80' transform='rotate(-90 903 137)'/>" &
 "<text x='903' y='141' text-anchor='middle' fill='#F8FAFC' font-size='11' font-weight='700'>" & FORMAT(_K3Pct, "0%") & "</text>" &
 "<rect x='959' y='88' width='301' height='98' rx='12' fill='#1D2035' stroke='url(#cardStroke)'/>" &
 "<rect x='973' y='104' width='3' height='66' rx='1.5' fill='url(#cyanBlueV)'/>" &
-"<text x='985' y='111' fill='#909DBE' font-size='10' font-weight='600' letter-spacing='0.6'>REVIEW PROMEDIO</text>" &
+"<text x='985' y='111' fill='#909DBE' font-size='9.5' font-weight='600' letter-spacing='0.45'>CALIFICACIÓN MEDIA</text>" &
 "<text x='985' y='145' fill='#F8FAFC' font-size='25' font-weight='700'>" & SUBSTITUTE(FORMAT(_AvgRev, "0.00"), ",", ".") & " ★" & "</text>" &
 "<text x='985' y='167' fill='#909DBE' font-size='10'>" & FORMAT(COALESCE([Reviews Count], 0), "#,0") & " reseñas" & "</text>" &
-"<rect x='1111' y='99' width='68' height='18' rx='9' fill='#00E5D1' fill-opacity='0.14' stroke='#00E5D1' stroke-opacity='0.45'/>" &
-"<text x='1145' y='111' text-anchor='middle' fill='#14F1D9' font-size='9' font-weight='700'>" & FORMAT(COALESCE([Positive Reviews %], 0), "0%") & " pos." & "</text>" &
+"<rect x='1113' y='99' width='66' height='18' rx='9' fill='#00E5D1' fill-opacity='0.14' stroke='#00E5D1' stroke-opacity='0.45'/>" &
+"<text x='1146' y='111' text-anchor='middle' fill='#14F1D9' font-size='9' font-weight='700'>" & FORMAT(COALESCE([Positive Reviews %], 0), "0%") & " pos." & "</text>" &
 "<circle cx='1216' cy='137' r='24' fill='none' stroke='#2A2F4D' stroke-width='7'/>" &
 "<circle cx='1216' cy='137' r='24' fill='none' stroke='url(#cyanBlueH)' stroke-width='7' stroke-linecap='round' stroke-dasharray='" & _K4D & " 150.80' transform='rotate(-90 1216 137)'/>" &
 "<text x='1216' y='141' text-anchor='middle' fill='#F8FAFC' font-size='11' font-weight='700'>" & FORMAT(_K4Pct, "0%") & "</text>"
 VAR _CardA =
 "<rect x='20' y='198' width='340' height='268' rx='12' fill='#1D2035' stroke='url(#cardStroke)'/>" &
-"<text x='36' y='222' fill='#F8FAFC' font-size='11.5' font-weight='700' letter-spacing='0.6'>MEDIOS DE PAGO</text>" &
-"<text x='36' y='238' fill='#909DBE' font-size='10'>Icon TreeChart proporcional · volumen procesado</text>" &
+"<text x='36' y='222' fill='#F8FAFC' font-size='11.5' font-weight='700' letter-spacing='0.5'>CÓMO PAGAN LOS CLIENTES</text>" &
+"<text x='36' y='238' fill='#909DBE' font-size='9.5'>Participación de cada medio sobre el valor cobrado</text>" &
+"<circle cx='340' cy='218' r='8.5' fill='#181A2E' stroke='#00E5D1' stroke-opacity='0.5' stroke-width='1'/><text x='340' y='221' text-anchor='middle' fill='#14F1D9' font-size='9.5' font-weight='700'>?</text>" &
 "<rect x='36' y='252' width='" & _Col1W & "' height='192' rx='10' fill='url(#tileWeb)' stroke='#14F1D9' stroke-opacity='0.65'/>" &
 "<g transform='translate(50,268)' fill='none' stroke='#14F1D9' stroke-width='1.7'><rect x='0' y='2' width='28' height='20' rx='3'/><line x1='0' y1='8' x2='28' y2='8'/><rect x='4' y='13' width='6' height='4' rx='1' fill='#14F1D9' fill-opacity='0.5'/></g>" &
 "<text x='50' y='342' fill='#F8FAFC' font-size='28' font-weight='700'>" & FORMAT(_P1, "0%") & "</text>" &
@@ -248,8 +249,9 @@ VAR _CardA =
 
 VAR _CardB =
 "<rect x='372' y='198' width='440' height='268' rx='12' fill='#1D2035' stroke='url(#cardStroke)'/>" &
-"<text x='388' y='222' fill='#F8FAFC' font-size='11.5' font-weight='700' letter-spacing='0.6'>TOP CATEGORÍAS</text>" &
-"<text x='388' y='238' fill='#909DBE' font-size='10'>Radial Bars concéntricas · guías 25/50/75%</text>" &
+"<text x='388' y='222' fill='#F8FAFC' font-size='11.5' font-weight='700' letter-spacing='0.5'>CATEGORÍAS QUE MÁS VENDEN</text>" &
+"<text x='388' y='238' fill='#909DBE' font-size='9.5'>Peso de las 4 categorías líderes e indicadores clave</text>" &
+"<circle cx='792' cy='218' r='8.5' fill='#181A2E' stroke='#00E5D1' stroke-opacity='0.5' stroke-width='1'/><text x='792' y='221' text-anchor='middle' fill='#14F1D9' font-size='9.5' font-weight='700'>?</text>" &
 "<line x1='463.2' y1='346.6' x2='406.8' y2='312.3' stroke='#384068' stroke-width='0.9' stroke-dasharray='2 3'/><text x='399.9' y='311.2' text-anchor='middle' fill='#6B779C' font-size='7'>25%</text><line x1='462.5' y1='368.2' x2='403.9' y2='398.6' stroke='#384068' stroke-width='0.9' stroke-dasharray='2 3'/><text x='396.8' y='405.3' text-anchor='middle' fill='#6B779C' font-size='7'>50%</text><line x1='480.6' y1='380.0' x2='476.2' y2='445.8' stroke='#384068' stroke-width='0.9' stroke-dasharray='2 3'/><text x='475.7' y='456.8' text-anchor='middle' fill='#6B779C' font-size='7'>75%</text>" &
 "<circle cx='482' cy='358' r='14' fill='#181A2E' stroke='#00E5D1' stroke-opacity='0.55' stroke-width='1.5'/>" &
 "<text x='482' y='361' text-anchor='middle' fill='#14F1D9' font-size='7.5' font-weight='700'>TOP 4</text>" &
@@ -275,11 +277,12 @@ VAR _CardB =
 
 VAR _CardC =
 "<rect x='824' y='198' width='436' height='268' rx='12' fill='#1D2035' stroke='url(#cardStroke)'/>" &
-"<text x='840' y='222' fill='#F8FAFC' font-size='11.5' font-weight='700' letter-spacing='0.6'>TENDENCIA DE INGRESOS</text>" &
-"<text x='840' y='238' fill='#909DBE' font-size='10'>Spline Bezier suave · " & _SelYr & " " & _ML1 & "–" & _ML6 & " (R$k)</text>" &
+"<text x='840' y='222' fill='#F8FAFC' font-size='11.2' font-weight='700' letter-spacing='0.45'>EVOLUCIÓN MENSUAL</text>" &
+"<text x='840' y='238' fill='#909DBE' font-size='9.5'>Total, producto y flete · " & _SelYr & " " & _ML1 & "–" & _ML6 & " (miles R$)</text>" &
 "<circle cx='1062' cy='218' r='3' fill='#14F1D9'/><text x='1069' y='221' fill='#909DBE' font-size='9'>Total</text>" &
 "<circle cx='1110' cy='218' r='3' fill='#22D3EE'/><text x='1117' y='221' fill='#909DBE' font-size='9'>Prod.</text>" &
 "<circle cx='1158' cy='218' r='3' fill='#3B82F6'/><text x='1165' y='221' fill='#909DBE' font-size='9'>Flete</text>" &
+"<circle cx='1240' cy='218' r='8.5' fill='#181A2E' stroke='#00E5D1' stroke-opacity='0.5' stroke-width='1'/><text x='1240' y='221' text-anchor='middle' fill='#14F1D9' font-size='9.5' font-weight='700'>?</text>" &
 "<line x1='880' y1='281' x2='1240' y2='281' stroke='#2A2F4D' stroke-dasharray='2 3'/><line x1='880' y1='317' x2='1240' y2='317' stroke='#2A2F4D' stroke-dasharray='2 3'/><line x1='880' y1='353' x2='1240' y2='353' stroke='#2A2F4D' stroke-dasharray='2 3'/><line x1='880' y1='389' x2='1240' y2='389' stroke='#2A2F4D' stroke-dasharray='2 3'/><line x1='880' y1='425' x2='1240' y2='425' stroke='#3A4166'/>" &
 "<text x='872' y='284' text-anchor='end' fill='#909DBE' font-size='8.5'>" & FORMAT(_MMax, "0") & "k</text>" &
 "<text x='872' y='356' text-anchor='end' fill='#909DBE' font-size='8.5'>" & FORMAT(_MMax / 2, "0") & "k</text>" &
@@ -300,8 +303,9 @@ VAR _CardC =
 
 VAR _CardD =
 "<rect x='20' y='478' width='340' height='222' rx='12' fill='#1D2035' stroke='url(#cardStroke)'/>" &
-"<text x='36' y='502' fill='#F8FAFC' font-size='11.5' font-weight='700' letter-spacing='0.6'>TOP ESTADOS · REVENUE</text>" &
-"<text x='36' y='518' fill='#909DBE' font-size='10'>Círculos proporcionales SQRT (Top 6 · R$M)</text>" &
+"<text x='36' y='502' fill='#F8FAFC' font-size='11.5' font-weight='700' letter-spacing='0.5'>VENTAS POR ESTADO (TOP 6)</text>" &
+"<text x='36' y='518' fill='#909DBE' font-size='9.5'>Tamaño proporcional a los ingresos (millones R$)</text>" &
+"<circle cx='340' cy='498' r='8.5' fill='#181A2E' stroke='#00E5D1' stroke-opacity='0.5' stroke-width='1'/><text x='340' y='501' text-anchor='middle' fill='#14F1D9' font-size='9.5' font-weight='700'>?</text>" &
 "<circle cx='98' cy='590' r='" & _R1H & "' fill='#14F1D9' fill-opacity='0.09'/>" &
 "<line x1='98' y1='590' x2='176' y2='562' stroke='#2A2F4D' stroke-width='1' stroke-dasharray='2 2'/>" &
 "<line x1='98' y1='590' x2='170' y2='626' stroke='#2A2F4D' stroke-width='1' stroke-dasharray='2 2'/>" &
@@ -320,8 +324,9 @@ VAR _CardD =
 
 VAR _CardE =
 "<rect x='372' y='478' width='480' height='222' rx='12' fill='#1D2035' stroke='url(#cardStroke)'/>" &
-"<text x='388' y='502' fill='#F8FAFC' font-size='11.5' font-weight='700' letter-spacing='0.6'>SEGMENTOS RFM · ISOTYPE &amp; PULSO</text>" &
-"<text x='388' y='518' fill='#909DBE' font-size='10'>Pictograma unitario (1 ícono ≈ 10% revenue) · 4 clusters</text>" &
+"<text x='388' y='502' fill='#F8FAFC' font-size='11.5' font-weight='700' letter-spacing='0.5'>INGRESOS POR TIPO DE CLIENTE (RFM)</text>" &
+"<text x='388' y='518' fill='#909DBE' font-size='9.5'>Cada figura representa ~10% de las ventas · 4 grupos</text>" &
+"<circle cx='832' cy='498' r='8.5' fill='#181A2E' stroke='#00E5D1' stroke-opacity='0.5' stroke-width='1'/><text x='832' y='501' text-anchor='middle' fill='#14F1D9' font-size='9.5' font-weight='700'>?</text>" &
 _Picto1 & _Picto2 & _Picto3 & _Picto4 &
 "<path d='M 642 540 L 664 540 L 674 538 L 686 538' fill='none' stroke='#14F1D9' stroke-opacity='0.6' stroke-width='1.2'/><circle cx='688' cy='538' r='2' fill='#14F1D9'/><text x='695' y='541' fill='#F8FAFC' font-size='8.8' font-weight='700'>PROMISING</text><text x='836' y='541' text-anchor='end' fill='#14F1D9' font-size='9.8' font-weight='700'>" & SUBSTITUTE(FORMAT(_PPr * 100, "0.0"), ",", ".") & "%</text>" &
 "<path d='M 642 563 L 664 563 L 674 561 L 686 561' fill='none' stroke='#22D3EE' stroke-opacity='0.6' stroke-width='1.2'/><circle cx='688' cy='561' r='2' fill='#22D3EE'/><text x='695' y='564' fill='#F8FAFC' font-size='8.8' font-weight='700'>AT RISK / LOST</text><text x='836' y='564' text-anchor='end' fill='#22D3EE' font-size='9.8' font-weight='700'>" & SUBSTITUTE(FORMAT(_PAr * 100, "0.0"), ",", ".") & "%</text>" &
@@ -337,8 +342,9 @@ _Picto1 & _Picto2 & _Picto3 & _Picto4 &
 
 VAR _CardF =
 "<rect x='864' y='478' width='396' height='222' rx='12' fill='#1D2035' stroke='url(#cardStroke)'/>" &
-"<text x='880' y='502' fill='#F8FAFC' font-size='11.5' font-weight='700' letter-spacing='0.6'>SALUD LOGÍSTICA (SLA)</text>" &
-"<text x='880' y='518' fill='#909DBE' font-size='10'>Gauge radial 270° y Bullet Chart (meta SLA 90%)</text>" &
+"<text x='880' y='502' fill='#F8FAFC' font-size='11.5' font-weight='700' letter-spacing='0.5'>CUMPLIMIENTO DE ENTREGAS (SLA)</text>" &
+"<text x='880' y='518' fill='#909DBE' font-size='9.5'>Entregas a tiempo frente a la meta del 90% y retrasos</text>" &
+"<circle cx='1240' cy='498' r='8.5' fill='#181A2E' stroke='#00E5D1' stroke-opacity='0.5' stroke-width='1'/><text x='1240' y='501' text-anchor='middle' fill='#14F1D9' font-size='9.5' font-weight='700'>?</text>" &
 "<circle cx='948' cy='606' r='49' fill='none' stroke='#2A2F4D' stroke-width='13' stroke-dasharray='230.91 307.88' transform='rotate(135 948 606)'/>" &
 "<circle cx='948' cy='606' r='49' fill='none' stroke='url(#hudGrad)' stroke-width='13' stroke-dasharray='" & _G270Dash & " 307.88' transform='rotate(135 948 606)'/>" &
 "<circle cx='948' cy='606' r='49' fill='none' stroke='#1D2035' stroke-width='15' stroke-dasharray='2 16.5' transform='rotate(135 948 606)'/>" &
@@ -359,11 +365,11 @@ VAR _CardF =
 "<text x='1073' y='671' fill='#F8FAFC' font-size='9.2' font-weight='600'>DELAY ROC-AUC: 0.763</text>"
 
 RETURN
-"<div style='width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#141126;display:flex;align-items:center;justify-content:center;font-family:Segoe UI,Inter,Arial,sans-serif;'>" &
-"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 82 1280 638' width='100%' height='100%' preserveAspectRatio='xMidYMid meet'>" &
+"<div style='position:relative;width:100%;aspect-ratio:1280/638;margin:0;padding:0;overflow:hidden;background:#141126;font-family:Segoe UI,Inter,Arial,sans-serif;'>" &
+"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 82 1280 638' width='100%' height='100%' preserveAspectRatio='xMidYMid meet' style='display:block;width:100%;height:100%;pointer-events:none;'>" &
 "<defs><radialGradient id='glowTL' cx='50%' cy='50%' r='50%'><stop offset='0%' stop-color='#2563EB' stop-opacity='0.22'/><stop offset='100%' stop-color='#2563EB' stop-opacity='0'/></radialGradient><radialGradient id='glowBR' cx='50%' cy='50%' r='50%'><stop offset='0%' stop-color='#00E5D1' stop-opacity='0.18'/><stop offset='100%' stop-color='#00E5D1' stop-opacity='0'/></radialGradient><radialGradient id='coreGlow' cx='50%' cy='50%' r='50%'><stop offset='0%' stop-color='#00E5D1' stop-opacity='0.28'/><stop offset='100%' stop-color='#00E5D1' stop-opacity='0'/></radialGradient><linearGradient id='cardStroke' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='#00E5D1' stop-opacity='0.55'/><stop offset='50%' stop-color='#3B82F6' stop-opacity='0.25'/><stop offset='100%' stop-color='#00E5D1' stop-opacity='0.45'/></linearGradient><linearGradient id='cyanBlueH' x1='0%' y1='0%' x2='100%' y2='0%'><stop offset='0%' stop-color='#00E5D1'/><stop offset='100%' stop-color='#2563EB'/></linearGradient><linearGradient id='cyanBlueV' x1='0%' y1='100%' x2='0%' y2='0%'><stop offset='0%' stop-color='#14F1D9'/><stop offset='100%' stop-color='#2563EB'/></linearGradient><linearGradient id='hudGrad' x1='0%' y1='50%' x2='100%' y2='0%'><stop offset='0%' stop-color='#2563EB'/><stop offset='55%' stop-color='#00E5D1'/><stop offset='100%' stop-color='#14F1D9'/></linearGradient><linearGradient id='tileWeb' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='#00E5D1' stop-opacity='0.20'/><stop offset='100%' stop-color='#2563EB' stop-opacity='0.09'/></linearGradient><linearGradient id='tileTda' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='#22D3EE' stop-opacity='0.16'/><stop offset='100%' stop-color='#2563EB' stop-opacity='0.07'/></linearGradient><linearGradient id='tileSub' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='#8B5CF6' stop-opacity='0.14'/><stop offset='100%' stop-color='#2563EB' stop-opacity='0.06'/></linearGradient><linearGradient id='tileDeb' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='#3B82F6' stop-opacity='0.14'/><stop offset='100%' stop-color='#00E5D1' stop-opacity='0.05'/></linearGradient><linearGradient id='area1' x1='0%' y1='0%' x2='0%' y2='100%'><stop offset='0%' stop-color='#14F1D9' stop-opacity='0.42'/><stop offset='100%' stop-color='#14F1D9' stop-opacity='0.01'/></linearGradient><linearGradient id='area2' x1='0%' y1='0%' x2='0%' y2='100%'><stop offset='0%' stop-color='#22D3EE' stop-opacity='0.30'/><stop offset='100%' stop-color='#22D3EE' stop-opacity='0.01'/></linearGradient><linearGradient id='area3' x1='0%' y1='0%' x2='0%' y2='100%'><stop offset='0%' stop-color='#3B82F6' stop-opacity='0.42'/><stop offset='100%' stop-color='#2563EB' stop-opacity='0.02'/></linearGradient><linearGradient id='warnGrad' x1='0%' y1='0%' x2='100%' y2='0%'><stop offset='0%' stop-color='#F59E0B'/><stop offset='100%' stop-color='#EF4444'/></linearGradient><linearGradient id='warnRev' x1='0%' y1='0%' x2='100%' y2='0%'><stop offset='0%' stop-color='#EF4444'/><stop offset='100%' stop-color='#F59E0B'/></linearGradient><linearGradient id='warnV' x1='0%' y1='100%' x2='0%' y2='0%'><stop offset='0%' stop-color='#F59E0B'/><stop offset='100%' stop-color='#EF4444'/></linearGradient><linearGradient id='purpleGrad' x1='0%' y1='0%' x2='100%' y2='0%'><stop offset='0%' stop-color='#3B82F6'/><stop offset='100%' stop-color='#8B5CF6'/></linearGradient><linearGradient id='specGrad' x1='0%' y1='0%' x2='100%' y2='0%'><stop offset='0%' stop-color='#14F1D9'/><stop offset='28%' stop-color='#22D3EE'/><stop offset='54%' stop-color='#3B82F6'/><stop offset='76%' stop-color='#8B5CF6'/><stop offset='100%' stop-color='#EF4444'/></linearGradient><linearGradient id='specArea' x1='0%' y1='0%' x2='100%' y2='0%'><stop offset='0%' stop-color='#14F1D9' stop-opacity='0.34'/><stop offset='28%' stop-color='#22D3EE' stop-opacity='0.28'/><stop offset='54%' stop-color='#3B82F6' stop-opacity='0.26'/><stop offset='76%' stop-color='#8B5CF6' stop-opacity='0.26'/><stop offset='100%' stop-color='#EF4444' stop-opacity='0.32'/></linearGradient><linearGradient id='slopeGrad' x1='0%' y1='0%' x2='100%' y2='0%'><stop offset='0%' stop-color='#14F1D9'/><stop offset='100%' stop-color='#EF4444'/></linearGradient></defs>" &
 "<rect x='0' y='82' width='1280' height='638' fill='#141126'/>" &
 "<circle cx='140' cy='110' r='260' fill='url(#glowTL)'/>" &
 "<circle cx='1140' cy='600' r='280' fill='url(#glowBR)'/>" &
 _Kpis & _CardA & _CardB & _CardC & _CardD & _CardE & _CardF &
-"</svg></div>"
+"</svg><div style='position:absolute;left:1.56%;top:0.94%;width:23.52%;height:15.36%;cursor:help;' title='Ingresos totales&#10;Suma del precio de productos más el valor de flete en pedidos entregados. El anillo indica qué porcentaje de las compras se completó con éxito.&#10;Fuente: fact_order_items + fact_orders.'></div><div style='position:absolute;left:26.02%;top:0.94%;width:23.52%;height:15.36%;cursor:help;' title='Entregas a tiempo&#10;Porcentaje de pedidos entregados en o antes de la fecha prometida al cliente. También muestra los días promedio desde la compra.&#10;Fuente: fact_orders.'></div><div style='position:absolute;left:50.47%;top:0.94%;width:23.52%;height:15.36%;cursor:help;' title='Clientes únicos&#10;Personas distintas agrupadas por customer_unique_id (en Olist cada compra crea un order_id nuevo). Incluye cuántos volvieron a comprar.&#10;Fuente: dim_customer + rfm_segments.'></div><div style='position:absolute;left:74.92%;top:0.94%;width:23.52%;height:15.36%;cursor:help;' title='Calificación media&#10;Promedio de estrellas (1 a 5) dejadas por los compradores y porcentaje de reseñas positivas (4 o 5 estrellas).&#10;Fuente: fact_reviews.'></div><div style='position:absolute;left:1.56%;top:18.18%;width:26.56%;height:42.01%;cursor:help;' title='Cómo pagan los clientes&#10;Muestra qué parte del dinero cobrado entra por tarjeta de crédito, boleto bancario, vale o débito. Los bloques grandes dominan la facturación.&#10;Fuente: fact_payments + fact_orders (pedidos entregados).'></div><div style='position:absolute;left:29.06%;top:18.18%;width:34.38%;height:42.01%;cursor:help;' title='Categorías que más venden&#10;Compara el peso de las 4 categorías con mayor venta junto al ticket medio, días de entrega y calificación promedio.&#10;Fuente: fact_order_items + dim_product.'></div><div style='position:absolute;left:64.38%;top:18.18%;width:34.06%;height:42.01%;cursor:help;' title='Evolución mensual de ingresos&#10;Muestra cómo cambiaron las ventas totales, de producto y de flete en 6 meses del año seleccionado. La etiqueta señala el pico más alto.&#10;Fuente: fact_order_items + dim_date.'></div><div style='position:absolute;left:1.56%;top:62.07%;width:26.56%;height:34.80%;cursor:help;' title='Ventas por estado (Top 6)&#10;Presenta los 6 estados de Brasil con mayor facturación. Entre más grande el círculo, mayores son las ventas en ese estado.&#10;Fuente: fact_order_items + dim_customer.'></div><div style='position:absolute;left:29.06%;top:62.07%;width:37.50%;height:34.80%;cursor:help;' title='Ingresos por tipo de cliente (RFM)&#10;Divide las ventas en 4 grupos según qué tan reciente, frecuente y grande es su compra. Cada figura encendida equivale aproximadamente al 10% de las ventas.&#10;Fuente: rfm_segments (02_rfm_segmentation.ipynb).'></div><div style='position:absolute;left:67.50%;top:62.07%;width:30.94%;height:34.80%;cursor:help;' title='Cumplimiento de entregas (SLA)&#10;Compara el total entregado, los pedidos a tiempo y los retrasados frente a la meta de puntualidad del 90% (línea blanca). Incluye la precisión ROC-AUC del modelo ML.&#10;Fuente: fact_orders + 03_delay_prediction.ipynb.'></div></div>"

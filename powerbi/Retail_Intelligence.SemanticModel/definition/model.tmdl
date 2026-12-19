@@ -6,7 +6,7 @@ model Retail_Intelligence
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation PBI_ProTooling = ["MCP-PBIModeling"]
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
 
 ref table dim_date
 ref table dim_customer

@@ -3,9 +3,9 @@
   "name": "v_slicer_segmento",
   "position": {
     "x": 834,
-    "y": 14,
+    "y": 12,
     "z": 1700,
-    "height": 60,
+    "height": 64,
     "width": 196,
     "tabOrder": 1700
   },
@@ -270,14 +270,14 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "4D"
+                  "Value": "5D"
                 }
               }
             },
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "4D"
+                  "Value": "5D"
                 }
               }
             },
