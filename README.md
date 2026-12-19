@@ -1,7 +1,7 @@
 # Retail Intelligence — E-commerce Analytics End-to-End
 
 Análisis *end-to-end* sobre el dataset público **Olist Brazilian E-Commerce** (~100k pedidos, 2016–2018):
-**SQL / DuckDB (modelo estrella)** + **Power BI (5 páginas Dark HUD con HTML Content + DAX)** + **Figma** + **ML (predicción de retraso y RFM K-Means)** + **NLP (sentimiento de reviews)** + **Streamlit**.
+**SQL / DuckDB (modelo estrella)** + **Power BI (5 páginas Dark HUD con HTML Content Secure + segmentadores nativos + DAX)** + **Figma** + **ML (predicción balanceada de retrasos + SHAP y RFM K-Means)** + **NLP (sentimiento de reviews)** + **Streamlit**.
 
 ![Arquitectura Retail Intelligence](docs/architecture.png)
 
@@ -15,7 +15,11 @@ Análisis *end-to-end* sobre el dataset público **Olist Brazilian E-Commerce** 
 
 ## 📊 Dashboard Power BI (Dark HUD · 5 páginas)
 
-Construido como Power BI Project en `powerbi/Retail_Intelligence.pbip` (TMDL + PBIR v2.0.0) usando el visual **HTML Content** con medidas DAX 100% dinámicas (`powerbi/dax/HUD_01..05_*.dax`), replicando el diseño Dark HUD de Figma (`Retail_Intelligence`, página `Olist · Dashboard HUD`).
+Construido como Power BI Project en `powerbi/Retail_Intelligence.pbip` (TMDL + PBIR) usando el visual **HTML Content Secure** (`htmlContent443BE3AD55E043BF878BED274D3A6865`) con medidas DAX 100% dinámicas (`powerbi/dax/HUD_*.dax`), replicado en **Figma** (`Retail_Intelligence`, página `Olist · Dashboard HUD`):
+- **3 segmentadores nativos Dropdown sincronizados** entre las 5 páginas (`Año`, `Estado`, `Segmento RFM`).
+- **39 tooltips explicativos DOMPurify-safe** con la definición y fuente de cada gráfico/KPI.
+- **Tarjetas KPI sin redundancia (3 modos visuales):** `ring_metric` (arco real `0–100%` con etiqueta de 1 palabra), `ring_icon` (arco real + ícono cuando el valor ya es `%`) y `emblem` (emblema circular punteado para conteos, días y estrellas).
+- **100% métricas de negocio dinámicas** en el tablero ejecutivo (la evaluación técnica ML/NLP vive en notebooks y Streamlit).
 
 | Página | Vista |
 |---|---|
@@ -33,10 +37,11 @@ Construido como Power BI Project en `powerbi/Retail_Intelligence.pbip` (TMDL + P
   - [02 — Segmentación RFM + K-Means](https://nbviewer.org/github/Alejndromaldonado/retail-intelligence/blob/main/notebooks/02_rfm_segmentation.ipynb)
   - [03 — Predicción de retraso (ML)](https://nbviewer.org/github/Alejndromaldonado/retail-intelligence/blob/main/notebooks/03_delay_prediction.ipynb)
   - [04 — Análisis de sentimiento (NLP)](https://nbviewer.org/github/Alejndromaldonado/retail-intelligence/blob/main/notebooks/04_sentiment_analysis.ipynb)
-- **Publicación Power BI Service (*Publish to web*):** `<pendiente de publicar desde Power BI Desktop>`
+- **Kit de publicación, portafolio, CV y LinkedIn:** [`docs/portfolio_kit.md`](docs/portfolio_kit.md)
+- **Publicación Power BI Service (*Publish to web*):** `<pendiente de publicar desde Power BI Desktop — ver docs/portfolio_kit.md>`
 
 ## 🛠️ Stack
-Python 3.11, DuckDB, SQL, Power BI (TMDL / PBIR / DAX / HTML Content), Figma Console MCP, Power BI Modeling MCP, scikit-learn, TF-IDF, Streamlit, Playwright, pytest.
+Python 3.11, DuckDB, SQL, Power BI (TMDL / PBIR / DAX / HTML Content Secure), Figma Console MCP, Power BI Modeling MCP, scikit-learn, SHAP, TF-IDF, Streamlit, Playwright, pytest.
 
 ## 📈 Resultados clave (verificados en DuckDB y Power BI)
 - **Revenue total (pedidos entregados):** R\$ 15.419.773,75 (`fact_order_items[total_value]`, coincidencia exacta en DuckDB y Power BI; total todos los estados: R\$ 15.843.553,24)
@@ -54,19 +59,39 @@ Python 3.11, DuckDB, SQL, Power BI (TMDL / PBIR / DAX / HTML Content), Figma Con
 - **Modelo de retraso (`class_weight="balanced"` + umbral óptimo OOB `0.239`):** ROC-AUC `0.7631`, Precision `0.360`, Recall `0.355`, F1 `0.357` (vs. umbral `0.500`: Precision `0.593`, Recall `0.192`, F1 `0.290`) — `notebooks/03_delay_prediction.ipynb`
 - **NLP (TF-IDF + LogisticRegression, 37.420 reseñas):** Accuracy `93%`, F1 Neg `0.87`, F1 Pos `0.95`. Top términos negativos: `não recomendo`, `não recebi`, `péssima`, `ruim`, `péssimo`, `diferente`, `demora`, `não chegou`, `quebrado`, `inferior` — `notebooks/04_sentiment_analysis.ipynb`
 
+## 🧮 Queries SQL analíticas (`sql/queries/`)
+
+Modelo estrella documentado en [`sql/03_star_model.sql`](sql/03_star_model.sql) (5 dimensiones + 4 tablas de hechos) y 5 consultas verificadas en DuckDB:
+
+| Query | Propósito | Resultado clave verificado |
+|---|---|---|
+| [`q01_sales_trend.sql`](sql/queries/q01_sales_trend.sql) | Tendencia mensual de pedidos, ingresos y ticket medio | 23 meses (`2016-09` a `2018-08`); pico en Noviembre 2017 (`7.289` pedidos entregados, R\$ 1.153.364,20) |
+| [`q02_top_categories.sql`](sql/queries/q02_top_categories.sql) | Top 15 categorías por ingresos, rating y días de entrega | Líderes: `health_beauty` (R\$ 1,45M, `4,14★`), `watches_gifts` (R\$ 1,31M), `bed_bath_table` (R\$ 1,26M) |
+| [`q03_delivery_delays.sql`](sql/queries/q03_delivery_delays.sql) | Tasa de retraso y tiempo medio por estado | Mayores retrasos: `AL` (`23,93%`, `24,5d`), `MA` (`19,67%`, `21,5d`), `PI` (`15,97%`, `19,4d`) |
+| [`q04_rfm_base.sql`](sql/queries/q04_rfm_base.sql) | Base RFM por cliente único real (`customer_unique_id`) | `93.358` clientes únicos entregados (`2.801` con recompra real) |
+| [`q05_cohorts.sql`](sql/queries/q05_cohorts.sql) | Cohortes mensuales de retención por cliente único | `23` cohortes mensuales (`1.836` recompras en meses posteriores `month_number > 0`) |
+
+## 🔬 Explicabilidad ML (SHAP) y Segmentación RFM
+
+| Segmentación RFM + K-Means (`customer_unique_id`) | Explicabilidad de retrasos (SHAP · Random Forest) |
+|---|---|
+| ![Segmentos RFM](docs/rfm_segments.png) | ![SHAP Summary](docs/shap_summary.png) |
+
 ## 🗂️ Estructura
 ```text
 Retail_Intelligence/
+├── .agents/skills/                   # Skill reutilizable figma-powerbi-hud-dashboard
 ├── app/streamlit_app.py              # Demo interactiva (5 tabs + predictor ML)
-├── docs/                             # architecture.png + capturas HUD 01..05
-├── notebooks/                        # 01_eda, 02_rfm, 03_delay, 04_sentiment
+├── docs/                             # architecture.png, capturas HUD 01..05, SHAP, RFM y portfolio_kit.md
+├── notebooks/                        # 01_eda, 02_rfm, 03_delay (+SHAP), 04_sentiment
 ├── powerbi/
 │   ├── Retail_Intelligence.pbip      # Power BI Project (SemanticModel + Report PBIR)
-│   ├── dax/                          # Medidas DAX HTML Content standalone
+│   ├── dax/                          # Medidas DAX HTML Content Secure standalone
 │   └── retail_intelligence.pdf       # Export 5 páginas (respaldo)
 ├── sql/                              # DDL modelo estrella + queries q01..q05
 ├── src/                              # load_data, build_star_model, features, train, export_powerbi
-└── tests/test_data_quality.py        # 5 tests pytest (raw, estrella, RFM, exports)
+├── tests/test_data_quality.py        # 5 tests pytest (raw, estrella, RFM, exports)
+└── AGENTS.md                         # Convenciones del proyecto y MCPs locales
 ```
 
 ## 🚀 Cómo reproducir
