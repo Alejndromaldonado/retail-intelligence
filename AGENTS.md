@@ -3,9 +3,9 @@
 ## Resumen del proyecto
 Análisis end-to-end del dataset **Olist Brazilian E-Commerce (2016–2018)** con **96.478 pedidos entregados** y **93.358 clientes únicos** (`customer_unique_id`).
 - **Modelo estrella y export:** `data/processed/powerbi/` (9 tablas del modelo estrella + `rfm_segments.csv`), generado desde `src/export_powerbi.py`.
-- **Notebooks analíticos y ML/NLP:** `notebooks/` (EDA, segmentación RFM por cliente único, predicción balanceada de retrasos con Random Forest y análisis de sentimiento TF-IDF + Regresión Logística).
-- **App interactiva de ML/exploración:** `app/streamlit_app.py` (los KPIs técnicos de evaluación ML/NLP viven en notebooks, `src/train.py` y Streamlit — **no** en el tablero ejecutivo de Power BI).
-- **Tablero Power BI:** `powerbi/Retail_Intelligence.pbip` (5 páginas `1280×720` Dark HUD) + `powerbi/retail_intelligence.pdf` + capturas 2× en `docs/dashboard_01_resumen.png`..`05`.
+- **Notebooks analíticos y ML/NLP:** `notebooks/` (EDA, segmentación RFM por cliente único, predicción pre-envío de retrasos a nivel de pedido único con `XGBoost (Hist)` — benchmark vs `HistGradientBoosting` y `RandomForest (Balanced)` — `ROC-AUC 0.7934`, `PR-AUC 0.3054`, `F1 0.3666`, `Brier 0.0650`, captura Top-20% `58.5%` / Lift `2.93×`, TreeSHAP nativo `46.7 ms`/pedido; y sentimiento TF-IDF + Regresión Logística).
+- **App interactiva Dark HUD:** `app/streamlit_app.py` + `.streamlit/config.toml` (6 tabs, 3 filtros sincronizados incluyendo `Segmento RFM`, simulador Haversine en vivo con 3 escenarios, gauge de riesgo calibrado, explicación SHAP local en español, plan de acción operativo y calculadora ROI mensual). Los KPIs técnicos de evaluación ML/NLP viven en notebooks, `src/train.py` y Streamlit — **no** en el tablero ejecutivo de Power BI.
+- **Tablero Power BI:** `powerbi/Retail_Intelligence.pbip` (5 páginas `1280×720` Dark HUD + versión móvil portrait `320px` con `mobile.json` y `HUD_01_Mobile`..`HUD_05_Mobile`) + `powerbi/retail_intelligence.pdf` + capturas 2× en `docs/dashboard_01_resumen.png`..`05`.
 - **Skill reutilizable:** `.agents/skills/figma-powerbi-hud-dashboard/` (replicado en `~/.gemini/config/skills/figma-powerbi-hud-dashboard/`).
 
 ## MCPs locales configurados
@@ -31,6 +31,7 @@ Análisis end-to-end del dataset **Olist Brazilian E-Commerce (2016–2018)** co
   - **Barra superior (`y: 12, height: 64`):** `v_hdr_left` (`x: 20, w: 484`), 3 segmentadores nativos Dropdown sincronizados entre las 5 páginas (`AÑO` / `sg_anio`, `ESTADO` / `sg_estado`, `SEGMENTO RFM` / `sg_segmento`) y `v_hdr_right` (`x: 1040, w: 220`).
   - **Encabezados anti-colapso:** `HUD_0X_Header_L` y `HUD_0X_Header_R` usan `<svg>` inline autoproporcionado (`viewBox 484×60` y `220×60`) porque `.htmlViewerEntry` colapsa contenedores flex `height:100%`.
   - **Cuerpo (`x: 0, y: 82, w: 1280, h: 638`):** visual único `v_hud_body` (`viewBox='0 82 1280 638'`).
+  - **Layout Móvil (`PBIR` `visualContainerMobileState/2.7.0`, `320px` ≤ `323px` máx.):** 25 archivos `mobile.json` en `p01..p05` (`v_hdr_left`, 3 segmentadores nativos Dropdown y `v_hud_mobile` enlazado a `HUD_01_Mobile`..`HUD_05_Mobile`, `displayFolder: HUD_Mobile`). En Desktop `v_hud_mobile` queda oculto detrás de `v_hud_body` (`z: 1` vs `z: 500`); en Móvil se excluyen `v_hud_body` y `v_hdr_right`.
 - **Principios de visualización y contenido:**
   - Gráficos SVG inspirados en [100.datavizproject.com](https://100.datavizproject.com/).
   - **100% métricas de negocio dinámicas con filtros** (sin métricas estáticas de evaluación ML/NLP como `ROC-AUC`, `OOB`, `F1` o `coef -` en las páginas ejecutivas).

@@ -1,7 +1,9 @@
 """Tests de calidad de datos del data warehouse DuckDB, RFM y exportación Power BI."""
+import json
 import os
 from pathlib import Path
 import duckdb
+import joblib
 import pandas as pd
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -60,3 +62,43 @@ def test_powerbi_csv_exports_exist():
     for name in expected:
         csv_path = PBI_DIR / f"{name}.csv"
         assert csv_path.exists() and csv_path.stat().st_size > 0, f"Falta o vacío: {csv_path}"
+
+
+def test_delay_model_artifact_and_inference():
+    model_path = BASE_DIR / "models" / "delay_model.pkl"
+    if not model_path.exists():
+        return
+    artifact = joblib.load(model_path)
+    assert isinstance(artifact, dict), "delay_model.pkl debe ser un dict enriquecido"
+    for key in ["model", "model_name", "threshold", "features", "metrics", "model_comparison", "decile_lift", "global_shap"]:
+        assert key in artifact, f"Falta llave en delay_model.pkl: {key}"
+    assert artifact["metrics"]["roc_auc"] >= 0.77, "ROC-AUC esperado >= 0.77"
+    assert len(artifact["model_comparison"]) == 3, "Se esperan 3 modelos comparados"
+    assert len(artifact["decile_lift"]) == 10, "Se esperan 10 deciles de lift"
+    assert len(artifact["global_shap"]) >= 10, "Se esperan >= 10 features SHAP globales"
+
+    X_dummy = pd.DataFrame(0.0, index=[0], columns=artifact["features"])
+    prob = float(artifact["model"].predict_proba(X_dummy)[0, 1])
+    assert 0.0 <= prob <= 1.0, f"Probabilidad fuera de rango [0, 1]: {prob}"
+
+
+def test_powerbi_mobile_layout_files():
+    pages_dir = BASE_DIR / "powerbi" / "Retail_Intelligence.Report" / "definition" / "pages"
+    dax_dir = BASE_DIR / "powerbi" / "dax"
+    expected_pages = ["p01resumen", "p02ventas", "p03logistica", "p04rfm", "p05reviews"]
+    expected_mobile_visuals = ["v_hdr_left", "v_slicer_anio", "v_slicer_estado", "v_slicer_segmento", "v_hud_mobile"]
+    excluded_visuals = ["v_hud_body", "v_hdr_right"]
+
+    for i, page_id in enumerate(expected_pages, 1):
+        dax_path = dax_dir / f"HUD_0{i}_Mobile.dax"
+        assert dax_path.exists() and dax_path.stat().st_size > 0, f"Falta medida móvil: {dax_path}"
+        vis_dir = pages_dir / page_id / "visuals"
+        for vis in expected_mobile_visuals:
+            m_path = vis_dir / vis / "mobile.json"
+            assert m_path.exists(), f"Falta mobile.json: {m_path}"
+            data = json.loads(m_path.read_text(encoding="utf-8"))
+            pos = data["position"]
+            assert pos["x"] >= 0 and pos["width"] > 0
+            assert pos["x"] + pos["width"] <= 323, f"{m_path} excede ancho móvil 323px: {pos}"
+        for vis in excluded_visuals:
+            assert not (vis_dir / vis / "mobile.json").exists(), f"{vis} no debe tener mobile.json en {page_id}"

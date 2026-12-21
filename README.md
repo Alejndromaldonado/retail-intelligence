@@ -17,6 +17,7 @@ Análisis *end-to-end* sobre el dataset público **Olist Brazilian E-Commerce** 
 
 Construido como Power BI Project en `powerbi/Retail_Intelligence.pbip` (TMDL + PBIR) usando el visual **HTML Content Secure** (`htmlContent443BE3AD55E043BF878BED274D3A6865`) con medidas DAX 100% dinámicas (`powerbi/dax/HUD_*.dax`), replicado en **Figma** (`Retail_Intelligence`, página `Olist · Dashboard HUD`):
 - **3 segmentadores nativos Dropdown sincronizados** entre las 5 páginas (`Año`, `Estado`, `Segmento RFM`).
+- **Versión móvil nativa (`PBIR` `mobile.json`):** 5 layouts verticales portrait (`320px` de ancho, ≤ `323px` máx.) con slicers sincronizados y medidas dedicadas `HUD_01_Mobile`..`HUD_05_Mobile` (2×2 KPIs + gráficos apilados legibles en teléfono).
 - **39 tooltips explicativos DOMPurify-safe** con la definición y fuente de cada gráfico/KPI.
 - **Tarjetas KPI sin redundancia (3 modos visuales):** `ring_metric` (arco real `0–100%` con etiqueta de 1 palabra), `ring_icon` (arco real + ícono cuando el valor ya es `%`) y `emblem` (emblema circular punteado para conteos, días y estrellas).
 - **100% métricas de negocio dinámicas** en el tablero ejecutivo (la evaluación técnica ML/NLP vive en notebooks y Streamlit).
@@ -31,7 +32,7 @@ Construido como Power BI Project en `powerbi/Retail_Intelligence.pbip` (TMDL + P
 
 ## 🔗 Demo y Notebooks
 - **Power BI Project:** [`powerbi/Retail_Intelligence.pbip`](powerbi/Retail_Intelligence.pbip) (respaldo PDF 5 páginas: [`powerbi/retail_intelligence.pdf`](powerbi/retail_intelligence.pdf))
-- **App interactiva local:** `streamlit run app/streamlit_app.py`
+- **App interactiva Dark HUD (6 tabs + Predictor ML & SHAP):** `streamlit run app/streamlit_app.py` (tema `.streamlit/config.toml`, 3 filtros sincronizados incluyendo `Segmento RFM`, simulador Haversine en vivo con 3 escenarios, explicación TreeSHAP local, plan de acción operativo y calculadora de ROI mensual)
 - **Notebooks en nbviewer:**
   - [01 — EDA](https://nbviewer.org/github/Alejndromaldonado/retail-intelligence/blob/main/notebooks/01_eda.ipynb)
   - [02 — Segmentación RFM + K-Means](https://nbviewer.org/github/Alejndromaldonado/retail-intelligence/blob/main/notebooks/02_rfm_segmentation.ipynb)
@@ -41,7 +42,7 @@ Construido como Power BI Project en `powerbi/Retail_Intelligence.pbip` (TMDL + P
 - **Publicación Power BI Service (*Publish to web*):** [Dashboard interactivo en Power BI Service](https://app.powerbi.com/view?r=eyJrIjoiMzdjODE0NjUtYWMyNC00YzAxLWEyMmYtOTAwNWIxN2E2YTQ0IiwidCI6IjZjYTM0YWUxLTQ2NmYtNDRiYy1hN2FhLTBhYzVhNzhjNjFiMSIsImMiOjR9)
 
 ## 🛠️ Stack
-Python 3.11, DuckDB, SQL, Power BI (TMDL / PBIR / DAX / HTML Content Secure), Figma Console MCP, Power BI Modeling MCP, scikit-learn, SHAP, TF-IDF, Streamlit, Playwright, pytest.
+Python 3.11, DuckDB, SQL, Power BI (TMDL / PBIR / Mobile Layout / DAX / HTML Content Secure), Figma Console MCP, Power BI Modeling MCP, XGBoost, scikit-learn, SHAP, TF-IDF, Streamlit, Playwright, pytest.
 
 ## 📈 Resultados clave (verificados en DuckDB y Power BI)
 - **Revenue total (pedidos entregados):** R\$ 15.419.773,75 (`fact_order_items[total_value]`, coincidencia exacta en DuckDB y Power BI; total todos los estados: R\$ 15.843.553,24)
@@ -56,7 +57,7 @@ Python 3.11, DuckDB, SQL, Power BI (TMDL / PBIR / DAX / HTML Content Secure), Fi
   - `At Risk / Lost`: 37.449 clientes (40,1%) / 32,4% revenue (R\$ 5,00M)
   - `Champions`: 2.416 clientes (2,6%) / 18,2% revenue (R\$ 2,81M, ticket medio R\$ 1.161,25)
   - `Loyal`: 2.772 clientes (3,0%) / 5,2% revenue (R\$ 0,80M, frecuencia media 2,11)
-- **Modelo de retraso (`class_weight="balanced"` + umbral óptimo OOB `0.239`):** ROC-AUC `0.7631`, Precision `0.360`, Recall `0.355`, F1 `0.357` (vs. umbral `0.500`: Precision `0.593`, Recall `0.192`, F1 `0.290`) — `notebooks/03_delay_prediction.ipynb`
+- **Modelo de retraso pre-envío (`XGBoost (Hist)`, 96.470 pedidos únicos, 52 features sin leakage):** ROC-AUC `0.7934`, PR-AUC `0.3054`, F1 `0.3666` (Precision `0.313`, Recall `0.443`), Brier `0.0650` (probabilidades calibradas). El Top 20% de mayor riesgo captura **58,5%** de los retrasos (Lift **2,93×**); latencia TreeSHAP `46,7 ms`/pedido. Comparativa completa vs. `HistGradientBoosting` (`ROC-AUC 0.7928`) y `RandomForest (Balanced)` (`ROC-AUC 0.7924`) en [`src/train.py`](src/train.py) y `notebooks/03_delay_prediction.ipynb`.
 - **NLP (TF-IDF + LogisticRegression, 37.420 reseñas):** Accuracy `93%`, F1 Neg `0.87`, F1 Pos `0.95`. Top términos negativos: `não recomendo`, `não recebi`, `péssima`, `ruim`, `péssimo`, `diferente`, `demora`, `não chegou`, `quebrado`, `inferior` — `notebooks/04_sentiment_analysis.ipynb`
 
 ## 🧮 Queries SQL analíticas (`sql/queries/`)
@@ -73,7 +74,7 @@ Modelo estrella documentado en [`sql/03_star_model.sql`](sql/03_star_model.sql) 
 
 ## 🔬 Explicabilidad ML (SHAP) y Segmentación RFM
 
-| Segmentación RFM + K-Means (`customer_unique_id`) | Explicabilidad de retrasos (SHAP · Random Forest) |
+| Segmentación RFM + K-Means (`customer_unique_id`) | Explicabilidad de retrasos (SHAP + Lift · XGBoost) |
 |---|---|
 | ![Segmentos RFM](docs/rfm_segments.png) | ![SHAP Summary](docs/shap_summary.png) |
 
@@ -81,7 +82,8 @@ Modelo estrella documentado en [`sql/03_star_model.sql`](sql/03_star_model.sql) 
 ```text
 Retail_Intelligence/
 ├── .agents/skills/                   # Skill reutilizable figma-powerbi-hud-dashboard
-├── app/streamlit_app.py              # Demo interactiva (5 tabs + predictor ML)
+├── app/streamlit_app.py              # Demo Dark HUD (6 tabs + Predictor ML, SHAP y ROI)
+├── .streamlit/config.toml            # Tema Dark HUD (#141126 / #1D2035 / #14F1D9)
 ├── docs/                             # architecture.png, capturas HUD 01..05, SHAP, RFM y portfolio_kit.md
 ├── notebooks/                        # 01_eda, 02_rfm, 03_delay (+SHAP), 04_sentiment
 ├── powerbi/
@@ -90,7 +92,7 @@ Retail_Intelligence/
 │   └── retail_intelligence.pdf       # Export 5 páginas (respaldo)
 ├── sql/                              # DDL modelo estrella + queries q01..q05
 ├── src/                              # load_data, build_star_model, features, train, export_powerbi
-├── tests/test_data_quality.py        # 5 tests pytest (raw, estrella, RFM, exports)
+├── tests/test_data_quality.py        # 7 tests pytest (raw, estrella, RFM, exports, ML, Power BI Mobile)
 └── AGENTS.md                         # Convenciones del proyecto y MCPs locales
 ```
 
